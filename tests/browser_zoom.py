@@ -34,6 +34,36 @@ with sync_playwright() as pw:
         page.goto(url + '#semestre')
         page.wait_for_function('span === 184 * day')
         assert page.evaluate('events.length') >= 171
+        page.locator('#story-entry').click()
+        expect(title).to_contain_text('Turing')
+        expect(page.locator('#prev')).to_be_disabled()
+        for stop in ['ELIZA', 'palabras', 'teléfono', 'Watson', 'Siri', 'red',
+                     'contexto', 'ChatGPT', 'herramientas']:
+            page.keyboard.press('ArrowRight')
+            expect(title).to_contain_text(stop)
+            assert page.locator('#sources a').first.is_visible()
+        expect(page.locator('#next')).to_be_disabled()
+        page.goto(url + '#historia=chatbots/watson')
+        page.locator('#more').click()
+        original_view = page.evaluate('[lo,span]')
+        page.locator('#sources a').click()
+        expect(title).to_contain_text('Jeopardy!')
+        assert 'ibm.com/history/watson-jeopardy' in page.locator('#sources a').first.get_attribute('href')
+        page.go_back()
+        expect(title).to_contain_text('pulsa')
+        assert page.evaluate('[lo,span]') == original_view
+        page.locator('#sources a').click()
+        page.reload()
+        page.locator('#story-entry').click()
+        expect(title).to_contain_text('pulsa')
+        assert page.evaluate('[lo,span]') == original_view
+        page.locator('#story-entry').click()
+        expect(title).to_contain_text('Jeopardy!')
+        page.get_by_text('Leer esta parada en la historia').click()
+        expect(title).to_contain_text('pulsa')
+        page.locator('#recent').click()
+        page.wait_for_function('span === 184 * day')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert not errors, errors
         page.close()
     browser.close()

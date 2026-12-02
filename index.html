@@ -1,0 +1,2950 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Historia de la inteligencia artificial · GIA</title><style>
+
+:root{color-scheme:dark;--bg:#11100e;--chrome:#0b0a09;--side:#0d0c0b;--surface:#191814;--raised:#1d1b17;--rule:#2a2721;--ink:#dcd9cf;--strong:#f1ede2;--muted:#a9a59a;--faint:#8e897e;--accent:#e0a872;--accent-soft:rgba(224,168,114,.16);--on-accent:#1a140d;--ui:'Inter',sans-serif;--prose:'SS4',serif;--mono:'JBM',monospace;--blue:#4fc3f7;--green:#81c784;--amber:#ffb74d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 var(--ui)}
+a{color:var(--accent);text-underline-offset:3px}button,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled,select:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h2,h3,p{margin:0}h3{line-height:1.28}strong{font-weight:600;color:var(--strong)}
+.mock{background:#0d1117;border:1px solid #343b46;border-radius:12px;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+.mock header,.controls,.filters,.reader,.choice,.window-list{padding-left:clamp(13px,2.4vw,30px);padding-right:clamp(13px,2.4vw,30px)}
+.mock header{padding-top:20px}.tagline,.meta{font:650 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#b9c3cf}.mock h2{color:#e6edf3;line-height:1.1;font-family:inherit;font-weight:770;font-size:clamp(23px,2.5vw,36px);margin:4px 0 12px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.zoom,.movement{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mock button,.mock select{background:#161b22;border:1px solid #39424d;border-radius:6px;min-height:36px;font-weight:550;line-height:1.2;font-family:inherit;font-size:13px;padding:6px 10px}
+.mock button:hover:enabled,.mock select:focus{border-color:#9aa8b6}.zoom .live{background:#e6edf3;color:#0d1117;border-color:transparent}.mock .symbol{font-size:17px;padding:4px 12px}
+#window{font-size:13px;color:#aab8c5;margin-top:8px}
+.plotwrap{padding:10px clamp(13px,2.4vw,30px) 0}
+.plot{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:end;column-gap:5px}
+.labels{display:grid;grid-template-rows:repeat(3,43px);align-items:center;font-size:12px;color:#d0d7df;align-self:start;margin-top:29px;font-weight:650}
+.railbox,.adjacent-plot{position:relative;height:172px;margin:0 16px}
+.pager{display:flex;position:relative;min-width:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;user-select:none;cursor:grab}
+.pager::-webkit-scrollbar{display:none}.pager.dragging{scroll-snap-type:none;cursor:grabbing}
+.pane{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}.pane[hidden]{display:none}
+.window-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}.window-bar .movement{flex-wrap:nowrap}
+.window-bar #window{margin:0}.pan-hint{margin:4px 0 0;color:#aab8c5;font-size:12px}
+.ruler{position:absolute;top:0;bottom:9px;font:11px var(--mono);color:#a7b2c0;border-left:1px dotted #38404a;pointer-events:none}
+.ruler span{position:absolute;top:0;left:2px}.ruler.end span{left:auto;right:2px}
+.rail{position:absolute;height:2px;left:0;right:0;background:var(--ac);opacity:.62;pointer-events:none}
+.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.route path{fill:none;stroke:#e6edf3;stroke-opacity:.72;stroke-width:1.6;stroke-dasharray:4 5}.pt{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;width:34px;height:40px;padding:0!important;background:transparent!important;border:0!important;color:var(--ac)}
+.pt .disc{display:grid;place-items:center;min-width:12px;height:12px;border-radius:99px;background:var(--ac);border:2px solid #0d1117;box-sizing:content-box;font:700 10px var(--mono);color:#10161b}
+.pt.group .disc{height:18px;min-width:18px}.pt.selected .disc{box-shadow:0 0 0 2px var(--ac)}.pt.dim{opacity:.23}
+.spanmark{position:absolute;height:8px;transform:translateY(-50%);background:var(--ac);opacity:.38;border-radius:4px;pointer-events:none}
+.tip{pointer-events:none;position:absolute;z-index:5;max-width:min(360px,100%);background:#202731;color:#f4f7fb;border:1px solid #4f5c6e;padding:5px 9px;border-radius:6px;font-size:12px;line-height:1.3;box-shadow:0 5px 12px #0006}
+.window-list{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 12px}.window-list button{font-size:12px;background:transparent;color:#cbd6e2}
+.filters{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;border-top:1px solid #2e3540;border-bottom:1px solid #2e3540}.filters label{display:grid;gap:3px;color:#aab8c5;font-size:12px}.filters select{max-width:100%;color:#e5eaf0}.filters output{font-size:12px;color:#bec8d2;margin-bottom:6px}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:start;background:#131920;padding-top:15px;padding-bottom:17px}
+.reader h3{margin:3px 0 6px;font-size:clamp(17px,2vw,24px);color:#e6edf3}.reader p{font-size:14px;max-width:72ch;margin:4px 0;color:#c4cbd4}.reader .meta{color:var(--ac);font-family:inherit}.reader a{color:#a7d9f9}
+#long{grid-column:1/-1;font-size:14px}.choice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:9px;padding-bottom:9px;color:#a0aab6;font-size:12px}
+.choice b{color:#e6edf3}.choice button{min-width:38px}.hint{margin-top:9px;color:var(--muted);font-size:13px}
+#members{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}#members:empty{display:none}
+@media(max-width:639px){.reader{grid-template-columns:minmax(0,1fr)}.reader>button{justify-self:start}.controls{gap:6px}.zoom button{padding:5px 8px}.plot{grid-template-columns:51px minmax(0,1fr)}.labels{font-size:10px}.filters{display:grid;grid-template-columns:1fr 1fr}.filters select{width:100%;font-size:12px}.filters output{grid-column:1/-1;margin:0}.tagline{font-size:10px}.window-list{flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-top:3px;padding-bottom:5px;scrollbar-width:thin}.window-list button{flex:none;padding:6px 9px}.movement{margin-left:auto}}
+@media(pointer:coarse){.mock button,.mock select{min-height:44px}.pt{width:44px;height:44px}}
+@media(prefers-reduced-motion:no-preference){.reader.flash h3{animation:appear .24s ease}@keyframes appear{from{opacity:.3;transform:translateX(4px)}}}
+body{background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+:root{--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
+.mock{border:none;background:transparent}.mock header{padding-top:8px}.mock h2{font-size:clamp(29px,4.2vw,58px);letter-spacing:-.04em;margin-bottom:18px}
+.mock header,.controls,.filters,.reader,.choice,.window-list,.plotwrap{padding-inline:clamp(8px,2vw,26px)}
+.plotwrap{margin:14px 0 3px}.jumpbox{border-top:1px solid #30363d;margin:8px clamp(8px,2vw,26px) 0;padding-top:14px;color:#aab8c5;font-size:13px}
+.jumpbox label{display:grid;gap:4px;max-width:680px}.jumpbox select{min-width:0;width:100%;min-height:42px}
+#long{max-width:930px}#long h4{margin:12px 0 5px}.reference{margin:0 0 9px}.reference p{font-size:13px}
+#contributions{padding-left:22px;font-size:14px;color:#c4cbd4}#contributions:empty{display:none}
+#permalink{display:inline-block;font-size:12px;margin:6px 0}
+.tip{font-size:12px;max-width:min(440px,100%);max-height:155px;overflow:hidden}
+.foot{font-size:12px;color:#aab8c5;margin:12px clamp(8px,2vw,26px)}
+</style></head><body><main><div class="mock">
+<header><div class="tagline">GIA · Historia de la inteligencia artificial</div><h2 id="heading">Panorama desde 1950</h2></header>
+<div class="controls"><div class="zoom" aria-label="Escala"><button data-level="0">Eras</button><button data-level="1">Suberas</button><button data-level="2">Años</button><button data-level="3">Hitos</button></div><div class="movement"><button class="symbol" id="minus" aria-label="Alejar">−</button><button class="symbol" id="plus" aria-label="Acercar">+</button></div></div>
+<div class="plotwrap"><div class="window-bar"><div id="window" aria-live="polite"></div><div class="movement" aria-label="Cambiar de ventana"><button id="back-window" aria-label="Ventana anterior" title="Ventana anterior (Mayús + ←)">‹</button><button id="forward-window" aria-label="Ventana siguiente" title="Ventana siguiente (Mayús + →)">›</button></div></div><div class="plot"><div class="labels"><span style="color:var(--blue)">Sistemas</span><span style="color:var(--amber)">Sociedad</span><span style="color:var(--green)">Ciencia</span></div><div class="pager"><div class="pane" id="left-pane" inert aria-hidden="true"><div class="adjacent-plot"></div></div><div class="pane" id="center-pane"><div class="railbox" tabindex="0" role="group" aria-label="Eje temporal. Usa las flechas para recorrer los hitos y los signos más y menos para cambiar de escala. Mayús con flecha cambia de ventana."></div></div><div class="pane" id="right-pane" inert aria-hidden="true"><div class="adjacent-plot"></div></div></div></div><p class="pan-hint">Desliza el eje hacia los lados para cambiar de ventana.</p></div>
+<div class="window-list" id="windows" aria-label="Explorar este tramo"></div>
+<div class="filters"><label>Seguir una corriente<select id="lens"></select></label><label>Cruzar con<select id="cross"></select></label><output id="match"></output></div>
+<div class="reader" aria-live="polite"><div><div class="meta" id="event-date"></div><h3 id="event-title"></h3><p id="event-description"></p></div><button id="open-card">Abrir ficha</button><div id="members"></div><div id="long" hidden><p id="event-agents"></p><p id="event-contribution"></p><p id="event-tags"></p><ul id="contributions"></ul><div id="primary"></div><a id="permalink">Enlace a esta ficha</a></div></div>
+<div class="choice"><span>← → hitos · + − zoom · Ctrl + rueda o pinza sobre el eje</span><div class="movement"><button id="prev" aria-label="Hito anterior">←</button><b id="counter"></b><button id="next" aria-label="Hito siguiente">→</button></div></div>
+<div class="jumpbox"><label>Ir a una ficha<select id="jump" aria-label="Ir a una ficha"></select></label></div></div><p class="foot">Selección histórica hasta el 2 de diciembre de 2026. Abre una ficha para consultar las fuentes y la precisión de su fecha. La línea discontinua une los hitos de la corriente seleccionada.</p></main>
+<script type="application/json" id="catalog">[
+ {
+  "id": "leibniz-arte-combinatoria",
+  "start": "1666-01-01",
+  "end": "1667-01-01",
+  "precision": "year",
+  "dateLabel": "1666 · publicación",
+  "lane": "science",
+  "title": "Leibniz explora cómo combinar conceptos",
+  "actors": "Gottfried Wilhelm Leibniz",
+  "location": "Leipzig",
+  "body": "En su disertación sobre el arte combinatorio, Leibniz aplica reglas aritméticas de combinación y de orden a problemas como formar conceptos compuestos y clasificar casos. La obra propone estudiar operaciones del razonamiento especificando primero los elementos sobre los que actúan.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Descompone",
+    "note": "Los conceptos compuestos se expresan mediante combinaciones de elementos más simples."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Dissertation on the Art of Combinations",
+    "url": "https://www.math.ucla.edu/~pak/hidden/papers/Quotes/Leibniz-Arte-Combinatoria.pdf",
+    "evidence": "La traducción de Loemker reproduce la sinopsis y las aplicaciones a la lógica y la clasificación."
+   },
+   {
+    "title": "Dissertatio de arte combinatoria · catálogo de la BnF",
+    "url": "https://catalogue.bnf.fr/ark:/12148/cb307812450",
+    "evidence": "El registro de la edición original indica Leipzig, 1666."
+   }
+  ],
+  "threads": [
+   "representacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "lovelace",
+  "start": "1843-01-01",
+  "end": "1844-01-01",
+  "precision": "year",
+  "dateLabel": "1843",
+  "lane": "science",
+  "title": "Lovelace contempla la composición musical con una máquina",
+  "actors": "Ada Lovelace",
+  "location": "",
+  "body": "En la nota A a su traducción de Menabrea, Lovelace considera que la máquina analítica podría operar sobre relaciones musicales si estas se expresaran para la máquina.",
+  "contribution": "Ofrece un antecedente para pensar qué se puede representar con símbolos.",
+  "threads": [
+   "representacion"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Notes by the Translator, nota A",
+    "url": "https://www.yorku.ca/pclassic/Lovelace/lovelace.htm",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "church-calculabilidad-efectiva",
+  "start": "1936-04-01",
+  "end": "1936-05-01",
+  "precision": "month",
+  "dateLabel": "Abril de 1936 · publicación",
+  "lane": "science",
+  "title": "Church formaliza la calculabilidad efectiva",
+  "actors": "Alonzo Church",
+  "location": "",
+  "body": "Church propone identificar las funciones efectivamente calculables sobre los enteros positivos con las funciones recursivas, que vincula con las funciones definibles en el cálculo lambda. Usa esta caracterización para demostrar que hay problemas de teoría elemental de números que carecen de un procedimiento general de decisión.",
+  "contributions": [
+   {
+    "thread": "simbolica",
+    "verb": "Formaliza",
+    "note": "La calculabilidad efectiva se expresa mediante definiciones matemáticas precisas."
+   }
+  ],
+  "sources": [
+   {
+    "title": "An Unsolvable Problem of Elementary Number Theory",
+    "url": "https://www.fermatslibrary.com/p/d3c45049",
+    "evidence": "La cabecera fecha el número en abril de 1936 y las secciones 7–9 conectan la calculabilidad efectiva con el problema indecidible."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "turing-computabilidad",
+  "start": "1936-11-12",
+  "end": "1936-11-13",
+  "precision": "day",
+  "dateLabel": "12 de noviembre de 1936 · lectura del artículo",
+  "lane": "science",
+  "title": "Turing define una máquina universal y prueba un límite de la computación",
+  "actors": "Alan Turing",
+  "location": "Londres, Reino Unido",
+  "body": "La cabecera de On Computable Numbers registra su lectura el 12 de noviembre de 1936. El artículo define una máquina abstracta que lee y escribe símbolos y una máquina universal que simula otras máquinas a partir de sus descripciones. Con ese modelo prueba que no hay un procedimiento general para decidir la validez de toda fórmula de la lógica de primer orden.",
+  "contributions": [
+   {
+    "thread": "simbolica",
+    "verb": "Formaliza",
+    "note": "Una tabla finita de reglas determina las operaciones sobre una cinta de símbolos."
+   }
+  ],
+  "sources": [
+   {
+    "title": "On Computable Numbers, with an Application to the Entscheidungsproblem",
+    "url": "https://theory.stanford.edu/~trevisan/cs172-07/turing36.pdf",
+    "evidence": "La cabecera consigna la fecha de lectura. Las secciones 1–2, 6 y 11 sustentan el modelo, la simulación universal y el límite de decisión."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "mcculloch-pitts",
+  "start": "1943-01-01",
+  "end": "1944-01-01",
+  "precision": "year",
+  "dateLabel": "1943",
+  "lane": "science",
+  "title": "Una red de neuronas formales expresa relaciones lógicas",
+  "actors": "Warren McCulloch y Walter Pitts",
+  "location": "",
+  "body": "Los autores describen redes de unidades de umbral y estudian qué expresiones de lógica proposicional pueden realizar.",
+  "contribution": "Conecta lógica y redes neuronales. Las conexiones de este modelo son fijas.",
+  "threads": [
+   "simbolica",
+   "redes"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+    "url": "https://www.cs.cmu.edu/~cdm/resources/McCullochPitts1943.pdf",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "rosenblueth-wiener-bigelow-retroalimentacion",
+  "start": "1943-01-01",
+  "end": "1943-02-01",
+  "precision": "month",
+  "dateLabel": "Enero de 1943 · publicación",
+  "lane": "science",
+  "title": "La retroalimentación explica conductas dirigidas a una meta",
+  "actors": "Arturo Rosenblueth, Norbert Wiener y Julian Bigelow",
+  "location": "",
+  "body": "Los autores distinguen conductas dirigidas a una meta que se ajustan mediante retroalimentación y otras que operan sin ella. Al aplicar la misma clasificación a organismos y máquinas, describen cómo un sistema puede corregir su curso según la distancia entre el resultado y la meta.",
+  "contributions": [
+   {
+    "thread": "agentes",
+    "verb": "Explican",
+    "note": "El efecto de una acción puede retroalimentar al sistema y corregir su conducta posterior."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Behavior, Purpose and Teleology",
+    "url": "https://courses.media.mit.edu/2004spring/mas966/rosenblueth_1943.pdf",
+    "evidence": "La cabecera fecha el número en enero de 1943 y las páginas 19–21 distinguen conducta con propósito, retroalimentación negativa y predicción."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "turing-maquinaria-inteligente",
+  "start": "1948-01-01",
+  "end": "1949-01-01",
+  "precision": "year",
+  "dateLabel": "1948 · informe técnico",
+  "lane": "science",
+  "title": "Turing propone educar máquinas de unidades conectadas",
+  "actors": "Alan Turing, National Physical Laboratory",
+  "location": "Reino Unido",
+  "body": "En un informe para el National Physical Laboratory, Turing describe redes de unidades simples que llama máquinas desorganizadas. Explora cómo organizar su conducta mediante intervenciones sobre la red y plantea la educación con recompensas y castigos.",
+  "contributions": [
+   {
+    "thread": "redes",
+    "verb": "Propone",
+    "note": "Una red de unidades simples puede adquirir una organización funcional."
+   },
+   {
+    "thread": "aprendizaje",
+    "verb": "Explora",
+    "note": "La educación de la máquina puede depender de la experiencia y de la intervención externa."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Intelligent Machinery",
+    "url": "https://intelligentmachinerycourse.com/wp-content/uploads/2018/08/turing-intelligent-machinery-1948.pdf#page=12",
+    "evidence": "El informe describe las configuraciones de máquinas desorganizadas y plantea su educación."
+   },
+   {
+    "title": "Alan Turing: His Work and Impact · índice",
+    "url": "https://toc.library.ethz.ch/objects/pdf03/e01_978-0-12-386980-7_01.pdf#page=7",
+    "evidence": "El índice de la edición identifica el documento como informe de Turing para el National Physical Laboratory de 1948."
+   }
+  ],
+  "threads": [
+   "redes",
+   "aprendizaje"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "shannon-ajedrez-por-computadora",
+  "start": "1950-03-01",
+  "end": "1950-04-01",
+  "precision": "month",
+  "dateLabel": "Marzo de 1950 · publicación",
+  "lane": "science",
+  "title": "Shannon formula el ajedrez como búsqueda de jugadas",
+  "actors": "Claude E. Shannon",
+  "location": "",
+  "body": "Shannon describe cómo representar posiciones de ajedrez, anticipar respuestas del adversario y puntuar posiciones cuando se alcanza el límite de la búsqueda. Distingue entre examinar todas las variantes hasta una profundidad fija y extender selectivamente las jugadas que merecen más atención.",
+  "contributions": [
+   {
+    "thread": "busqueda",
+    "verb": "Distingue",
+    "note": "Dos estrategias distribuyen de manera distinta el cálculo entre las ramas del árbol de jugadas."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Programming a Computer for Playing Chess",
+    "url": "https://gilkalai.wordpress.com/wp-content/uploads/2008/06/computerchess.pdf",
+    "evidence": "La cabecera indica marzo de 1950 y el texto define las estrategias de tipo A y tipo B y la función de evaluación."
+   }
+  ],
+  "threads": [
+   "busqueda"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "turing",
+  "start": "1950-10-01",
+  "end": "1950-11-01",
+  "precision": "month",
+  "dateLabel": "Octubre de 1950",
+  "lane": "science",
+  "title": "Turing propone el juego de imitación",
+  "actors": "Alan M. Turing",
+  "location": "",
+  "body": "En Computing Machinery and Intelligence, Turing formula una prueba basada en la conversación escrita y estudia la posibilidad de enseñar a una máquina.",
+  "contribution": "Introduce una pregunta de evaluación aplicable a sistemas construidos de maneras distintas.",
+  "threads": [
+   "evaluacion"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Mind · Computing Machinery and Intelligence",
+    "url": "https://doi.org/10.1093/mind/LIX.236.433",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "georgetown-ibm-demostracion",
+  "start": "1954-01-07",
+  "end": "1954-01-08",
+  "precision": "day",
+  "dateLabel": "7 de enero de 1954 · demostración",
+  "lane": "systems",
+  "title": "Georgetown e IBM muestran traducción automática del ruso al inglés",
+  "actors": "Universidad de Georgetown, IBM y Léon Dostert",
+  "location": "Nueva York, Estados Unidos",
+  "body": "Un IBM 701 tradujo al inglés frases rusas preparadas para una demostración con un vocabulario de 250 palabras y seis reglas. El experimento mostró que una computadora podía aplicar decisiones lingüísticas codificadas a un conjunto acotado de ejemplos.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Codifica",
+    "note": "El vocabulario emplea marcas que indican qué regla aplicar en determinados contextos."
+   }
+  ],
+  "sources": [
+   {
+    "title": "701 Translator · comunicado de IBM",
+    "url": "https://hutchinsweb.me.uk/sources/GU-IBM-press-1954.pdf",
+    "evidence": "El comunicado fechado el 8 de enero sitúa la demostración en Nueva York el día 7 y describe las seis reglas y las 250 palabras."
+   }
+  ],
+  "threads": [
+   "representacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "dartmouth-propuesta",
+  "start": "1955-08-31",
+  "end": "1955-09-01",
+  "precision": "day",
+  "dateLabel": "31 de agosto de 1955",
+  "lane": "society",
+  "title": "Una propuesta da nombre a un proyecto de investigación",
+  "actors": "John McCarthy, Marvin Minsky, Nathaniel Rochester y Claude Shannon",
+  "location": "",
+  "body": "Los autores proponen un encuentro en Dartmouth para el verano siguiente. El documento emplea la expresión artificial intelligence y reúne problemas de lenguaje, abstracción, redes y aprendizaje.",
+  "contribution": "Articula un programa institucional que abarca varias líneas técnicas.",
+  "threads": [],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence",
+    "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "dartmouth-taller",
+  "start": "1956-06-01",
+  "end": "1956-09-01",
+  "precision": "approximate",
+  "dateLabel": "Verano de 1956",
+  "lane": "society",
+  "title": "Se celebra el encuentro de Dartmouth",
+  "actors": "Dartmouth College",
+  "location": "",
+  "body": "Un grupo de investigadores se reúne en Hanover para discutir si aspectos de la inteligencia pueden describirse con precisión y reproducirse en una máquina.",
+  "contribution": "La convocatoria de 1955 y la celebración del taller son dos hechos con fechas y fuentes distintas.",
+  "threads": [],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Dartmouth · The Founding and Future of AI",
+    "url": "https://ai.dartmouth.edu/founding-and-future-ai",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "logic-theorist-resultados",
+  "start": "1957-02-01",
+  "end": "1957-03-01",
+  "precision": "month",
+  "dateLabel": "Febrero de 1957 · publicación",
+  "lane": "systems",
+  "title": "Logic Theorist pone a prueba la demostración automática",
+  "actors": "Allen Newell, J. C. Shaw y Herbert A. Simon",
+  "location": "",
+  "body": "El equipo publicó pruebas obtenidas por Logic Theorist en la computadora JOHNNIAC para teoremas de lógica proposicional de Principia Mathematica. Los experimentos permitían comparar métodos para escoger qué intentos de demostración merecían tiempo de cómputo.",
+  "contributions": [
+   {
+    "thread": "simbolica",
+    "verb": "Automatiza",
+    "note": "El programa construye demostraciones a partir de expresiones y reglas de inferencia."
+   },
+   {
+    "thread": "busqueda",
+    "verb": "Contrasta",
+    "note": "Las ejecuciones permiten observar el costo de distintas decisiones heurísticas."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Empirical Explorations of the Logic Theory Machine · ejemplar de archivo",
+    "url": "https://iiif.library.cmu.edu/file/Newell_box00028_fld01976_doc0005/Newell_box00028_fld01976_doc0005.pdf",
+    "evidence": "La introducción identifica las ejecuciones en JOHNNIAC y la sección de ejemplos reproduce pruebas obtenidas."
+   },
+   {
+    "title": "Empirical Explorations of the Logic Theory Machine · actas",
+    "url": "https://doi.org/10.1145/1455567.1455605",
+    "evidence": "La ficha editorial de ACM fecha la publicación en febrero de 1957."
+   }
+  ],
+  "threads": [
+   "simbolica",
+   "busqueda"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "rosenblatt-perceptron-modelo",
+  "start": "1958-01-01",
+  "end": "1959-01-01",
+  "precision": "year",
+  "dateLabel": "1958 · publicación",
+  "lane": "science",
+  "title": "Rosenblatt publica su modelo del perceptrón",
+  "actors": "Frank Rosenblatt, Cornell Aeronautical Laboratory",
+  "location": "",
+  "body": "Rosenblatt describe una red de unidades sensoriales, de asociación y de respuesta que ajusta sus conexiones con la experiencia. Estudia en qué condiciones puede asociar un estímulo nuevo con una clase aprendida y señala las dificultades que aparecen al intentar abstraer relaciones.",
+  "contributions": [
+   {
+    "thread": "redes",
+    "verb": "Modela",
+    "note": "La arquitectura conecta unidades sensoriales, asociativas y de respuesta."
+   },
+   {
+    "thread": "aprendizaje",
+    "verb": "Analiza",
+    "note": "El artículo distingue reconocer estímulos ya vistos de generalizar a otros nuevos."
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain",
+    "url": "https://www.cs.cmu.edu/~epxing/Class/10715-14f/reading/Rosenblatt.perceptron.pdf",
+    "evidence": "La cabecera identifica el número de 1958. La figura 1 presenta la organización y el resumen final precisa los resultados sobre generalización."
+   }
+  ],
+  "threads": [
+   "redes",
+   "aprendizaje"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "mccarthy-advice-taker",
+  "start": "1959-01-01",
+  "end": "1960-01-01",
+  "precision": "year",
+  "dateLabel": "1959 · publicación de la propuesta",
+  "lane": "science",
+  "title": "McCarthy propone representar el sentido común con fórmulas",
+  "actors": "John McCarthy",
+  "location": "",
+  "body": "McCarthy propone el Advice Taker, un programa que deduciría acciones a partir de premisas expresadas como fórmulas. El ejemplo de un viaje al aeropuerto muestra cómo un sistema podría combinar hechos sobre una situación con conocimientos generales para decidir qué pasos dar.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Explicita",
+    "note": "Los hechos y las premisas generales se expresan en un lenguaje formal."
+   },
+   {
+    "thread": "agentes",
+    "verb": "Propone",
+    "note": "El programa deduciría acciones a partir de premisas declaradas."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Programs with Common Sense",
+    "url": "https://www-formal.stanford.edu/jmc/mcc59.pdf",
+    "evidence": "La copia del autor indica 1959. La introducción presenta el Advice Taker y el texto desarrolla el ejemplo del aeropuerto."
+   }
+  ],
+  "threads": [
+   "representacion",
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "general-problem-solver-presentacion",
+  "start": "1959-06-15",
+  "end": "1959-06-21",
+  "precision": "range",
+  "dateLabel": "15–20 de junio de 1959 · presentación en conferencia",
+  "lane": "systems",
+  "title": "General Problem Solver busca acciones que reduzcan diferencias",
+  "actors": "Allen Newell, J. C. Shaw y Herbert A. Simon",
+  "location": "París, Francia",
+  "body": "Los autores presentaron un programa que compara el estado actual con la meta y busca una operación que reduzca la diferencia entre ambos. Cuando faltan condiciones para aplicar esa operación, el programa las convierte en submetas. La misma estrategia podía aplicarse a varios problemas si cada dominio aportaba sus propios objetos y operaciones.",
+  "contributions": [
+   {
+    "thread": "busqueda",
+    "verb": "Descompone",
+    "note": "El análisis de medios y fines convierte los requisitos pendientes en submetas."
+   },
+   {
+    "thread": "representacion",
+    "verb": "Separa",
+    "note": "Cada dominio proporciona los objetos y operadores que usa la estrategia general."
+   }
+  ],
+  "sources": [
+   {
+    "title": "A General Problem-Solving Program for a Computer",
+    "url": "https://iiif.library.cmu.edu/file/Newell_box00039_fld03042_doc0001/Newell_box00039_fld03042_doc0001.pdf",
+    "evidence": "La versión publicada en julio registra la presentación en París del 15 al 20 de junio y explica el análisis de medios y fines."
+   }
+  ],
+  "threads": [
+   "busqueda",
+   "representacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "samuel-damas-aprendizaje",
+  "start": "1959-07-01",
+  "end": "1959-08-01",
+  "precision": "month",
+  "dateLabel": "Julio de 1959 · publicación",
+  "lane": "systems",
+  "title": "Samuel compara dos formas de aprender a jugar damas",
+  "actors": "Arthur L. Samuel, IBM",
+  "location": "",
+  "body": "Samuel documenta dos variantes de un programa de damas: una guarda posiciones con sus valores calculados y la otra ajusta rasgos y pesos de una función de evaluación. Los experimentos comparan el valor de recordar posiciones concretas con el de aprovechar la experiencia en posiciones distintas.",
+  "contributions": [
+   {
+    "thread": "aprendizaje",
+    "verb": "Compara",
+    "note": "La memorización y el ajuste de una función de evaluación aprovechan la experiencia de formas distintas."
+   },
+   {
+    "thread": "busqueda",
+    "verb": "Combina",
+    "note": "La función aprendida puntúa las posiciones alcanzadas al anticipar jugadas."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Some Studies in Machine Learning Using the Game of Checkers",
+    "url": "https://gwern.net/doc/reinforcement-learning/model-free/1959-samuel.pdf",
+    "evidence": "El pie del artículo indica julio de 1959 y las secciones sobre memorización y generalización describen ambos métodos y sus pruebas."
+   }
+  ],
+  "threads": [
+   "aprendizaje",
+   "busqueda"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "lisp-articulo",
+  "start": "1960-04-01",
+  "end": "1960-05-01",
+  "precision": "month",
+  "dateLabel": "Abril de 1960 · publicación",
+  "lane": "science",
+  "title": "Lisp describe programas y datos con expresiones simbólicas",
+  "actors": "John McCarthy, MIT",
+  "location": "",
+  "body": "McCarthy publicó una descripción de Lisp que define expresiones simbólicas, operaciones sobre listas y funciones recursivas. La función eval muestra cómo el lenguaje puede interpretar expresiones que representan sus programas, lo que permite manipular código con las mismas operaciones que se aplican a otros datos simbólicos.",
+  "contributions": [
+   {
+    "thread": "simbolica",
+    "verb": "Define",
+    "note": "Las expresiones simbólicas sirven para representar datos y para escribir programas evaluables."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I",
+    "url": "https://www.cs.tufts.edu/~nr/cs257/archive/john-mccarthy/recursive.pdf",
+    "evidence": "La primera página identifica la publicación de abril de 1960. Las secciones 3–4 definen las expresiones simbólicas y la evaluación."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "widrow-hoff-adaline",
+  "start": "1960-08-01",
+  "end": "1960-09-01",
+  "precision": "month",
+  "dateLabel": "Agosto de 1960 · publicación en actas",
+  "lane": "systems",
+  "title": "Adaline ajusta un circuito clasificador a partir del error",
+  "actors": "Bernard Widrow y Marcian E. Hoff Jr., Universidad de Stanford",
+  "location": "",
+  "body": "Widrow y Hoff describen un clasificador construido con un tablero de 4 por 4 interruptores para introducir patrones y otro interruptor para indicar la salida deseada. Durante el entrenamiento, la diferencia entre el valor deseado y la salida lineal orienta el ajuste de los pesos, que luego se usan para clasificar patrones, incluso distorsionados.",
+  "contributions": [
+   {
+    "thread": "redes",
+    "verb": "Construyen",
+    "note": "Una unidad lineal adaptable combina las entradas con pesos ajustables."
+   },
+   {
+    "thread": "aprendizaje",
+    "verb": "Ajustan",
+    "note": "El error de cada ejemplo indica cómo corregir la combinación lineal."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Adaptive Switching Circuits",
+    "url": "https://www-isl.stanford.edu/~widrow/papers/c1960adaptiveswitching.pdf",
+    "evidence": "Las secciones B–D describen la unidad adaptable, el prototipo y el ajuste por error."
+   },
+   {
+    "title": "Widrow Publications · Universidad de Stanford",
+    "url": "https://isl.stanford.edu/~widrow/publications.html",
+    "evidence": "La entrada de las actas de la IRE WESCON fecha esa versión en agosto de 1960."
+   }
+  ],
+  "threads": [
+   "redes",
+   "aprendizaje"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "michie-menace-experimentos",
+  "start": "1963-11-01",
+  "end": "1963-12-01",
+  "precision": "month",
+  "dateLabel": "Noviembre de 1963 · publicación",
+  "lane": "systems",
+  "title": "MENACE aprende a jugar al tres en raya por ensayo y error",
+  "actors": "Donald Michie",
+  "location": "",
+  "body": "Michie publicó experimentos con MENACE, un dispositivo de cajas de fósforos y cuentas de colores cuyo funcionamiento también simuló en una computadora Pegasus 2. Al terminar la partida, se añadían o retiraban cuentas de las cajas usadas y así cambiaban las probabilidades de repetir las jugadas que habían llevado al resultado.",
+  "contributions": [
+   {
+    "thread": "refuerzo",
+    "verb": "Actualiza",
+    "note": "El resultado de la partida cambia las probabilidades de jugadas realizadas antes de conocerlo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Experiments on the Mechanization of Game-Learning, Part I",
+    "url": "https://gwern.net/doc/reinforcement-learning/model-free/1963-michie.pdf",
+    "evidence": "El resumen y el apartado sobre la máquina de cajas describen el dispositivo, la simulación y la regla de recompensa."
+   },
+   {
+    "title": "Experiments on the Mechanization of Game-Learning · ficha editorial",
+    "url": "https://doi.org/10.1093/comjnl/6.3.232",
+    "evidence": "El volumen 6, número 3 de The Computer Journal corresponde a noviembre de 1963."
+   }
+  ],
+  "threads": [
+   "refuerzo"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "robinson-resolucion",
+  "start": "1965-01-01",
+  "end": "1965-02-01",
+  "precision": "month",
+  "dateLabel": "Enero de 1965 · publicación",
+  "lane": "science",
+  "title": "Robinson formula la resolución para demostrar teoremas",
+  "actors": "John Alan Robinson",
+  "location": "",
+  "body": "Robinson publica un método de deducción para fórmulas de primer orden en forma de cláusulas. La regla de resolución combina el ajuste de variables con un paso de inferencia y permite demostrar una conclusión buscando una contradicción tras añadir su negación a las premisas.",
+  "contributions": [
+   {
+    "thread": "simbolica",
+    "verb": "Unifica",
+    "note": "La resolución ajusta los términos compatibles y combina las cláusulas correspondientes en un mismo paso de inferencia."
+   }
+  ],
+  "sources": [
+   {
+    "title": "A Machine-Oriented Logic Based on the Resolution Principle",
+    "url": "https://web.stanford.edu/class/linguist289/robinson65.pdf",
+    "evidence": "La primera página fecha el artículo en enero de 1965. El resumen y las secciones 1–2 explican la resolución y la prueba por refutación."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "eliza",
+  "start": "1966-01-01",
+  "end": "1966-02-01",
+  "precision": "month",
+  "dateLabel": "Enero de 1966",
+  "lane": "systems",
+  "title": "Weizenbaum presenta ELIZA",
+  "actors": "Joseph Weizenbaum · MIT",
+  "location": "",
+  "body": "ELIZA mantiene conversaciones escritas mediante guiones, reconocimiento de palabras clave y reglas de transformación.",
+  "contribution": "Aplica procesamiento simbólico a un programa de diálogo. La fecha corresponde a la descripción publicada en Communications of the ACM.",
+  "threads": [
+   "simbolica"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "ACM · ELIZA",
+    "url": "https://doi.org/10.1145/365153.365168",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "shakey",
+  "start": "1966-01-01",
+  "end": "1973-01-01",
+  "precision": "range",
+  "dateLabel": "1966–1972 · proyecto",
+  "lane": "systems",
+  "title": "Shakey enlaza percepción, planificación y acción",
+  "actors": "Artificial Intelligence Center · SRI",
+  "location": "",
+  "body": "El equipo de SRI desarrolla un robot móvil capaz de percibir su entorno y ejecutar planes para realizar tareas. El intervalo abarca el proyecto.",
+  "contribution": "Aplica la planificación a un agente físico. Sirve de punto de partida para seguir la historia de los agentes.",
+  "threads": [
+   "agentes",
+   "busqueda",
+   "simbolica"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "SRI · Shakey the Robot",
+    "url": "https://www.sri.com/publication/artificial-intelligence-pubs/shakey-the-robot-pub/",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "alpac-informe-traduccion",
+  "start": "1966-01-01",
+  "end": "1967-01-01",
+  "precision": "year",
+  "dateLabel": "1966 · informe publicado",
+  "lane": "society",
+  "title": "El informe ALPAC pide medir el rendimiento de la traducción automática",
+  "actors": "Automatic Language Processing Advisory Committee, National Research Council",
+  "location": "Washington D. C., Estados Unidos",
+  "body": "El comité evaluó la traducción automática y la comparó con la traducción humana y con herramientas de asistencia. Recomendó apoyar la lingüística computacional como investigación y financiar métodos para medir la calidad, la rapidez y el costo de traducir con ayuda de computadoras.",
+  "contributions": [
+   {
+    "thread": "evaluacion",
+    "verb": "Recomienda",
+    "note": "Las propuestas de traducción asistida se comparan mediante criterios observables de calidad, tiempo y costo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Language and Machines: Computers in Translation and Linguistics",
+    "url": "https://aclanthology.org/www.mt-archive.info/50/ALPAC-1966.pdf",
+    "evidence": "La portada fecha el informe en 1966 y las recomendaciones, en las páginas impresas 34–35, especifican qué medir y qué investigación apoyar."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "astar-articulo",
+  "start": "1968-07-01",
+  "end": "1968-08-01",
+  "precision": "month",
+  "dateLabel": "Julio de 1968 · publicación",
+  "lane": "science",
+  "title": "A* guía la búsqueda de rutas de costo mínimo",
+  "actors": "Peter E. Hart, Nils J. Nilsson y Bertram Raphael",
+  "location": "",
+  "body": "Los autores presentan A*, que ordena las rutas parciales sumando el costo ya recorrido y una estimación del costo que falta hasta la meta. Demuestran que, bajo las condiciones del artículo, si esa estimación nunca sobrestima el costo restante, el algoritmo encuentra un camino de costo mínimo.",
+  "contributions": [
+   {
+    "thread": "busqueda",
+    "verb": "Garantiza",
+    "note": "Una estimación que sirve de cota inferior orienta la exploración y conserva la garantía sobre el costo del camino."
+   }
+  ],
+  "sources": [
+   {
+    "title": "A Formal Basis for the Heuristic Determination of Minimum Cost Paths",
+    "url": "https://people.stfx.ca/jdelamer/courses/csci-564/_downloads/b2220c66675ddde471ca1795147b8e86/A_Formal_Basis_for_the_Heuristic_Determination_of_Minimum_Cost_Paths.pdf",
+    "evidence": "La cabecera indica julio de 1968. La definición de A* y el resultado de admisibilidad sustentan el criterio de selección y la garantía."
+   }
+  ],
+  "threads": [
+   "busqueda"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "ijcai-washington",
+  "start": "1969-05-07",
+  "end": "1969-05-10",
+  "precision": "range",
+  "dateLabel": "7–9 de mayo de 1969 · conferencia",
+  "lane": "society",
+  "title": "Washington acoge la primera conferencia IJCAI",
+  "actors": "International Joint Conference on Artificial Intelligence",
+  "location": "Washington D. C., Estados Unidos",
+  "body": "La primera International Joint Conference on Artificial Intelligence reunió trabajos sobre reconocimiento de patrones, demostración de teoremas y procesamiento del lenguaje. Sus actas reúnen 62 ponencias y permiten ver qué problemas y métodos se discutían juntos bajo el nombre de inteligencia artificial.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Proceedings of the First International Joint Conference on Artificial Intelligence",
+    "url": "https://ijcai.org/proceedings/1969/",
+    "evidence": "La cabecera oficial precisa la sede, los tres días de la conferencia y el número de trabajos. El índice documenta la variedad temática."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "strips-planificacion",
+  "start": "1971-01-01",
+  "end": "1972-01-01",
+  "precision": "year",
+  "dateLabel": "1971 · publicación",
+  "lane": "science",
+  "title": "STRIPS representa las acciones por lo que cambian en el mundo",
+  "actors": "Richard E. Fikes y Nils J. Nilsson, Stanford Research Institute",
+  "location": "",
+  "body": "Fikes y Nilsson describen un planificador que busca una secuencia de acciones para convertir el estado inicial en uno que cumpla la meta. Cada operador especifica qué condiciones permiten aplicarlo y qué afirmaciones se añaden o se retiran del modelo del mundo tras aplicarlo.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Representa",
+    "note": "Las precondiciones determinan cuándo se puede actuar y las listas de adición y eliminación describen qué cambia."
+   },
+   {
+    "thread": "agentes",
+    "verb": "Planifica",
+    "note": "El sistema encadena operadores hasta que el modelo satisface la meta."
+   }
+  ],
+  "sources": [
+   {
+    "title": "STRIPS: A New Approach to the Application of Theorem Proving to Problem Solving",
+    "url": "https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/strips.pdf",
+    "evidence": "La cabecera de Artificial Intelligence indica 1971. El resumen y la descripción de los operadores sustentan la búsqueda y el modelo de cambios."
+   }
+  ],
+  "threads": [
+   "representacion",
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "shrdlu-articulo",
+  "start": "1972-01-01",
+  "end": "1973-01-01",
+  "precision": "year",
+  "dateLabel": "1972 · publicación",
+  "lane": "systems",
+  "title": "SHRDLU relaciona instrucciones en inglés con acciones sobre bloques",
+  "actors": "Terry Winograd, MIT",
+  "location": "Cambridge, Massachusetts, Estados Unidos",
+  "body": "Winograd publica la descripción de un programa que responde preguntas, pide aclaraciones y ejecuta instrucciones sobre un mundo simulado de bloques. El sistema combina gramática, análisis del significado e inferencia para relacionar las palabras del usuario con objetos, estados y acciones de ese entorno.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Relaciona",
+    "note": "El programa interpreta las expresiones lingüísticas con ayuda de un modelo explícito de los objetos."
+   },
+   {
+    "thread": "agentes",
+    "verb": "Ejecuta",
+    "note": "El sistema convierte instrucciones interpretadas en acciones dentro del mundo simulado."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Understanding Natural Language",
+    "url": "https://teaching.bb-ai.net/Student-Projects/Winograd-Challenge-Papers/Winograd-1972-Understanding-Natural-Language.pdf",
+    "evidence": "La primera página identifica Cognitive Psychology 3 (1972), explica los componentes y anticipa el diálogo de ejemplo con el mundo de bloques."
+   }
+  ],
+  "threads": [
+   "representacion",
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "informe-lighthill",
+  "start": "1973-04-01",
+  "end": "1973-05-01",
+  "precision": "month",
+  "dateLabel": "Abril de 1973 · publicación del informe",
+  "lane": "society",
+  "title": "El consejo británico de investigación publica la evaluación de Lighthill",
+  "actors": "James Lighthill y Science Research Council",
+  "location": "Reino Unido",
+  "body": "El Science Research Council publicó en abril de 1973 la evaluación que Lighthill había preparado en 1972 ante el aumento de las solicitudes de apoyo para investigar en IA. Su análisis señalaba el crecimiento combinatorio de las alternativas como un obstáculo para ampliar sistemas más allá de ejemplos pequeños, y ofrecía al consejo británico criterios para valorar las propuestas que recibía.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Artificial Intelligence: A General Survey",
+    "url": "https://rodsmith.nz/wp-content/uploads/Lighthill_1973_Report.pdf",
+    "evidence": "La introducción explica el encargo y fecha el manuscrito en julio de 1972. La sección 3 analiza la explosión combinatoria."
+   },
+   {
+    "title": "Lighthill Papers, expediente K/684",
+    "url": "https://archives.ucl.ac.uk/CALMVIEW/TreeBrowse.aspx?field=RefNo&key=LIGHTHILL%2FK%2F668-685%2F683-685&src=CalmView.Catalog",
+    "evidence": "El archivo identifica la edición del Science Research Council de abril de 1973."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "mycin-consulta",
+  "start": "1975-08-01",
+  "end": "1975-09-01",
+  "precision": "month",
+  "dateLabel": "Agosto de 1975 · publicación sobre el prototipo",
+  "lane": "systems",
+  "title": "MYCIN recomienda antibióticos y explica sus decisiones",
+  "actors": "Edward H. Shortliffe, Randall Davis, Stanton G. Axline, Bruce G. Buchanan, C. Cordell Green y Stanley N. Cohen",
+  "location": "Universidad de Stanford, Estados Unidos",
+  "body": "El equipo de Stanford publicó el diseño de MYCIN, un prototipo que usaba datos proporcionados por el médico y reglas de especialistas para recomendar tratamiento antibiótico en infecciones bacterianas. El sistema podía responder preguntas sobre su razonamiento y recoger nuevas reglas en diálogo con expertos, dos tareas decisivas para revisar y mantener sus recomendaciones.",
+  "contributions": [
+   {
+    "thread": "expertos",
+    "verb": "Codifica",
+    "note": "expresa criterios terapéuticos como reglas de consulta"
+   },
+   {
+    "thread": "representacion",
+    "verb": "Explica",
+    "note": "permite consultar el razonamiento detrás de una recomendación"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Computer-based consultations in clinical therapeutics: Explanation and rule acquisition capabilities of the MYCIN system",
+    "url": "https://www.sciencedirect.com/science/article/pii/0010480975900099",
+    "evidence": "El número de agosto de 1975 y el resumen describen los módulos de consulta, explicación y adquisición de reglas."
+   }
+  ],
+  "threads": [
+   "expertos",
+   "representacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "dendral",
+  "start": "1978-08-01",
+  "end": "1978-09-01",
+  "precision": "month",
+  "dateLabel": "Agosto de 1978 · artículo",
+  "lane": "science",
+  "title": "DENDRAL y Meta-DENDRAL explican el papel del conocimiento químico",
+  "actors": "Bruce Buchanan y Edward Feigenbaum · Stanford",
+  "location": "",
+  "body": "Los autores describen cómo DENDRAL restringe la búsqueda de estructuras moleculares con conocimiento químico y cómo Meta-DENDRAL infiere reglas a partir de datos.",
+  "contribution": "Documenta una familia de sistemas expertos y permite comparar el conocimiento codificado con el aprendizaje de reglas. La fecha corresponde al artículo de balance.",
+  "threads": [
+   "expertos",
+   "representacion",
+   "busqueda",
+   "simbolica",
+   "aprendizaje"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Artificial Intelligence · DENDRAL and Meta-DENDRAL",
+    "url": "https://doi.org/10.1016/0004-3702(78)90010-3",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "xcon-dec",
+  "start": "1980-01-01",
+  "end": "1980-02-01",
+  "precision": "month",
+  "dateLabel": "Enero de 1980 · comienzo del uso documentado",
+  "lane": "systems",
+  "title": "DEC incorpora R1, conocido como XCON, a la configuración de pedidos",
+  "actors": "John McDermott, Carnegie Mellon University y Digital Equipment Corporation",
+  "location": "Estados Unidos",
+  "body": "R1 empezó a configurar pedidos de computadoras VAX para Digital Equipment Corporation en enero de 1980. Sus reglas convertían una lista de componentes solicitados en una configuración instalable, y el artículo de McDermott ya registraba más de 500 pedidos procesados y la integración del sistema en manufactura.",
+  "contributions": [
+   {
+    "thread": "expertos",
+    "verb": "Automatiza",
+    "note": "aplica reglas de compatibilidad y montaje a pedidos reales"
+   }
+  ],
+  "sources": [
+   {
+    "title": "R1: An Expert in the Computer Systems Domain",
+    "url": "https://cdn.aaai.org/AAAI/1980/AAAI80-076.pdf",
+    "evidence": "Las páginas 269–271 describen las reglas de configuración y registran más de 500 pedidos desde enero de 1980, así como su integración en manufactura."
+   }
+  ],
+  "threads": [
+   "expertos"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "japon-quinta-generacion",
+  "start": "1982-01-01",
+  "end": "1983-01-01",
+  "precision": "year",
+  "dateLabel": "1982 · inicio del programa",
+  "lane": "society",
+  "title": "Japón inicia el proyecto de computadoras de quinta generación",
+  "actors": "Ministerio de Comercio Internacional e Industria de Japón e ICOT",
+  "location": "Japón",
+  "body": "El ministerio japonés puso en marcha un programa de investigación y desarrollo orientado al procesamiento de conocimiento, con el ICOT como organización coordinadora. El programa llevó esa meta al diseño de computadoras y produjo prototipos de inferencia paralela para evaluar sus componentes.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Start of the 5th Generation Computer Project for Knowledge-Based Information Processing",
+    "url": "https://museum.ipsj.or.jp/en/computer/other/0002.html",
+    "evidence": "La ficha institucional del museo documenta el inicio en 1982, el papel del ministerio y del ICOT y la finalidad de los prototipos."
+   },
+   {
+    "title": "Outline of the Fifth Generation Computer Systems Project and ICOT Activities",
+    "url": "https://www.uedalab.jp/AITEC_ICOT_ARCHIVES/ICOT/Museum/TRTM/TR/tr0523.html",
+    "evidence": "El índice del informe técnico del ICOT distingue la formación del proyecto y su etapa inicial de 1982 a 1984."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "programa-alvey",
+  "start": "1983-04-28",
+  "end": "1983-04-29",
+  "precision": "day",
+  "dateLabel": "28 de abril de 1983 · anuncio parlamentario",
+  "lane": "society",
+  "title": "El Reino Unido anuncia financiación compartida para el programa Alvey",
+  "actors": "Patrick Jenkin, Gobierno británico e industria de tecnologías de la información",
+  "location": "Londres, Reino Unido",
+  "body": "El secretario de Industria anunció en la Cámara de los Comunes un programa colaborativo de investigación en tecnologías avanzadas, valorado en 350 millones de libras, con cerca del 60 por ciento a cargo del Gobierno. La apuesta incluía sistemas inteligentes basados en conocimiento junto a otras áreas de informática avanzada y repartía el costo de investigación entre el sector público y la industria.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Advanced Information Technology, Hansard",
+    "url": "https://api.parliament.uk/historic-hansard/commons/1983/apr/28/advanced-information-technology",
+    "evidence": "La declaración ministerial del 28 de abril identifica el programa, el presupuesto total y la fracción pública."
+   },
+   {
+    "title": "Alvey Programme, Hansard",
+    "url": "https://hansard.parliament.uk/Commons/1985-10-30/debates/477a35b0-1597-41d2-8709-62f1ef05b9d5/AlveyProgramme",
+    "evidence": "El intercambio identifica los sistemas inteligentes basados en conocimiento entre las áreas del programa."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "darpa-strategic-computing",
+  "start": "1983-10-28",
+  "end": "1983-10-29",
+  "precision": "day",
+  "dateLabel": "28 de octubre de 1983 · publicación del plan",
+  "lane": "society",
+  "title": "DARPA publica su plan de computación estratégica",
+  "actors": "Defense Advanced Research Projects Agency (DARPA)",
+  "location": "Estados Unidos",
+  "body": "DARPA publicó un plan para financiar investigación en inteligencia de máquinas y vincularla con demostraciones para el sector de defensa estadounidense. El programa trataba la visión, el habla, el lenguaje natural y los sistemas expertos como líneas de trabajo que debían desarrollarse junto con la arquitectura de computadoras y la microelectrónica.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Strategic Computing, resumen ejecutivo del plan de DARPA",
+    "url": "https://theclassifiedrecord.com/documents/darpa-strategic-computing-1983/primary-documents",
+    "evidence": "La transcripción identifica la fecha del plan ADA141982 y reproduce el resumen ejecutivo sobre el inicio y los objetivos."
+   },
+   {
+    "title": "Strategic Computing, ficha del National Technical Information Service",
+    "url": "https://ntrl.ntis.gov/NTRL/dashboard/searchResults/titleDetail/ADA141982.xhtml",
+    "evidence": "La ficha oficial confirma autoría, año y áreas técnicas en el resumen del informe."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "cyc-inicio",
+  "start": "1984-01-01",
+  "end": "1985-01-01",
+  "precision": "year",
+  "dateLabel": "1984 · inicio del proyecto",
+  "lane": "systems",
+  "title": "Cyc empieza a codificar conocimiento de sentido común",
+  "actors": "Douglas B. Lenat y Mary Shepherd",
+  "location": "Estados Unidos",
+  "body": "Lenat y Shepherd empezaron a construir una base donde las suposiciones cotidianas pudieran expresarse como hechos y reglas utilizables por una computadora. El trabajo obligó a decidir en qué contextos se podía dar por válido cada enunciado y a crear herramientas para que un equipo mantuviera la base a medida que crecía.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Contextualiza",
+    "note": "explicita los supuestos bajo los que vale una afirmación"
+   },
+   {
+    "thread": "ontologias",
+    "verb": "Organiza",
+    "note": "describe categorías generales y relaciones entre conceptos cotidianos"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CYC: A Large-Scale Investment in Knowledge Infrastructure",
+    "url": "https://sites.cc.gatech.edu/fac/Charles.Isbell/classes/reading/papers/lenat95cyc.pdf",
+    "evidence": "Lenat fecha en 1984 el comienzo del trabajo con Shepherd y describe los contextos y las herramientas de edición en Technical Lessons Learned."
+   }
+  ],
+  "threads": [
+   "representacion",
+   "ontologias"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "pearl-redes-creencia",
+  "start": "1986-09-01",
+  "end": "1986-10-01",
+  "precision": "month",
+  "dateLabel": "Septiembre de 1986 · publicación",
+  "lane": "science",
+  "title": "Pearl describe cómo propagar evidencia en redes de creencia",
+  "actors": "Judea Pearl, Universidad de California en Los Ángeles",
+  "location": "Estados Unidos",
+  "body": "Pearl publicó un método para representar dependencias probabilísticas mediante un grafo y actualizar las creencias cuando aparecen observaciones. En redes con un solo camino entre cada par de nodos, los cálculos se podían hacer mediante mensajes locales, lo que precisaba cuándo la estructura del conocimiento permitía simplificar la inferencia.",
+  "contributions": [
+   {
+    "thread": "probabilistica",
+    "verb": "Actualiza",
+    "note": "propaga evidencia entre variables relacionadas"
+   },
+   {
+    "thread": "representacion",
+    "verb": "Estructura",
+    "note": "expresa dependencias entre variables mediante enlaces dirigidos"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Fusion, propagation, and structuring in belief networks",
+    "url": "https://www.cs.cmu.edu/~bhiksha/courses/10-601/bayesnets/Pearl.pdf",
+    "evidence": "El encabezado identifica el volumen de 1986 y el resumen distingue la propagación local en árboles y redes con caminos únicos."
+   },
+   {
+    "title": "Fusion, propagation, and structuring in belief networks, ficha editorial",
+    "url": "https://www.sciencedirect.com/science/article/pii/000437028690072X",
+    "evidence": "La ficha de Artificial Intelligence fecha el número en septiembre de 1986."
+   }
+  ],
+  "threads": [
+   "probabilistica",
+   "representacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "backprop",
+  "start": "1986-10-09",
+  "end": "1986-10-10",
+  "precision": "day",
+  "dateLabel": "9 de octubre de 1986",
+  "lane": "science",
+  "title": "La retropropagación permite aprender representaciones internas",
+  "actors": "David Rumelhart, Geoffrey Hinton y Ronald Williams",
+  "location": "",
+  "body": "El artículo muestra cómo ajustar los pesos en redes con unidades ocultas para aprender representaciones útiles a partir de ejemplos.",
+  "contribution": "Demuestra un uso de la retropropagación en redes multicapa. La fecha identifica este artículo dentro de una historia más larga del método.",
+  "threads": [
+   "redes",
+   "aprendizaje"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Nature · Learning representations by back-propagating errors",
+    "url": "https://doi.org/10.1038/323533a0",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "ibm-traduccion-estadistica",
+  "start": "1990-06-01",
+  "end": "1990-07-01",
+  "precision": "month",
+  "dateLabel": "Junio de 1990 · publicación",
+  "lane": "science",
+  "title": "IBM estima un modelo de traducción a partir de textos bilingües",
+  "actors": "Peter F. Brown, John Cocke, Stephen A. y Vincent J. Della Pietra, Fredrick Jelinek, John D. Lafferty, Robert L. Mercer y Paul S. Roossin",
+  "location": "IBM Research, Estados Unidos",
+  "body": "El equipo describió un sistema que estimaba probabilidades de traducción a partir de actas parlamentarias canadienses en francés e inglés. Al separar el modelo de traducción del modelo de lengua, los autores mostraron cómo combinar evidencia de equivalencia entre idiomas con una estimación de qué secuencias resultan plausibles en el idioma de salida.",
+  "contributions": [
+   {
+    "thread": "aprendizaje",
+    "verb": "Estima",
+    "note": "ajusta parámetros a partir de pares de oraciones"
+   },
+   {
+    "thread": "probabilistica",
+    "verb": "Combina",
+    "note": "usa probabilidades de traducción y de secuencias en la lengua de salida"
+   }
+  ],
+  "sources": [
+   {
+    "title": "A Statistical Approach to Machine Translation",
+    "url": "https://aclanthology.org/J90-2002.pdf",
+    "evidence": "La formulación probabilística describe la búsqueda de traducciones y la evaluación usa actas bilingües del Parlamento canadiense."
+   },
+   {
+    "title": "Computational Linguistics, volumen 16, número 2",
+    "url": "https://aclanthology.org/J90-2002/",
+    "evidence": "El registro bibliográfico de la revista identifica el número de junio de 1990 y la autoría."
+   }
+  ],
+  "threads": [
+   "aprendizaje",
+   "probabilistica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "watkins-dayan-q-learning",
+  "start": "1992-05-01",
+  "end": "1992-06-01",
+  "precision": "month",
+  "dateLabel": "Mayo de 1992 · publicación",
+  "lane": "science",
+  "title": "Watkins y Dayan prueban la convergencia de Q-learning",
+  "actors": "Christopher J. C. H. Watkins y Peter Dayan",
+  "location": "Reino Unido",
+  "body": "Watkins y Dayan publicaron una prueba de convergencia para un algoritmo que aprende, a partir de recompensas observadas, cuánto conviene cada acción en cada estado. El resultado precisó condiciones para aprender una política óptima sin un modelo de las transiciones, entre ellas volver a probar las acciones en los estados y almacenar los valores en una tabla.",
+  "contributions": [
+   {
+    "thread": "refuerzo",
+    "verb": "Demuestra",
+    "note": "establece las condiciones de convergencia del aprendizaje tabular de valores de acción"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Technical Note: Q-Learning",
+    "url": "https://link.springer.com/article/10.1023/A:1022676722315",
+    "evidence": "La ficha editorial fecha el artículo en mayo de 1992 y el resumen enuncia la convergencia con muestreo repetido y representación discreta."
+   }
+  ],
+  "threads": [
+   "refuerzo"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "trec-primera-conferencia",
+  "start": "1992-11-04",
+  "end": "1992-11-07",
+  "precision": "range",
+  "dateLabel": "Del 4 al 6 de noviembre de 1992 · evaluación comparativa",
+  "lane": "society",
+  "title": "TREC compara sistemas de búsqueda con una colección compartida",
+  "actors": "Donna Harman, NIST, ARPA y equipos participantes",
+  "location": "Maryland, Estados Unidos",
+  "body": "NIST y ARPA reunieron a investigadores de universidades y empresas para comparar sistemas de recuperación de texto con una colección común de documentos y temas de consulta. Al compartir esas condiciones y los juicios de relevancia, los equipos podían interpretar diferencias de desempeño que eran difíciles de atribuir cuando cada grupo usaba sus propios textos.",
+  "contributions": [
+   {
+    "thread": "evaluacion",
+    "verb": "Compara",
+    "note": "usa documentos, temas y criterios de relevancia comunes"
+   }
+  ],
+  "sources": [
+   {
+    "title": "TREC-25, retrospectiva de Susan Dumais",
+    "url": "https://trec.nist.gov/celebration/TREC25-SDumais-Nov2016_share.pdf#page=10",
+    "evidence": "La diapositiva dedicada a TREC-1 identifica las fechas del 4 al 6 de noviembre de 1992."
+   },
+   {
+    "title": "Text REtrieval Conference (TREC) 1992, archivo de NIST",
+    "url": "https://pages.nist.gov/trec-browser/trec1/overview/",
+    "evidence": "Las descripciones de las tareas ad hoc y de encaminamiento precisan qué documentos, temas y juicios de relevancia se compartían."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gruber-ontolingua",
+  "start": "1993-01-01",
+  "end": "1994-01-01",
+  "precision": "year",
+  "dateLabel": "1993 · publicación",
+  "lane": "science",
+  "title": "Ontolingua traduce especificaciones de ontologías entre sistemas",
+  "actors": "Thomas R. Gruber, Knowledge Systems Laboratory de Stanford",
+  "location": "Estados Unidos",
+  "body": "Gruber publicó un método para escribir definiciones de conceptos y relaciones en un lenguaje declarativo común y traducirlas a distintos sistemas de representación. La propuesta respondía a un problema práctico de los sistemas basados en conocimiento, que necesitaban compartir vocabulario aun cuando sus programas de inferencia usaran lenguajes distintos.",
+  "contributions": [
+   {
+    "thread": "ontologias",
+    "verb": "Traduce",
+    "note": "genera especificaciones para distintos lenguajes a partir de una definición común"
+   }
+  ],
+  "sources": [
+   {
+    "title": "A Translation Approach to Portable Ontology Specifications",
+    "url": "https://tomgruber.org/writing/ontolingua-kaj-1993/",
+    "evidence": "El archivo del autor identifica la publicación en 1993 y expone el problema de portabilidad y el enfoque de traducción."
+   }
+  ],
+  "threads": [
+   "ontologias"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "rao-georgeff-bdi",
+  "start": "1995-01-01",
+  "end": "1996-01-01",
+  "precision": "year",
+  "dateLabel": "1995 · publicación en ICMAS",
+  "lane": "science",
+  "title": "Rao y Georgeff conectan la lógica de agentes BDI con su implementación",
+  "actors": "Anand S. Rao y Michael P. Georgeff, Australian Artificial Intelligence Institute",
+  "location": "",
+  "body": "Rao y Georgeff presentaron en ICMAS una arquitectura que distingue la información del agente, sus objetivos y los cursos de acción que se compromete a seguir. El artículo relacionó esa descripción lógica con un intérprete capaz de seleccionar planes y responder a cambios del entorno mientras los ejecuta.",
+  "contributions": [
+   {
+    "thread": "agentes",
+    "verb": "Implementa",
+    "note": "relaciona creencias, deseos e intenciones con selección y ejecución de planes"
+   }
+  ],
+  "sources": [
+   {
+    "title": "BDI Agents: From Theory to Practice",
+    "url": "https://cdn.aaai.org/ICMAS/1995/ICMAS95-042.pdf",
+    "evidence": "El encabezado de ICMAS 1995, el resumen y la descripción del intérprete documentan el vínculo entre la lógica BDI y su ejecución."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "cortes-vapnik-svm",
+  "start": "1995-09-01",
+  "end": "1995-10-01",
+  "precision": "month",
+  "dateLabel": "Septiembre de 1995 · publicación",
+  "lane": "science",
+  "title": "Cortes y Vapnik extienden la clasificación por margen a datos no separables",
+  "actors": "Corinna Cortes y Vladimir Vapnik, AT&T Bell Laboratories",
+  "location": "Estados Unidos",
+  "body": "Cortes y Vapnik publicaron una formulación que permite entrenar clasificadores de margen amplio cuando ningún separador del espacio de características clasifica sin errores todos los ejemplos de entrenamiento. Evaluaron el método en reconocimiento de dígitos escritos a mano, donde compararon con otros clasificadores el desempeño fuera de las muestras de entrenamiento.",
+  "contributions": [
+   {
+    "thread": "aprendizaje",
+    "verb": "Extiende",
+    "note": "permite violaciones del margen con una penalización al ajustar el clasificador"
+   },
+   {
+    "thread": "evaluacion",
+    "verb": "Contrasta",
+    "note": "compara clasificadores en una prueba de reconocimiento de dígitos"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Support-Vector Networks",
+    "url": "https://homepages.math.uic.edu/~lreyzin/papers/cortes95.pdf",
+    "evidence": "Las secciones sobre datos no separables y experimentos presentan la formulación y las pruebas con dígitos."
+   },
+   {
+    "title": "Support-vector networks, ficha editorial",
+    "url": "https://link.springer.com/article/10.1007/BF00994018",
+    "evidence": "Machine Learning fecha el artículo en septiembre de 1995."
+   }
+  ],
+  "threads": [
+   "aprendizaje",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "deep-blue-revancha",
+  "start": "1997-05-01",
+  "end": "1997-06-01",
+  "precision": "month",
+  "dateLabel": "Mayo de 1997 · encuentro público",
+  "lane": "systems",
+  "title": "Deep Blue vence a Garry Kasparov en la revancha",
+  "actors": "IBM Research, equipo de Deep Blue y Garry Kasparov",
+  "location": "Nueva York, Estados Unidos",
+  "body": "Deep Blue ganó por 3½ a 2½ un encuentro de seis partidas contra el campeón mundial Garry Kasparov. El encuentro puso a prueba en público un sistema que combinaba búsqueda en paralelo, evaluación de posiciones y conocimiento ajedrecístico dentro de los límites de tiempo del torneo.",
+  "contributions": [
+   {
+    "thread": "busqueda",
+    "verb": "Acelera",
+    "note": "examina posiciones en paralelo bajo un control de tiempo"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Deep Blue",
+    "url": "https://www.ibm.com/history/deep-blue",
+    "evidence": "La crónica de IBM identifica la revancha de mayo de 1997 en Nueva York, el marcador y el papel de la evaluación de posiciones y el cómputo paralelo."
+   }
+  ],
+  "threads": [
+   "busqueda"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "robocup-nagoya",
+  "start": "1997-08-23",
+  "end": "1997-08-30",
+  "precision": "range",
+  "dateLabel": "Del 23 al 29 de agosto de 1997 · competencia",
+  "lane": "systems",
+  "title": "RoboCup convierte el fútbol de robots en una prueba pública de coordinación",
+  "actors": "Organizadores de RoboCup y equipos participantes",
+  "location": "Nagoya, Japón",
+  "body": "La edición inaugural de RoboCup reunió equipos en Nagoya para competir en fútbol de robots. El juego les planteaba una tarea compartida bajo reglas comunes, en la que cada jugador tenía que ajustar su conducta a lo que hacían sus compañeros y adversarios.",
+  "contributions": [
+   {
+    "thread": "multiagente",
+    "verb": "Evalúa",
+    "note": "somete la coordinación de un equipo de robots a la interacción con otro equipo"
+   }
+  ],
+  "sources": [
+   {
+    "title": "RoboCupSoccer Middle Size League, archivo de eventos",
+    "url": "https://msl.robocup.org/events",
+    "evidence": "La tabla oficial de eventos ubica la edición de Nagoya del 23 al 29 de agosto de 1997."
+   },
+   {
+    "title": "RoboCup 2017 Nagoya, informe oficial",
+    "url": "https://2017.robocup.org/eng/official_report.html",
+    "evidence": "El informe de los organizadores identifica la edición de 1997 en Nagoya como la inaugural."
+   }
+  ],
+  "threads": [
+   "multiagente"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "competencia-planificacion-pddl",
+  "start": "1998-01-01",
+  "end": "1999-01-01",
+  "precision": "year",
+  "dateLabel": "1998 · competencia",
+  "lane": "science",
+  "title": "La competencia de planificación compara programas con problemas en PDDL",
+  "actors": "Organizadores de AIPS 1998 y equipos de Blackbox, HSP, IPP, SGP y STAN",
+  "location": "Pittsburgh, Estados Unidos",
+  "body": "La competencia reunió cinco planificadores y usó problemas escritos en PDDL, con pruebas como trasladar paquetes entre ciudades o ensamblar piezas en cierto orden. Las tareas compartidas permitieron comparar tiempo y calidad de los planes entre enfoques distintos, incluido HSP, de Blai Bonet y Héctor Geffner, de la Universidad Simón Bolívar de Venezuela.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Describe",
+    "note": "expresa dominios y problemas de planificación en un lenguaje común"
+   },
+   {
+    "thread": "evaluacion",
+    "verb": "Compara",
+    "note": "enfrenta planificadores a las mismas tareas y registra tiempos y longitudes de planes"
+   }
+  ],
+  "sources": [
+   {
+    "title": "AIPS98 Planning Competition Results",
+    "url": "https://ipc98.icaps-conference.org/",
+    "evidence": "La página original archivada enumera los equipos, la afiliación de HSP, los dominios en PDDL y los resultados de las pruebas."
+   }
+  ],
+  "threads": [
+   "representacion",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "google-pagerank-prototipo",
+  "start": "1998-01-01",
+  "end": "1999-01-01",
+  "precision": "year",
+  "dateLabel": "1998 · publicación sobre el prototipo",
+  "lane": "systems",
+  "title": "El prototipo de Google usa los enlaces para ordenar resultados",
+  "actors": "Sergey Brin y Lawrence Page, Universidad de Stanford",
+  "location": "",
+  "body": "Brin y Page describieron un buscador experimental cuyo índice abarcaba al menos 24 millones de páginas. El prototipo combinaba información textual con PageRank, que estimaba la importancia relativa de una página a partir de los enlaces recibidos y del peso de las páginas que la enlazaban.",
+  "contributions": [
+   {
+    "thread": "busqueda",
+    "verb": "Ordena",
+    "note": "incorpora la estructura de enlaces al orden de los resultados de búsqueda"
+   }
+  ],
+  "sources": [
+   {
+    "title": "The Anatomy of a Large-Scale Hypertextual Web Search Engine",
+    "url": "https://ieeemilestones.ethw.org/w/images/0/0a/Ref14b-BrinPage1998-AnatomySearchEngine.pdf",
+    "evidence": "El resumen describe el tamaño del prototipo y la sección 2.1 explica PageRank."
+   },
+   {
+    "title": "The Anatomy of a Large-Scale Hypertextual Web Search Engine, archivo de Google Research",
+    "url": "https://research.google/pubs/the-anatomy-of-a-large-scale-hypertextual-web-search-engine/",
+    "evidence": "La ficha institucional identifica el artículo de Computer Networks de 1998."
+   }
+  ],
+  "threads": [
+   "busqueda"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "ciarp-la-habana",
+  "start": "2003-11-26",
+  "end": "2003-11-30",
+  "precision": "range",
+  "dateLabel": "Del 26 al 29 de noviembre de 2003 · congreso",
+  "lane": "society",
+  "title": "La Habana reúne a la comunidad iberoamericana de reconocimiento de patrones",
+  "actors": "Comité de CIARP 2003, José Ruiz-Shulcloper y Gabriella Sanniti di Baja",
+  "location": "La Habana, Cuba",
+  "body": "La octava edición de CIARP se celebró en La Habana y abrió la participación a equipos de fuera de Iberoamérica. Sus actas reúnen trabajos de reconocimiento de patrones, visión y habla, y documentan desde Cuba una agenda de métodos y aplicaciones en campos como la robótica y el análisis de documentos.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Progress in Pattern Recognition, Speech and Image Analysis, actas de CIARP 2003",
+    "url": "https://link.springer.com/book/10.1007/b94613",
+    "evidence": "El subtítulo fija sede y fechas, y el prefacio de los organizadores describe la ampliación internacional y las áreas del programa."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "owl",
+  "start": "2004-02-10",
+  "end": "2004-02-11",
+  "precision": "day",
+  "dateLabel": "10 de febrero de 2004",
+  "lane": "society",
+  "title": "El W3C publica OWL como recomendación",
+  "actors": "World Wide Web Consortium",
+  "location": "",
+  "body": "El lenguaje para ontologías web permite describir clases, propiedades y relaciones con una semántica formal.",
+  "contribution": "Estandariza una forma de representación del conocimiento. Hace visible el trabajo simbólico durante la expansión del aprendizaje estadístico.",
+  "threads": [
+   "ontologias",
+   "representacion",
+   "simbolica"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "W3C Recommendation · OWL Web Ontology Language Overview",
+    "url": "https://www.w3.org/TR/2004/REC-owl-features-20040210/",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "imagenet-cvpr",
+  "start": "2009-01-01",
+  "end": "2010-01-01",
+  "precision": "year",
+  "dateLabel": "2009 · publicación en CVPR",
+  "lane": "science",
+  "title": "ImageNet presenta una colección de imágenes organizada por conceptos",
+  "actors": "Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li y Fei-Fei Li, Universidad de Princeton",
+  "location": "",
+  "body": "El artículo de CVPR describió una colección de unos 3,2 millones de imágenes agrupadas en 5 247 categorías de WordNet y verificadas con trabajo distribuido mediante Mechanical Turk. La jerarquía dio a los investigadores una forma de reunir ejemplos de miles de clases y estudiar el reconocimiento visual a distintos niveles de especificidad.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Organiza",
+    "note": "vincula imágenes con grupos de términos y relaciones jerárquicas de WordNet"
+   },
+   {
+    "thread": "evaluacion",
+    "verb": "Provee",
+    "note": "reúne ejemplos etiquetados para estudiar tareas de reconocimiento visual"
+   }
+  ],
+  "sources": [
+   {
+    "title": "ImageNet: A Large-Scale Hierarchical Image Database",
+    "url": "https://svl.stanford.edu/assets/publications/pdfs/ImageNet_CVPR2009.pdf",
+    "evidence": "El resumen cuantifica la versión descrita y la sección 3 explica cómo se construyó y verificó."
+   },
+   {
+    "title": "Stanford Computer Vision Lab, publicaciones",
+    "url": "https://vision.stanford.edu/publications.html",
+    "evidence": "La lista del laboratorio identifica el artículo como presentación oral en CVPR 2009."
+   }
+  ],
+  "threads": [
+   "representacion",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "watson-jeopardy",
+  "start": "2011-02-14",
+  "end": "2011-02-17",
+  "precision": "range",
+  "dateLabel": "Del 14 al 16 de febrero de 2011 · emisión de la demostración",
+  "lane": "systems",
+  "title": "Watson gana el desafío televisado de Jeopardy!",
+  "actors": "David Ferrucci y equipo de IBM Research, Jeopardy!, Ken Jennings y Brad Rutter",
+  "location": "Estados Unidos",
+  "body": "Watson se impuso a Ken Jennings y Brad Rutter en dos partidas de Jeopardy! emitidas en tres días. El concurso mostró cómo un sistema podía buscar evidencia en textos, puntuar respuestas posibles y decidir en segundos si tenía suficiente confianza para pulsar el botón, todo sin conexión a internet.",
+  "contributions": [
+   {
+    "thread": "busqueda",
+    "verb": "Recupera",
+    "note": "busca fragmentos de texto que sirvan como evidencia para respuestas posibles"
+   },
+   {
+    "thread": "evaluacion",
+    "verb": "Demuestra",
+    "note": "responde bajo las reglas y los límites de tiempo del concurso"
+   }
+  ],
+  "sources": [
+   {
+    "title": "IBM’s Watson Computing System to Challenge All Time Greatest Jeopardy! Champions",
+    "url": "https://fr.newsroom.ibm.com/2010-12-14-Watson-le-systeme-dinformation-dIBM-defie-les-plus-grands-champions",
+    "evidence": "El anuncio conjunto de diciembre de 2010 fija las emisiones para el 14, 15 y 16 de febrero de 2011."
+   },
+   {
+    "title": "Watson, Jeopardy! champion",
+    "url": "https://www.ibm.com/history/watson-jeopardy",
+    "evidence": "La retrospectiva de IBM confirma la victoria, la evaluación de evidencia, la decisión por confianza y la operación sin internet."
+   }
+  ],
+  "threads": [
+   "busqueda",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "alexnet",
+  "start": "2012-01-01",
+  "end": "2013-01-01",
+  "precision": "year",
+  "dateLabel": "2012 · publicación en NIPS",
+  "lane": "science",
+  "title": "Una red convolucional profunda clasifica imágenes de ImageNet",
+  "actors": "Alex Krizhevsky, Ilya Sutskever y Geoffrey Hinton",
+  "location": "",
+  "body": "El trabajo describe una red entrenada con GPU y evalúa su rendimiento en clasificación de imágenes a gran escala.",
+  "contribution": "Documenta el efecto combinado de arquitectura, cómputo, datos y evaluación compartida.",
+  "threads": [
+   "redes",
+   "aprendizaje",
+   "evaluacion"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "NIPS · ImageNet Classification with Deep Convolutional Neural Networks",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "dqn-atari",
+  "start": "2013-12-19",
+  "end": "2013-12-20",
+  "precision": "day",
+  "dateLabel": "19 de diciembre de 2013 · prepublicación",
+  "lane": "science",
+  "title": "Una red aprende a jugar Atari a partir de los píxeles",
+  "actors": "Volodymyr Mnih y colaboradores",
+  "location": "",
+  "body": "El equipo presentó un agente que usaba los píxeles de la pantalla para estimar la recompensa futura de sus acciones. Probó la misma arquitectura y el mismo algoritmo en siete juegos de Atari, lo que permitió comparar una estrategia común de aprendizaje en tareas de control distintas.",
+  "contributions": [
+   {
+    "thread": "refuerzo",
+    "verb": "Combina",
+    "note": "el aprendizaje Q con una red convolucional que procesa la pantalla"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Playing Atari with Deep Reinforcement Learning",
+    "url": "https://arxiv.org/abs/1312.5602",
+    "evidence": "El historial fecha el depósito y el resumen describe el método y los siete juegos."
+   }
+  ],
+  "threads": [
+   "refuerzo"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "redes-generativas-adversarias",
+  "start": "2014-06-10",
+  "end": "2014-06-11",
+  "precision": "day",
+  "dateLabel": "10 de junio de 2014 · prepublicación",
+  "lane": "science",
+  "title": "Dos redes compiten para aprender a generar muestras",
+  "actors": "Ian Goodfellow y colaboradores",
+  "location": "",
+  "body": "La prepublicación propuso entrenar un generador junto con un discriminador que intenta distinguir las muestras generadas de las reales. El juicio del discriminador sirve de señal para mejorar el generador y convierte el entrenamiento en un juego entre los dos modelos.",
+  "contributions": [
+   {
+    "thread": "generativa",
+    "verb": "Plantea",
+    "note": "un entrenamiento en el que el generador aprende al competir con un discriminador"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Generative Adversarial Networks",
+    "url": "https://arxiv.org/abs/1406.2661v1",
+    "evidence": "La versión inicial registra la fecha de depósito y formula en el resumen el juego entre generador y discriminador."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "alphago",
+  "start": "2016-01-01",
+  "end": "2016-02-01",
+  "precision": "month",
+  "dateLabel": "Enero de 2016 · artículo",
+  "lane": "science",
+  "title": "AlphaGo combina aprendizaje y búsqueda",
+  "actors": "David Silver y colaboradores · DeepMind",
+  "location": "",
+  "body": "Una red propone jugadas y otra estima el valor de una posición. La búsqueda en árbol usa esas estimaciones. El equipo entrena con partidas humanas y con partidas del sistema contra sí mismo.",
+  "contribution": "Las redes aprenden a evaluar, la búsqueda explora jugadas y el refuerzo mejora la política mediante autojuego. Los tres aportes se pueden consultar en la misma ficha.",
+  "threads": [
+   "redes",
+   "aprendizaje",
+   "busqueda",
+   "refuerzo"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Nature · Mastering the game of Go with deep neural networks and tree search",
+    "url": "https://deepmind-media.storage.googleapis.com/alphago/AlphaGoNaturePaper.pdf",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "alphago-seul",
+  "start": "2016-03-01",
+  "end": "2016-04-01",
+  "precision": "month",
+  "dateLabel": "Marzo de 2016",
+  "lane": "society",
+  "title": "El encuentro de Seúl lleva AlphaGo al público",
+  "actors": "Lee Sedol y el equipo de AlphaGo",
+  "location": "",
+  "body": "AlphaGo gana por cuatro partidas a una en el encuentro público de Seúl contra Lee Sedol.",
+  "contribution": "Expone el sistema ante jugadores y espectadores. El artículo técnico de enero y el encuentro público de marzo comparten protagonista y tienen fichas propias.",
+  "threads": [
+   "evaluacion"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Google DeepMind · AlphaGo",
+    "url": "https://deepmind.google/research/alphago/",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "transformer",
+  "start": "2017-06-12",
+  "end": "2017-06-13",
+  "precision": "day",
+  "dateLabel": "12 de junio de 2017 · prepublicación",
+  "lane": "science",
+  "title": "Se presenta el Transformer",
+  "actors": "Ashish Vaswani y colaboradores",
+  "location": "",
+  "body": "Attention Is All You Need propone una arquitectura para transducción de secuencias basada en atención y presenta resultados de traducción automática.",
+  "contribution": "Introduce una arquitectura neuronal que puede seguirse por separado de sus aplicaciones posteriores.",
+  "threads": [
+   "redes",
+   "aprendizaje"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "arXiv · Attention Is All You Need, v1",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "bert-naacl",
+  "start": "2019-06-01",
+  "end": "2019-07-01",
+  "precision": "month",
+  "dateLabel": "Junio de 2019 · publicación en actas",
+  "lane": "science",
+  "title": "BERT preentrena representaciones de texto con contexto bidireccional",
+  "actors": "Jacob Devlin, Ming-Wei Chang, Kenton Lee y Kristina Toutanova",
+  "location": "Minneapolis, Estados Unidos",
+  "body": "El artículo de NAACL describió un modelo que aprende representaciones de una palabra usando el contexto a su izquierda y a su derecha. Los autores ajustaron el mismo modelo preentrenado para tareas como responder preguntas y reconocer inferencias entre oraciones, con cambios limitados en la arquitectura.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Aprende",
+    "note": "representaciones que dependen del contexto a ambos lados de cada palabra"
+   },
+   {
+    "thread": "aprendizaje",
+    "verb": "Transfiere",
+    "note": "el preentrenamiento a distintas tareas de comprensión del lenguaje"
+   }
+  ],
+  "sources": [
+   {
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "url": "https://aclanthology.org/N19-1423/",
+    "evidence": "El registro de las actas da junio de 2019 y Minneapolis. El resumen explica el contexto bidireccional y el ajuste para distintas tareas."
+   }
+  ],
+  "threads": [
+   "representacion",
+   "aprendizaje"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-3-aprendizaje-en-contexto",
+  "start": "2020-05-28",
+  "end": "2020-05-29",
+  "precision": "day",
+  "dateLabel": "28 de mayo de 2020 · prepublicación",
+  "lane": "science",
+  "title": "GPT-3 adapta su respuesta a ejemplos incluidos en la instrucción",
+  "actors": "Tom B. Brown y colaboradores",
+  "location": "",
+  "body": "El equipo presentó GPT-3, un modelo de lenguaje de 175 mil millones de parámetros, y lo evaluó con instrucciones y ejemplos escritos en la entrada. Los resultados mostraron que un mismo modelo podía abordar tareas muy distintas sin actualizar sus parámetros para cada una, aunque seguía teniendo dificultades en algunas pruebas.",
+  "contributions": [
+   {
+    "thread": "aprendizaje",
+    "verb": "Adapta",
+    "note": "la respuesta a ejemplos de la tarea incluidos en el texto de entrada"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Language Models are Few-Shot Learners",
+    "url": "https://arxiv.org/abs/2005.14165v1",
+    "evidence": "La versión inicial fecha el depósito y el resumen describe el tamaño del modelo, el protocolo sin ajuste y sus limitaciones."
+   }
+  ],
+  "threads": [
+   "aprendizaje"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "difusion-probabilistica-ddpm",
+  "start": "2020-06-19",
+  "end": "2020-06-20",
+  "precision": "day",
+  "dateLabel": "19 de junio de 2020 · prepublicación",
+  "lane": "science",
+  "title": "Un modelo de difusión genera imágenes al retirar ruido",
+  "actors": "Jonathan Ho, Ajay Jain y Pieter Abbeel",
+  "location": "",
+  "body": "Los autores publicaron resultados de síntesis de imágenes con un modelo que aprende a invertir un proceso gradual de adición de ruido. La calidad obtenida en conjuntos de referencia dio una medida concreta de lo que podía lograr esta vía para generar imágenes.",
+  "contributions": [
+   {
+    "thread": "generativa",
+    "verb": "Genera",
+    "note": "imágenes mediante una secuencia aprendida de pasos de eliminación de ruido"
+   },
+   {
+    "thread": "probabilistica",
+    "verb": "Modela",
+    "note": "la generación como la inversión de un proceso gradual de difusión"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Denoising Diffusion Probabilistic Models",
+    "url": "https://arxiv.org/abs/2006.11239v1",
+    "evidence": "El historial fecha la primera versión y el resumen presenta la síntesis de imágenes y su evaluación."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "probabilistica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "alphafold",
+  "start": "2021-07-15",
+  "end": "2021-07-16",
+  "precision": "day",
+  "dateLabel": "15 de julio de 2021 · publicación en línea",
+  "lane": "science",
+  "title": "AlphaFold describe sus resultados de predicción de estructuras",
+  "actors": "John Jumper y colaboradores",
+  "location": "",
+  "body": "El artículo detalla el método y la evaluación de AlphaFold para predecir la estructura tridimensional de proteínas.",
+  "contribution": "Aplica aprendizaje profundo a un problema científico. Permite distinguir la evaluación experimental de la fecha de publicación.",
+  "threads": [
+   "redes",
+   "aprendizaje",
+   "evaluacion"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Nature · Highly accurate protein structure prediction with AlphaFold",
+    "url": "https://doi.org/10.1038/s41586-021-03819-2",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "informe-modelos-fundacionales",
+  "start": "2021-08-16",
+  "end": "2021-08-17",
+  "precision": "day",
+  "dateLabel": "16 de agosto de 2021 · prepublicación",
+  "lane": "science",
+  "title": "Un informe de Stanford define los modelos fundacionales",
+  "actors": "Rishi Bommasani y colaboradores; Stanford Center for Research on Foundation Models",
+  "location": "",
+  "body": "El informe agrupó bajo el término «modelos fundacionales» a sistemas entrenados a gran escala con datos variados y adaptables a muchas tareas. También advirtió que los sistemas derivados pueden heredar defectos del modelo de base que comparten.",
+  "contributions": [
+   {
+    "thread": "aprendizaje",
+    "verb": "Caracteriza",
+    "note": "el uso de un mismo modelo preentrenado como base para muchas aplicaciones"
+   }
+  ],
+  "sources": [
+   {
+    "title": "On the Opportunities and Risks of Foundation Models",
+    "url": "https://arxiv.org/abs/2108.07258v1",
+    "evidence": "El historial fecha la primera versión y el resumen define la categoría y examina la propagación de defectos."
+   }
+  ],
+  "threads": [
+   "aprendizaje"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "unesco-recomendacion-etica-ia",
+  "start": "2021-11-01",
+  "end": "2021-12-01",
+  "precision": "month",
+  "dateLabel": "Noviembre de 2021 · adopción",
+  "lane": "society",
+  "title": "La UNESCO adopta su Recomendación sobre la Ética de la IA",
+  "actors": "Estados miembros de la UNESCO",
+  "location": "",
+  "body": "Los 193 Estados miembros de la UNESCO adoptaron una recomendación que sitúa los derechos humanos, la dignidad y la supervisión humana en el centro de la gobernanza de la IA. El texto traduce esos principios en orientaciones de política pública sobre temas como los datos, la educación y el medio ambiente.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Recommendation on the Ethics of Artificial Intelligence",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+    "evidence": "La introducción identifica el mes de adopción y los 193 Estados miembros. Las secciones de principios y ámbitos de acción resumen su alcance."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "difusion-latente",
+  "start": "2021-12-20",
+  "end": "2021-12-21",
+  "precision": "day",
+  "dateLabel": "20 de diciembre de 2021 · prepublicación",
+  "lane": "science",
+  "title": "La difusión pasa a una representación comprimida de la imagen",
+  "actors": "Robin Rombach y colaboradores",
+  "location": "",
+  "body": "Los autores trasladaron el proceso de difusión de los píxeles a una representación comprimida que aprende un codificador. Con ello redujeron el costo de generar imágenes de alta resolución y mostraron cómo orientar la generación con entradas como un texto.",
+  "contributions": [
+   {
+    "thread": "representacion",
+    "verb": "Comprime",
+    "note": "la imagen en un espacio aprendido donde se ejecuta la difusión"
+   },
+   {
+    "thread": "generativa",
+    "verb": "Condiciona",
+    "note": "la síntesis de imágenes con descripciones en lenguaje natural"
+   }
+  ],
+  "sources": [
+   {
+    "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "url": "https://arxiv.org/abs/2112.10752v1",
+    "evidence": "El depósito inicial y el resumen documentan la fecha, la difusión en el espacio latente y el control por texto."
+   }
+  ],
+  "threads": [
+   "representacion",
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "react",
+  "start": "2022-10-06",
+  "end": "2022-10-07",
+  "precision": "day",
+  "dateLabel": "6 de octubre de 2022 · prepublicación",
+  "lane": "science",
+  "title": "ReAct intercala razonamiento y acciones",
+  "actors": "Shunyu Yao y colaboradores",
+  "location": "",
+  "body": "ReAct combina pasos de razonamiento expresados en lenguaje con acciones que consultan fuentes o intervienen en un entorno. Las observaciones ayudan a revisar el plan.",
+  "contribution": "Reformula el ciclo de un agente para un modelo de lenguaje. En el recorrido «Agentes», Shakey y ReAct permiten comparar dos implementaciones de ese ciclo.",
+  "threads": [
+   "agentes",
+   "redes"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "arXiv · ReAct, v1",
+    "url": "https://arxiv.org/abs/2210.03629",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "chatgpt",
+  "start": "2022-11-30",
+  "end": "2022-12-01",
+  "precision": "day",
+  "dateLabel": "30 de noviembre de 2022",
+  "lane": "systems",
+  "title": "OpenAI abre ChatGPT al público",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "La empresa presenta una versión de investigación de su sistema conversacional y describe su entrenamiento con retroalimentación humana.",
+  "contribution": "Permite seguir el uso del aprendizaje por refuerzo en un servicio conversacional de acceso público.",
+  "threads": [
+   "redes",
+   "aprendizaje",
+   "refuerzo"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "OpenAI · Introducing ChatGPT",
+    "url": "https://openai.com/index/chatgpt/",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "swe-bench",
+  "start": "2023-10-10",
+  "end": "2023-10-11",
+  "precision": "day",
+  "dateLabel": "10 de octubre de 2023 · prepublicación",
+  "lane": "science",
+  "title": "SWE-bench evalúa cambios de código en repositorios reales",
+  "actors": "Carlos E. Jimenez y colaboradores",
+  "location": "",
+  "body": "El equipo presentó un banco de pruebas construido a partir de incidencias y cambios reales en doce repositorios de Python. La tarea exige localizar qué partes del proyecto deben cambiar y producir un arreglo que pase las pruebas.",
+  "contributions": [
+   {
+    "thread": "evaluacion",
+    "verb": "Mide",
+    "note": "la capacidad de resolver incidencias de software con código y pruebas de un proyecto existente"
+   }
+  ],
+  "sources": [
+   {
+    "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+    "url": "https://arxiv.org/abs/2310.06770v1",
+    "evidence": "El historial fecha la primera versión. El resumen identifica la procedencia de las tareas y los doce repositorios."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "graphcast-comunicado",
+  "start": "2023-11-14",
+  "end": "2023-11-15",
+  "precision": "day",
+  "dateLabel": "14 de noviembre de 2023 · comunicado",
+  "lane": "systems",
+  "title": "Google DeepMind presenta GraphCast para el pronóstico meteorológico",
+  "actors": "Rémi Lam y equipo de GraphCast; Google DeepMind",
+  "location": "",
+  "body": "Google DeepMind presentó un modelo entrenado con datos meteorológicos históricos que produce pronósticos globales de hasta diez días. El equipo informó resultados favorables frente al sistema de alta resolución del centro europeo de pronóstico en su evaluación y divulgó el código para que otros equipos pudieran probarlo.",
+  "contributions": [
+   {
+    "thread": "redes",
+    "verb": "Pronostica",
+    "note": "la evolución del estado de la atmósfera con una red neuronal de grafos"
+   }
+  ],
+  "sources": [
+   {
+    "title": "GraphCast: AI model for faster and more accurate global weather forecasting",
+    "url": "https://deepmind.google/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/",
+    "evidence": "El comunicado fechado describe el horizonte de diez días, la comparación con HRES, la arquitectura y el acceso al código."
+   }
+  ],
+  "threads": [
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "reglamento",
+  "start": "2024-08-01",
+  "end": "2024-08-02",
+  "precision": "day",
+  "dateLabel": "1 de agosto de 2024",
+  "lane": "society",
+  "title": "Entra en vigor el Reglamento de IA de la Unión Europea",
+  "actors": "Unión Europea",
+  "location": "",
+  "body": "La Comisión Europea anuncia la entrada en vigor del Reglamento. Su comunicado describe una clasificación de usos de IA según el riesgo.",
+  "contribution": "Distingue la fecha de entrada en vigor de las fechas de aplicación de obligaciones concretas. Esta ficha documenta el hecho institucional.",
+  "threads": [],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Comisión Europea · AI Act enters into force",
+    "url": "https://commission.europa.eu/news-and-media/news/ai-act-enters-force-2024-08-01_en",
+    "evidence": ""
+   }
+  ]
+ },
+ {
+  "id": "model-context-protocol",
+  "start": "2024-11-25",
+  "end": "2024-11-26",
+  "precision": "day",
+  "dateLabel": "25 de noviembre de 2024 · publicación de protocolo",
+  "lane": "systems",
+  "title": "Anthropic publica el Model Context Protocol",
+  "actors": "Anthropic; David Soria Parra y Justin Spahr-Summers",
+  "location": "",
+  "body": "Anthropic presentó una especificación abierta para conectar asistentes de IA con fuentes de datos y herramientas mediante clientes y servidores. Publicó también bibliotecas de desarrollo y ejemplos, de modo que distintos asistentes pudieran usar una interfaz común para sus conexiones.",
+  "contributions": [
+   {
+    "thread": "agentes",
+    "verb": "Estandariza",
+    "note": "la interfaz entre aplicaciones de IA y servidores que exponen datos o herramientas"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Introducing the Model Context Protocol",
+    "url": "https://www.anthropic.com/news/model-context-protocol",
+    "evidence": "El anuncio del 25 de noviembre enumera la especificación, las bibliotecas, los servidores de ejemplo y la arquitectura cliente-servidor."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "deepseek-r1-prepublicacion",
+  "start": "2025-01-22",
+  "end": "2025-01-23",
+  "precision": "day",
+  "dateLabel": "22 de enero de 2025 · prepublicación",
+  "lane": "science",
+  "title": "DeepSeek compara recetas de entrenamiento para el razonamiento",
+  "actors": "DeepSeek-AI; Daya Guo y colaboradores",
+  "location": "",
+  "body": "El informe presentó R1-Zero, sometido a aprendizaje por refuerzo sin una etapa previa de ajuste supervisado, y documentó problemas de legibilidad y mezcla de idiomas. R1 incorporó datos iniciales y varias etapas de entrenamiento, una comparación que permite examinar por separado el rendimiento en tareas verificables y la calidad de las respuestas para quien las lee.",
+  "contributions": [
+   {
+    "thread": "refuerzo",
+    "verb": "Compara",
+    "note": "el entrenamiento por refuerzo de R1-Zero con el proceso de varias etapas de R1"
+   }
+  ],
+  "sources": [
+   {
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2501.12948v1",
+    "evidence": "La versión inicial fecha el depósito y distingue el entrenamiento por refuerzo de R1-Zero del proceso de varias etapas de R1."
+   }
+  ],
+  "threads": [
+   "refuerzo"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "samudra-2",
+  "start": "2026-05-24",
+  "end": "2026-05-25",
+  "precision": "day",
+  "dateLabel": "24 de mayo de 2026 · depósito en arXiv",
+  "lane": "science",
+  "title": "Samudra 2 amplía la resolución de un emulador oceánico",
+  "actors": "Yuan Yuan y colaboradores",
+  "location": "",
+  "body": "El equipo depositó una prepublicación sobre un emulador neuronal capaz de reproducir rasgos como remolinos y corrientes de borde en simulaciones de unos ocho años a un cuarto de grado. La posibilidad de correr el modelo en una sola GPU abre espacio para explorar más escenarios climáticos con el mismo presupuesto de cómputo.",
+  "contributions": [
+   {
+    "thread": "redes",
+    "verb": "Emula",
+    "note": "la evolución de campos oceánicos con una red entrenada para producir trayectorias de varios años"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Samudra 2: Scaling Ocean Emulators across Resolutions",
+    "url": "https://arxiv.org/abs/2606.02610v1",
+    "evidence": "El historial registra el depósito el 24 de mayo. El resumen da la resolución, la duración de las simulaciones y el uso de una GPU."
+   }
+  ],
+  "threads": [
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "orden-14409-modelos-frontera",
+  "start": "2026-06-02",
+  "end": "2026-06-03",
+  "precision": "day",
+  "dateLabel": "2 de junio de 2026 · orden ejecutiva",
+  "lane": "society",
+  "title": "Estados Unidos ordena diseñar un marco voluntario de acceso a modelos de frontera",
+  "actors": "Presidencia de Estados Unidos y agencias federales",
+  "location": "Estados Unidos",
+  "body": "La Orden Ejecutiva 14409 encargó a varias agencias diseñar un marco voluntario para que los desarrolladores puedan ofrecer al gobierno acceso a ciertos modelos hasta 30 días antes de compartirlos con otros socios de confianza. También pidió crear un proceso clasificado de evaluación de capacidades relacionadas con la ciberseguridad.",
+  "contributions": [
+   {
+    "thread": "evaluacion",
+    "verb": "Encarga",
+    "note": "un proceso federal para determinar qué modelos quedan cubiertos por el marco"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Promoting Advanced Artificial Intelligence Innovation and Security",
+    "url": "https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/",
+    "evidence": "El encabezado identifica la fecha y el número. La sección 3(a–c) establece el encargo de evaluación y los términos del marco voluntario."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "claude-fable-mythos-acceso",
+  "start": "2026-06-09",
+  "end": "2026-06-10",
+  "precision": "day",
+  "dateLabel": "9 de junio de 2026 · anuncio de lanzamiento",
+  "lane": "systems",
+  "title": "Anthropic anuncia dos regímenes de acceso para Fable 5 y Mythos 5",
+  "actors": "Anthropic",
+  "location": "",
+  "body": "Anthropic anunció Fable 5 para uso general con salvaguardas y Mythos 5 para un grupo restringido de socios. Dos variantes del mismo modelo llegaron así a públicos distintos según las condiciones de acceso y los controles aplicados a cada una.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Claude Fable 5 and Claude Mythos 5",
+    "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+    "evidence": "El anuncio fechado y las secciones sobre salvaguardas y disponibilidad distinguen las variantes y el acceso inicial."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "fars-manuscritos",
+  "start": "2026-06-30",
+  "end": "2026-07-01",
+  "precision": "day",
+  "dateLabel": "30 de junio de 2026 · prepublicación",
+  "lane": "science",
+  "title": "FARS documenta la producción automatizada de 166 manuscritos",
+  "actors": "Qiong Tang, Xiangkun Hu, Xiangyang Liu, Yiran Chen y Yunfan Shao",
+  "location": "",
+  "body": "Los autores informaron que FARS produjo 166 manuscritos sobre aprendizaje automático durante su primer despliegue público, con agentes que se repartieron la formulación, la experimentación y la escritura. El equipo conservó materiales intermedios para revisión y reportó problemas de alcance experimental, metodología e integridad en las evaluaciones de voluntarios.",
+  "contributions": [
+   {
+    "thread": "multiagente",
+    "verb": "Coordina",
+    "note": "agentes por etapa que registran propuestas, código y resultados en un espacio común"
+   }
+  ],
+  "sources": [
+   {
+    "title": "FARS: A Fully Automated Research System Deployed at Scale",
+    "url": "https://arxiv.org/abs/2606.31651v1",
+    "evidence": "La primera versión está fechada el 30 de junio. El resumen informa el total de manuscritos, los registros intermedios y los hallazgos de la revisión voluntaria."
+   }
+  ],
+  "threads": [
+   "multiagente"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "openai-navier-stokes-anuncio",
+  "start": "2026-09-08",
+  "end": "2026-09-09",
+  "precision": "day",
+  "dateLabel": "8 de septiembre de 2026 · anuncio de investigación",
+  "lane": "science",
+  "title": "OpenAI divulga una prueba propuesta para un caso de Navier–Stokes",
+  "actors": "OpenAI; Clay Mathematics Institute en su respuesta posterior",
+  "location": "",
+  "body": "OpenAI publicó una demostración y su formalización en Lean para una singularidad en tiempo finito en un fluido tridimensional sujeto a una fuerza externa suave. El anuncio atribuyó el trabajo a un sistema de agentes coordinados. Tres días después, el Clay Mathematics Institute calificó de aparente la resolución y remitió a su proceso de evaluación.",
+  "contributions": [
+   {
+    "thread": "multiagente",
+    "verb": "Coordina",
+    "note": "grupos de agentes que investigan distintas vías de demostración"
+   },
+   {
+    "thread": "simbolica",
+    "verb": "Formaliza",
+    "note": "la demostración propuesta en el asistente de pruebas Lean"
+   }
+  ],
+  "sources": [
+   {
+    "title": "On the Navier–Stokes Millennium Prize Problem",
+    "url": "https://openai.com/index/navier-stokes-solution/",
+    "evidence": "El comunicado del 8 de septiembre describe el caso con fuerza externa, el trabajo de los agentes y los materiales publicados."
+   },
+   {
+    "title": "Navier-Stokes Announcement",
+    "url": "https://www.claymath.org/news/navier-stokes-announcement/",
+    "evidence": "La respuesta del 11 de septiembre califica de aparente la resolución y remite al proceso de evaluación y asignación del crédito."
+   }
+  ],
+  "threads": [
+   "multiagente",
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "openai-yang-mills-existencia",
+  "start": "2026-10-26",
+  "end": "2026-10-27",
+  "precision": "day",
+  "dateLabel": "26 de octubre de 2026 · anuncio de investigación",
+  "lane": "science",
+  "title": "OpenAI anuncia una colaboración sobre una prueba propuesta de existencia de Yang–Mills",
+  "actors": "OpenAI y grupo de especialistas en física matemática",
+  "location": "",
+  "body": "OpenAI comunicó que su modelo había propuesto una demostración de la existencia de la teoría pura de Yang–Mills y que el equipo había terminado de formalizarla en Lean. La afirmación abarca la existencia, una parte del problema del milenio, y la colaboración anunciada encargó a especialistas estudiar el resultado y decidir cómo divulgar los materiales.",
+  "contributions": [
+   {
+    "thread": "simbolica",
+    "verb": "Formaliza",
+    "note": "una demostración propuesta para la parte de existencia"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Working with academic communities to build scientific understanding",
+    "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
+    "evidence": "El comunicado del 26 de octubre separa el anuncio público de las fechas internas y describe el alcance de la afirmación y el encargo al grupo externo."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "anthropic-aplaza-preentrenamiento",
+  "start": "2026-11-01",
+  "end": "2026-12-01",
+  "precision": "month",
+  "dateLabel": "Noviembre de 2026 · comunicado",
+  "lane": "society",
+  "title": "Dario Amodei comunica un aplazamiento del próximo preentrenamiento de Anthropic",
+  "actors": "Dario Amodei; Anthropic",
+  "location": "",
+  "body": "En un ensayo fechado en noviembre, el director ejecutivo comunicó que Anthropic había aplazado al menos seis semanas el preentrenamiento de su próximo modelo para reforzar la seguridad de los pesos y mejorar la alineación. El ensayo fijaba enero como horizonte previsto y propuso requisitos de evaluación y auditoría para futuros modelos de frontera.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "We Must Pace the Frontier, Part 2",
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "evidence": "El encabezado da noviembre de 2026. La sección «Pacing the Frontier» describe el aplazamiento, su duración mínima y los motivos."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "alpoge-claude-riemann",
+  "start": "2026-11-20",
+  "end": "2026-11-21",
+  "precision": "day",
+  "dateLabel": "20 de noviembre de 2026 · anuncio de investigación",
+  "lane": "science",
+  "title": "Levent Alpöge divulga una prueba asistida por Claude para la hipótesis de Riemann",
+  "actors": "Levent Alpöge y Claude; Michael Rubinstein en la comprobación externa",
+  "location": "",
+  "body": "Alpöge anunció una demostración de la hipótesis de Riemann y de su generalización a las funciones L de Dirichlet, desarrollada con Claude y divulgada como código formal en Lean. Michael Rubinstein informó que su comprobación externa del 21 de noviembre compiló el archivo y verificó las dependencias y los axiomas de los enunciados, un paso concreto de validación técnica.",
+  "contributions": [
+   {
+    "thread": "simbolica",
+    "verb": "Formaliza",
+    "note": "el argumento en Lean para someterlo a comprobaciones externas"
+   }
+  ],
+  "sources": [
+   {
+    "title": "Nota de Levent Alpöge sobre la hipótesis de Riemann",
+    "url": "https://alpo.ge/remark.pdf",
+    "evidence": "La primera página atribuye a la colaboración con Claude la demostración propuesta y describe su alcance y formalización."
+   },
+   {
+    "title": "Alpöge/Claude proof of the Generalized Riemann Hypothesis",
+    "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+    "evidence": "Rubinstein fecha el anuncio el 20 de noviembre y documenta los resultados de sus propias comprobaciones del 21."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "genesis-mission-balance-anual",
+  "start": "2026-11-24",
+  "end": "2026-11-25",
+  "precision": "day",
+  "dateLabel": "24 de noviembre de 2026 · balance oficial",
+  "lane": "society",
+  "title": "El Departamento de Energía publica el primer balance de Genesis Mission",
+  "actors": "Departamento de Energía de Estados Unidos; laboratorios nacionales y organismos asociados",
+  "location": "Estados Unidos",
+  "body": "El Departamento de Energía informó que en el primer año de Genesis Mission se habían iniciado 297 proyectos de investigación en 369 instituciones y desplegado la primera supercomputadora de la iniciativa. El balance permite medir el alcance institucional del esfuerzo por reunir datos científicos, cómputo y herramientas de IA en una plataforma compartida.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Fact sheet: The Energy Department is Delivering on President Trump’s Genesis Mission",
+    "url": "https://www.energy.gov/articles/fact-sheet-energy-department-delivering-president-trumps-genesis-mission",
+    "evidence": "La ficha oficial del 24 de noviembre informa las cifras de proyectos e instituciones, el despliegue y el objetivo de la plataforma."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "tidal-politica-musica-generada",
+  "start": "2026-11-25",
+  "end": "2026-11-26",
+  "precision": "day",
+  "dateLabel": "25 de noviembre de 2026 · anuncio de política",
+  "lane": "society",
+  "title": "Tidal anuncia que retirará la música íntegramente generada por IA",
+  "actors": "Tidal",
+  "location": "",
+  "body": "Tidal anunció que a partir del 9 de diciembre rechazaría y retiraría las pistas íntegramente generadas por IA. La plataforma informó que ya había etiquetado cerca de 27 millones de pistas de ese tipo y las había excluido del reparto de regalías. El anuncio hizo explícito cómo la plataforma usaría esa clasificación para decidir qué música distribuir y remunerar.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "AI Music Is Banned",
+    "url": "https://tidal.com/magazine/article/ai-music-is-banned/1-99745",
+    "evidence": "El comunicado del 25 de noviembre distingue el etiquetado y la exclusión de regalías ya aplicados de la retirada prevista para el 9 de diciembre."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ }
+]</script><script>
+const $ = s => document.querySelector(s);
+const names = {systems:'Sistemas y herramientas',society:'Instituciones y sociedad',science:'Ideas y resultados científicos'};
+const colors = {systems:'var(--blue)',society:'var(--amber)',science:'var(--green)'};
+const lenses = {agentes:'Agentes',aprendizaje:'Aprendizaje automático',busqueda:'Búsqueda y planificación',evaluacion:'Evaluación',simbolica:'IA simbólica',ontologias:'Ontologías',redes:'Redes neuronales',refuerzo:'Aprendizaje por refuerzo',representacion:'Representación del conocimiento',expertos:'Sistemas expertos',probabilistica:'Inferencia probabilística',generativa:'Modelos generativos',multiagente:'Sistemas multiagente'};
+const eras = [
+  ['Antecedentes',1600,1950,[[1600,1900,'Cálculo y símbolos'],[1900,1950,'Computabilidad y neuronas']]],
+  ['Fundación y primeros programas',1950,1973,[[1950,1960,'Pruebas y fundación'],[1960,1973,'Lenguaje y robots']]],
+  ['Ingeniería del conocimiento',1973,1986,[[1973,1980,'Laboratorio'],[1980,1986,'Industria y sentido común']]],
+  ['Aprendizaje estadístico y datos',1986,2012,[[1986,1997,'Representaciones e inferencia'],[1997,2012,'Datos, web y ontologías']]],
+  ['Aprendizaje profundo a escala',2012,2022,[[2012,2017,'Visión, juegos y refuerzo'],[2017,2022,'Atención y ciencia']]],
+  ['Modelos generales y agentes',2022,2027,[[2022,2024,'Lenguaje y acceso público'],[2024,2027,'Herramientas y regulación']]]
+];
+const yearTime = n => Date.UTC(n,0,1);
+const time = s => Date.parse((s.length === 4 ? s+'-01-01' : s)+'T00:00:00Z');
+const items=JSON.parse($('#catalog').textContent).map(row=>({
+  ...row, year:Number(row.start.slice(0,4)), start:time(row.start), end:time(row.end),
+  date:row.dateLabel, description:row.body, tags:row.threads
+}));
+const plot = $('.railbox');
+let chosen = items.find(e => e.id === 'turing'), level = 0, group = [];
+let windowYear = chosen.year;
+const pager = $('.pager');
+const centerPane = $('#center-pane');
+const adjacentPanes = [$('#left-pane'), $('#right-pane')];
+let lastWidth = 0;
+function node(tag,parent,cls,text) {
+  const el=document.createElement(tag);
+  if(cls) el.className=cls;
+  if(text) el.textContent=text;
+  parent.append(el);
+  return el;
+}
+function action(parent,label,fn) {
+  const b=node('button',parent,'',label);
+  b.addEventListener('click',fn);
+  return b;
+}
+function eligible(e) {
+  return [$('#lens').value,$('#cross').value].every(t => !t || e.tags.includes(t));
+}
+function currentView(year=windowYear) {
+  const era=eras.find(([,a,b]) => a<=year && year<b);
+  const sub=era[3].find(([a,b]) => a<=year && year<b);
+  const ranges = [era===eras[0] ? [1600,1950] : [1950,2027],[era[1],era[2]],[sub[0],sub[1]],[year,year+1]];
+  const [a,b]=ranges[level];
+  return {era,sub,a,b,lo:yearTime(a),hi:yearTime(b)};
+}
+function zoom(to) {
+  level=Math.max(0,Math.min(3,to));
+  group=[];
+  render();
+}
+function pick(item,to=level) {
+  chosen=item;
+  windowYear=item.year;
+  zoom(to);
+}
+function relative(d) {
+  const possible=items.filter(eligible);
+  const view=currentView();
+  const next=eligible(chosen) && intersects(chosen,view)
+    ? possible[possible.indexOf(chosen)+d]
+    : (d>0 ? possible.find(e=>e.start>=view.hi) : possible.findLast(e=>e.end<=view.lo));
+  if(next) pick(next);
+}
+function populateSelectors() {
+  for(const [selector,blank] of [['#lens','Todas'],['#cross','Cualquiera']]) {
+    const field=$(selector);
+    field.add(new Option(blank,''));
+    Object.entries(lenses).forEach(([key,val])=>field.add(new Option(val,key)));
+    field.onchange=()=>{
+      if(!$('#lens').value || $('#lens').value===$('#cross').value) $('#cross').value='';
+      const possible=items.filter(eligible);
+      if(possible.length && (!eligible(chosen) || !intersects(chosen,currentView()))) {
+        const view=currentView();
+        chosen=possible.find(e=>intersects(e,view)) || possible[0];
+        windowYear=intersects(chosen,view) ? Math.max(view.a,chosen.year) : chosen.year;
+      }
+      group=[];
+      render();
+    };
+  }
+}
+function drawWindows({era,sub,a,b}) {
+  const list=$('#windows');
+  list.replaceChildren();
+  function periodButton(text,lo,hi,to) {
+    const members=items.filter(e=>e.year>=lo && e.year<hi && eligible(e));
+    const b=action(list,text,()=>pick(members.includes(chosen)?chosen:members[0],to));
+    b.disabled=!members.length;
+    if(!members.length) b.title='Sin fichas para esta selección';
+  }
+  if(level===0) {
+    eras.forEach(([name,lo,hi],i)=>periodButton(i===0?name:lo+' · '+name,lo,hi,1));
+  } else if(level===1) {
+    era[3].forEach(([lo,hi,name])=>periodButton(lo+'–'+(hi-1)+' · '+name,lo,hi,2));
+    if(era===eras[0]) periodButton('Panorama desde 1950',1950,2027,0);
+  } else if(level===2) {
+    const years=[...new Set(items.filter(e=>e.year>=a && e.year<b).map(e=>e.year))];
+    years.forEach(y=>periodButton(String(y),y,y+1,3));
+  } else {
+    const members=items.filter(e=>e.start<yearTime(b)&&e.end>yearTime(a)&&eligible(e));
+    if(members.length>1) members.forEach(e=>action(list,e.date+' · '+e.title,()=>pick(e)));
+  }
+}
+function drawPlot(view,surface=plot) {
+  const {lo,hi,a,b}=view;
+  surface.replaceChildren();
+  const tip=node('div',surface,'tip');
+  tip.hidden=true;
+  if(surface===plot) tip.id='plot-tip';
+  tip.setAttribute('role','tooltip');
+  const frac=t=>Math.max(0,Math.min(1,(t-lo)/(hi-lo)));
+  const percent=t=>(frac(t)*100)+'%';
+  const ticks=[];
+  if(level===3) {
+    for(let m=0;m<12;m+=3) ticks.push([Date.UTC(a,m,1),['ene','abr','jul','oct'][m/3]]);
+  } else {
+    const span=b-a;
+    const step=[1,2,5,10,20,50,100].find(s=>span/s<=(surface.clientWidth<450?4:7))||100;
+    ticks.push([lo,String(a)]);
+    for(let y=Math.ceil((a+1)/step)*step;y<b-1;y+=step) {
+      if((y-a)/(b-a)*surface.clientWidth>46 && (b-1-y)/(b-a)*surface.clientWidth>58) ticks.push([yearTime(y),String(y)]);
+    }
+    if(b-a>1) ticks.push([yearTime(b-1),String(b-1)]);
+  }
+  ticks.forEach(([t,label],i)=>{
+    const tick=node('div',surface,'ruler'+(i===ticks.length-1 && level!==3?' end':''));
+    tick.style.left=percent(t);
+    node('span',tick,'',label);
+  });
+  const dragSpace=surface.clientWidth;
+  const stops=[];
+  Object.keys(names).forEach((lane,i)=>{
+    const y=50+i*43;
+    const rail=node('div',surface,'rail');
+    rail.style.cssText='top:'+y+'px;--ac:'+colors[lane];
+    const visible=items.filter(e=>e.lane===lane && e.start<hi && e.end>lo);
+    const buckets=[];
+    const marks=visible.map(e=>{
+      const left=Math.max(lo,e.start), right=Math.min(hi,e.end);
+      if((right-left)/(hi-lo)*dragSpace>5) {
+        const span=node('div',surface,'spanmark');
+        span.style.cssText='--ac:'+colors[lane]+';top:'+y+'px;left:'+percent(left)+';width:'+((right-left)/(hi-lo)*100)+'%';
+        if(!eligible(e)) span.style.opacity='.10';
+      }
+      return {e,x:frac((left+right)/2)*dragSpace};
+    }).sort((u,v)=>u.x-v.x);
+    marks.forEach(({e,x})=>{
+      const last=buckets.at(-1);
+      const gap=matchMedia('(pointer:coarse)').matches?46:35;
+      if(last && x-last.x<gap) {last.members.push(e);last.lastX=x;}
+      else buckets.push({x,lastX:x,members:[e]});
+    });
+    buckets.forEach(({x,lastX,members})=>{
+      const hits=members.filter(eligible);
+      if(hits.length && $('#lens').value) stops.push([(x+lastX)/2,y]);
+      const btn=node('button',surface,'pt'+(members.length>1?' group':'')+(members.includes(chosen)&&eligible(chosen)?' selected':'')+(hits.length?'':' dim'));
+      btn.style.cssText='left:'+((x+lastX)/2)+'px;top:'+y+'px;--ac:'+colors[lane];
+      const message=members.length===1 ? members[0].date+' · '+members[0].title+' · '+members[0].body : members.length+' fichas · '+members.map(e=>e.date.split(' · ')[0]).join(' / ');
+      btn.setAttribute('aria-label',message);
+      btn.dataset.ids=members.map(e=>e.id).join(' ');
+      node('span',btn,'disc',members.length>1?String(members.length):'');
+      if (surface!==plot) return;
+      function preview() {
+        tip.textContent=message;
+        tip.hidden=false;
+        tip.style.left=Math.max(0,Math.min((x+lastX)/2-tip.offsetWidth/2,dragSpace-tip.offsetWidth))+'px';
+        tip.style.top=Math.max(0,Math.min(surface.clientHeight-tip.offsetHeight,y-tip.offsetHeight-12))+'px';
+        btn.setAttribute('aria-describedby',tip.id);
+      }
+      function closeTip() {tip.hidden=true;btn.removeAttribute('aria-describedby');}
+      btn.onmouseenter=preview;btn.onfocus=preview;btn.onmouseleave=closeTip;btn.onblur=closeTip;
+      btn.onclick=()=>{
+        if(!hits.length) {preview();return;}
+        const candidates=hits;
+        chosen=candidates.includes(chosen)?chosen:candidates[0];
+        windowYear=Math.max(view.a,chosen.year);
+        group=candidates.length>1?candidates:[];
+        render();
+        plot.focus({preventScroll:true});
+      };
+    });
+  });
+  if(stops.length>1) {
+    stops.sort((a,b)=>a[0]-b[0]);
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
+    svg.setAttribute('class','route');svg.setAttribute('aria-hidden','true');
+    path.setAttribute('d',stops.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' '));
+    svg.append(path);surface.prepend(svg);
+  }
+}
+function intersects(event, view) {
+  return event.start<view.hi && event.end>view.lo;
+}
+function neighbor(view, direction) {
+  const year=direction<0 ? view.a-1 : view.b;
+  return year>=eras[0][1] && year<eras.at(-1)[2] ? currentView(year) : null;
+}
+function alignPages(view) {
+  adjacentPanes.forEach((pane,i)=>{
+    const target=neighbor(view,i===0?-1:1);
+    pane.hidden=!target;
+    if(target) drawPlot(target,pane.firstElementChild);
+    else pane.firstElementChild.replaceChildren();
+    $(i===0?'#back-window':'#forward-window').disabled=!target;
+  });
+  drawPlot(view);
+  pager.scrollTo({left:centerPane.offsetLeft,behavior:'instant'});
+}
+function finishPan() {
+  const direction=pager.scrollLeft<centerPane.offsetLeft ? -1 : 1;
+  const pane=adjacentPanes[direction<0?0:1];
+  if(pane.hidden || Math.abs(pager.scrollLeft-pane.offsetLeft)>2) return;
+  const target=neighbor(currentView(),direction);
+  if(!target) return;
+  const hits=items.filter(e=>eligible(e) && intersects(e,target));
+  if(hits.length && !hits.includes(chosen)) chosen=direction>0?hits[0]:hits.at(-1);
+  windowYear=hits.length ? Math.max(target.a,chosen.year) : (direction>0 ? target.a : target.b-1);
+  group=[];
+  render();
+}
+function pan(direction) {
+  const pane=adjacentPanes[direction<0?0:1];
+  if(!pane.hidden) pager.scrollTo({left:pane.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+pager.addEventListener('scrollend',finishPan);
+let settleTimer;
+pager.addEventListener('scroll',()=>{
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(()=>{if(!pager.classList.contains('dragging')) finishPan();},180);
+},{passive:true});
+$('#back-window').onclick=()=>pan(-1);
+$('#forward-window').onclick=()=>pan(1);
+function render() {
+  const view=currentView(), possible=items.filter(eligible), n=intersects(chosen,view)?possible.indexOf(chosen):-1;
+  $('#jump').value=n<0?'':chosen.id;
+  const name=[view.era===eras[0]?'Antecedentes':'Panorama desde 1950',view.era[0],view.sub[2],String(windowYear)][level];
+  $('#heading').textContent=name;
+  $('#window').textContent=(level===0?'':view.era[0]+'  /  ')+(level>1?view.sub[2]+'  /  ':'')+(level===3?String(view.a):view.a+'–'+(view.b-1));
+  for(const b of document.querySelectorAll('[data-level]')) {
+    const on=Number(b.dataset.level)===level;
+    b.classList.toggle('live',on);
+    b.setAttribute('aria-pressed',String(on));
+  }
+  $('#minus').disabled=level===0;$('#plus').disabled=level===3 || n<0;
+  $('#prev').disabled=n<0?!possible.some(e=>e.end<=view.lo):n===0;
+  $('#next').disabled=n<0?!possible.some(e=>e.start>=view.hi):n===possible.length-1;
+  $('#counter').textContent=n<0?'— / '+possible.length:(n+1)+' / '+possible.length;
+  $('#cross').disabled=!$('#lens').value;
+  for(const option of $('#cross').options) option.disabled=!!option.value && option.value===$('#lens').value;
+  $('#match').textContent=possible.length+' de '+items.length+' fichas en el catálogo';
+  $('#event-date').textContent=n<0?'Ventana temporal':chosen.date+' · '+names[chosen.lane];
+  $('.reader').style.setProperty('--ac',colors[chosen.lane]);
+  $('#event-title').textContent=n<0?(possible.length?'Sin fichas en esta ventana':'Sin coincidencias en el catálogo'):chosen.title;
+  $('#event-description').textContent=n<0?(possible.length?'Desliza para recorrer las ventanas vecinas.':'Cambia una corriente para recorrer otras fichas.'):chosen.description;
+  $('#open-card').hidden=n<0||level===3;
+  $('#long').hidden=n<0||level!==3;
+  $('#event-agents').textContent=[chosen.actors,chosen.location].filter(Boolean).join(' · ');
+  $('#event-contribution').textContent=chosen.contribution;
+  $('#event-tags').textContent=chosen.tags.length?'Corrientes · '+chosen.tags.map(k=>lenses[k]).join(' · '):'Hecho institucional de alcance general.';
+  const notes=$('#contributions');
+  notes.replaceChildren();
+  chosen.contributions.forEach(c=>{
+    const li=node('li',notes);
+    node('strong',li,'',lenses[c.thread]+' · '+c.verb+'. ');
+    li.append(c.note);
+  });
+  const primary=$('#primary');
+  primary.replaceChildren();
+  node('h4',primary,'',chosen.sources.length===1?'Fuente':'Fuentes');
+  chosen.sources.forEach(s=>{
+    const ref=node('div',primary,'reference');
+    const a=node('a',ref,'',s.title+' ↗');
+    a.href=s.url;a.target='_blank';a.rel='noopener';
+    if(s.evidence) node('p',ref,'',s.evidence);
+  });
+  $('#permalink').href='#hito='+encodeURIComponent(chosen.id);
+  $('#members').replaceChildren();
+  group.forEach(e=>action($('#members'),e.date+' · '+e.title,()=>pick(e,3)));
+  drawWindows(view);alignPages(view);
+}
+populateSelectors();
+document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>zoom(Number(b.dataset.level)));
+$('#plus').onclick=()=>zoom(level+1);$('#minus').onclick=()=>zoom(level-1);
+$('#prev').onclick=()=>relative(-1);$('#next').onclick=()=>relative(1);
+$('#open-card').onclick=()=>zoom(3);
+$('.mock').addEventListener('keydown',e=>{
+  if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey) return;
+  if(!['ArrowLeft','ArrowRight','+','=','-','Escape'].includes(e.key)) return;
+  e.preventDefault();
+  if(e.key==='Escape') {const tip=plot.querySelector('.tip');if(tip)tip.hidden=true;return;}
+  if(e.shiftKey && e.key.startsWith('Arrow')) pan(e.key==='ArrowRight'?1:-1);
+  else if(e.key.startsWith('Arrow')) relative(e.key==='ArrowRight'?1:-1);
+  else zoom(level+(e.key==='-'?-1:1));
+  plot.focus({preventScroll:true});
+});
+function gestureZoom(direction,clientX) {
+  const to=Math.max(0,Math.min(3,level+direction));
+  if(to===level) return;
+  if(direction>0) {
+    const {lo,hi}=currentView(), bounds=plot.getBoundingClientRect();
+    const target=lo+Math.max(0,Math.min(1,(clientX-bounds.left)/bounds.width))*(hi-lo);
+    const visible=items.filter(e=>eligible(e) && e.start<hi && e.end>lo);
+    const distance=e=>Math.max(0,e.start-target,target-e.end);
+    if(!visible.length) return;
+    chosen=visible.reduce((best,e)=>distance(e)<distance(best)?e:best);
+    windowYear=Math.max(currentView().a,chosen.year);
+  }
+  zoom(to);
+}
+let lastWheel=-Infinity;
+plot.addEventListener('wheel',e=>{
+  if(!e.ctrlKey || !e.deltaY) return;
+  e.preventDefault();
+  if(performance.now()-lastWheel<200) return;
+  lastWheel=performance.now();
+  gestureZoom(e.deltaY<0?1:-1,e.clientX);
+},{passive:false});
+// Native scrolling handles trackpads and touch. A mouse drag follows the same pages.
+let drag=null, ignoreClick=false;
+pager.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse' && e.button===0) drag={x:e.clientX, start:pager.scrollLeft, id:e.pointerId};
+});
+window.addEventListener('pointermove',e=>{
+  if(!drag || drag.id!==e.pointerId) return;
+  const dx=drag.x-e.clientX;
+  if(!pager.classList.contains('dragging')) {
+    if(Math.abs(dx)<8) return;
+    pager.setPointerCapture(e.pointerId);
+    pager.classList.add('dragging');
+  }
+  pager.scrollLeft=drag.start+dx;
+});
+function endDrag(e) {
+  if(!drag || drag.id!==e.pointerId) return;
+  const dx=drag.x-e.clientX;
+  drag=null;
+  if(!pager.classList.contains('dragging')) return;
+  ignoreClick=true;
+  setTimeout(()=>{ignoreClick=false;},0);
+  pager.classList.remove('dragging');
+  if(e.type==='pointerup' && Math.abs(dx)>Math.min(70,pager.clientWidth*.2)) pan(Math.sign(dx));
+  else pager.scrollTo({left:centerPane.offsetLeft,behavior:'instant'});
+}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
+pager.addEventListener('click',e=>{if(ignoreClick){e.preventDefault();e.stopPropagation();}},true);
+let initialGap=0;
+function fingerGap(t) { return Math.hypot(t[1].clientX-t[0].clientX,t[1].clientY-t[0].clientY); }
+pager.addEventListener('touchstart',e=>{
+  if(e.touches.length===2) {
+    e.preventDefault();
+    initialGap=fingerGap(e.touches);
+  }
+},{passive:false});
+pager.addEventListener('touchmove',e=>{
+  if(e.touches.length!==2 || initialGap<=0) return;
+  e.preventDefault();
+  const gap=fingerGap(e.touches), factor=gap/initialGap;
+  if(factor>1.36 || factor<.74) {
+    gestureZoom(factor>1?1:-1,(e.touches[0].clientX+e.touches[1].clientX)/2);
+    initialGap=gap;
+  }
+},{passive:false});
+pager.addEventListener('touchend',()=>{initialGap=0;});
+pager.addEventListener('touchcancel',()=>{initialGap=0;});
+new ResizeObserver(()=>{
+  if(lastWidth!==plot.clientWidth) {lastWidth=plot.clientWidth;alignPages(currentView());}
+}).observe(plot);
+function visitHash() {
+  const match=location.hash.match(/^#hito=([a-z0-9-]+)$/);
+  if(!match) return;
+  const found=items.find(e=>e.id===match[1]);
+  if(found) { $('#lens').value='';$('#cross').value='';pick(found,3); }
+}
+window.addEventListener('hashchange',visitHash);
+const jump=$('#jump');
+items.forEach(e=>jump.add(new Option(e.year+' · '+e.title,e.id)));
+jump.addEventListener('change',()=>{
+  const found=items.find(e=>e.id===jump.value);
+  if(found){$('#lens').value='';$('#cross').value='';pick(found,3);}
+});
+render();visitHash();
+</script></body></html>

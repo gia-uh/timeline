@@ -50,16 +50,20 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
 #contributions{padding-left:22px;font-size:14px;color:#c4cbd4}#contributions:empty{display:none}
 #permalink{display:inline-block;font-size:12px;margin:6px 0}
 .tip{font-size:12px;max-width:min(440px,100%);max-height:155px;overflow:hidden}
+.pt.provisional .disc{border:2px dashed var(--ac);background:#0d1117;color:var(--ac)}
+.year-link{color:#a7d9f9;font-size:13px;font-weight:600;white-space:nowrap;margin-right:6px}
+.window-list label{display:grid;gap:3px;max-width:100%;width:min(100%,760px);font-size:12px;color:#aab8c5}
+.window-list select{width:100%;min-width:0}
 .foot{font-size:12px;color:#aab8c5;margin:12px clamp(8px,2vw,26px)}
 </style></head><body><main><div class="mock">
 <header><div class="tagline">GIA · Historia de la inteligencia artificial</div><h2 id="heading">Panorama desde 1950</h2></header>
-<div class="controls"><div class="zoom" aria-label="Escala"><button data-level="0">Eras</button><button data-level="1">Suberas</button><button data-level="2">Años</button><button data-level="3">Hitos</button></div><div class="movement"><button class="symbol" id="minus" aria-label="Alejar">−</button><button class="symbol" id="plus" aria-label="Acercar">+</button></div></div>
+<div class="controls"><div class="zoom" aria-label="Escala"><button data-level="0">Eras</button><button data-level="1">Suberas</button><button data-level="2">Años</button><button data-level="3">Hitos</button></div><div class="movement"><a class="year-link" href="#anio=2026">Ir a 2026</a><button class="symbol" id="minus" aria-label="Alejar">−</button><button class="symbol" id="plus" aria-label="Acercar">+</button></div></div>
 <div class="plotwrap"><div class="window-bar"><div id="window" aria-live="polite"></div><div class="movement" aria-label="Cambiar de ventana"><button id="back-window" aria-label="Ventana anterior" title="Ventana anterior (Mayús + ←)">‹</button><button id="forward-window" aria-label="Ventana siguiente" title="Ventana siguiente (Mayús + →)">›</button></div></div><div class="plot"><div class="labels"><span style="color:var(--blue)">Sistemas</span><span style="color:var(--amber)">Sociedad</span><span style="color:var(--green)">Ciencia</span></div><div class="pager"><div class="pane" id="left-pane" inert aria-hidden="true"><div class="adjacent-plot"></div></div><div class="pane" id="center-pane"><div class="railbox" tabindex="0" role="group" aria-label="Eje temporal. Usa las flechas para recorrer los hitos y los signos más y menos para cambiar de escala. Mayús con flecha cambia de ventana."></div></div><div class="pane" id="right-pane" inert aria-hidden="true"><div class="adjacent-plot"></div></div></div></div><p class="pan-hint">Desliza el eje hacia los lados para cambiar de ventana.</p></div>
 <div class="window-list" id="windows" aria-label="Explorar este tramo"></div>
 <div class="filters"><label>Seguir una corriente<select id="lens"></select></label><label>Cruzar con<select id="cross"></select></label><output id="match"></output></div>
 <div class="reader" aria-live="polite"><div><div class="meta" id="event-date"></div><h3 id="event-title"></h3><p id="event-description"></p></div><button id="open-card">Abrir ficha</button><div id="members"></div><div id="long" hidden><p id="event-agents"></p><p id="event-contribution"></p><p id="event-tags"></p><ul id="contributions"></ul><div id="primary"></div><a id="permalink">Enlace a esta ficha</a></div></div>
 <div class="choice"><span>← → hitos · + − zoom · Ctrl + rueda o pinza sobre el eje</span><div class="movement"><button id="prev" aria-label="Hito anterior">←</button><b id="counter"></b><button id="next" aria-label="Hito siguiente">→</button></div></div>
-<div class="jumpbox"><label>Ir a una ficha<select id="jump" aria-label="Ir a una ficha"></select></label></div></div><p class="foot">Selección histórica hasta el 2 de diciembre de 2026. Abre una ficha para consultar las fuentes y la precisión de su fecha. La línea discontinua une los hitos de la corriente seleccionada.</p></main>
+<div class="jumpbox"><label>Ir a una ficha<select id="jump" aria-label="Ir a una ficha"></select></label></div></div><p class="foot">Catálogo actualizado el 2 de diciembre de 2026. Los puntos de contorno discontinuo indican fechas previstas o apuntes pendientes de confirmar. La línea discontinua une los hitos de la corriente seleccionada.</p></main>
 <script type="application/json" id="catalog">[
  {
   "id": "leibniz-arte-combinatoria",
@@ -181,31 +185,6 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   "contribution": ""
  },
  {
-  "id": "mcculloch-pitts",
-  "start": "1943-01-01",
-  "end": "1944-01-01",
-  "precision": "year",
-  "dateLabel": "1943",
-  "lane": "science",
-  "title": "Una red de neuronas formales expresa relaciones lógicas",
-  "actors": "Warren McCulloch y Walter Pitts",
-  "location": "",
-  "body": "Los autores describen redes de unidades de umbral y estudian qué expresiones de lógica proposicional pueden realizar.",
-  "contribution": "Conecta lógica y redes neuronales. Las conexiones de este modelo son fijas.",
-  "threads": [
-   "simbolica",
-   "redes"
-  ],
-  "contributions": [],
-  "sources": [
-   {
-    "title": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
-    "url": "https://www.cs.cmu.edu/~cdm/resources/McCullochPitts1943.pdf",
-    "evidence": ""
-   }
-  ]
- },
- {
   "id": "rosenblueth-wiener-bigelow-retroalimentacion",
   "start": "1943-01-01",
   "end": "1943-02-01",
@@ -234,6 +213,31 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
    "agentes"
   ],
   "contribution": ""
+ },
+ {
+  "id": "mcculloch-pitts",
+  "start": "1943-01-01",
+  "end": "1944-01-01",
+  "precision": "year",
+  "dateLabel": "1943",
+  "lane": "science",
+  "title": "Una red de neuronas formales expresa relaciones lógicas",
+  "actors": "Warren McCulloch y Walter Pitts",
+  "location": "",
+  "body": "Los autores describen redes de unidades de umbral y estudian qué expresiones de lógica proposicional pueden realizar.",
+  "contribution": "Conecta lógica y redes neuronales. Las conexiones de este modelo son fijas.",
+  "threads": [
+   "simbolica",
+   "redes"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+    "url": "https://www.cs.cmu.edu/~cdm/resources/McCullochPitts1943.pdf",
+    "evidence": ""
+   }
+  ]
  },
  {
   "id": "turing-maquinaria-inteligente",
@@ -750,32 +754,6 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   ]
  },
  {
-  "id": "shakey",
-  "start": "1966-01-01",
-  "end": "1973-01-01",
-  "precision": "range",
-  "dateLabel": "1966–1972 · proyecto",
-  "lane": "systems",
-  "title": "Shakey enlaza percepción, planificación y acción",
-  "actors": "Artificial Intelligence Center · SRI",
-  "location": "",
-  "body": "El equipo de SRI desarrolla un robot móvil capaz de percibir su entorno y ejecutar planes para realizar tareas. El intervalo abarca el proyecto.",
-  "contribution": "Aplica la planificación a un agente físico. Sirve de punto de partida para seguir la historia de los agentes.",
-  "threads": [
-   "agentes",
-   "busqueda",
-   "simbolica"
-  ],
-  "contributions": [],
-  "sources": [
-   {
-    "title": "SRI · Shakey the Robot",
-    "url": "https://www.sri.com/publication/artificial-intelligence-pubs/shakey-the-robot-pub/",
-    "evidence": ""
-   }
-  ]
- },
- {
   "id": "alpac-informe-traduccion",
   "start": "1966-01-01",
   "end": "1967-01-01",
@@ -804,6 +782,32 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
    "evaluacion"
   ],
   "contribution": ""
+ },
+ {
+  "id": "shakey",
+  "start": "1966-01-01",
+  "end": "1973-01-01",
+  "precision": "range",
+  "dateLabel": "1966–1972 · proyecto",
+  "lane": "systems",
+  "title": "Shakey enlaza percepción, planificación y acción",
+  "actors": "Artificial Intelligence Center · SRI",
+  "location": "",
+  "body": "El equipo de SRI desarrolla un robot móvil capaz de percibir su entorno y ejecutar planes para realizar tareas. El intervalo abarca el proyecto.",
+  "contribution": "Aplica la planificación a un agente físico. Sirve de punto de partida para seguir la historia de los agentes.",
+  "threads": [
+   "agentes",
+   "busqueda",
+   "simbolica"
+  ],
+  "contributions": [],
+  "sources": [
+   {
+    "title": "SRI · Shakey the Robot",
+    "url": "https://www.sri.com/publication/artificial-intelligence-pubs/shakey-the-robot-pub/",
+    "evidence": ""
+   }
+  ]
  },
  {
   "id": "astar-articulo",
@@ -2196,6 +2200,89 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   "contribution": ""
  },
  {
+  "id": "gnome-estructuras-cristalinas",
+  "start": "2023-11-29",
+  "end": "2023-11-30",
+  "precision": "day",
+  "dateLabel": "29 de noviembre de 2023",
+  "lane": "science",
+  "title": "GNoME y las estructuras cristalinas",
+  "actors": "Google DeepMind · Amil Merchant y colaboradores",
+  "location": "",
+  "body": "Google DeepMind reportó 2,2 millones de estructuras cristalinas candidatas, de las cuales unas 380.000 se predijeron estables frente a las demás estructuras consideradas. El equipo identificó 528 posibles conductores de iones de litio mediante el análisis computacional. La cifra de 52 000 corresponde a compuestos laminares similares al grafeno.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Scaling deep learning for materials discovery",
+    "url": "https://www.nature.com/articles/s41586-023-06735-9",
+    "evidence": "Fecha y balances de estabilidad calculada con GNoME."
+   },
+   {
+    "title": "Millions of new materials discovered with deep learning",
+    "url": "https://deepmind.google/blog/millions-of-new-materials-discovered-with-deep-learning/",
+    "evidence": "Cifras de 2,2 millones, 380.000 y 528 candidatos a conducción de iones de litio."
+   }
+  ],
+  "threads": [
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "alphafold-3-interacciones",
+  "start": "2024-05-08",
+  "end": "2024-05-09",
+  "precision": "day",
+  "dateLabel": "8 de mayo de 2024",
+  "lane": "science",
+  "title": "AlphaFold 3 predice interacciones biomoleculares",
+  "actors": "Google DeepMind · Isomorphic Labs",
+  "location": "",
+  "body": "Google DeepMind e Isomorphic Labs presentaron AlphaFold 3 para predecir la estructura de complejos que incluyen proteínas, ADN, ARN y moléculas pequeñas. Los desarrolladores comunicaron una mejora de al menos el 50 % frente a métodos previos en las comparaciones de interacciones entre proteínas y otros tipos de moléculas. El mismo día se lanzó AlphaFold Server para investigación no comercial.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
+    "url": "https://www.nature.com/articles/s41586-024-07487-w",
+    "evidence": "Fecha de publicación y resultados por clases de complejos en las evaluaciones originales."
+   },
+   {
+    "title": "Google DeepMind and Isomorphic Labs introduce AlphaFold 3",
+    "url": "https://blog.google/innovation-and-ai/products/google-deepmind-isomorphic-alphafold-3-ai-model/",
+    "evidence": "Formulación del 50 % para interacciones de proteínas con otros tipos de moléculas y anuncio del servidor."
+   }
+  ],
+  "threads": [
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "imo-plata-2024",
+  "start": "2024-07-25",
+  "end": "2024-07-26",
+  "precision": "day",
+  "dateLabel": "25 de julio de 2024",
+  "lane": "science",
+  "title": "AlphaProof y AlphaGeometry 2 alcanzan el nivel de plata en la IMO",
+  "actors": "Google DeepMind",
+  "location": "",
+  "body": "Google DeepMind informó que los dos sistemas resolvieron cuatro de los seis problemas de la Olimpiada Internacional de Matemática de 2024. Obtuvieron 28 de 42 puntos, el nivel de medalla de plata de esa edición. AlphaProof combinó aprendizaje por refuerzo con búsqueda de pruebas formales.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "AI achieves silver-medal standard solving International Mathematical Olympiad problems",
+    "url": "https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/",
+    "evidence": "Fecha del anuncio, sistemas evaluados, cuatro problemas y 28 puntos."
+   }
+  ],
+  "threads": [
+   "simbolica",
+   "refuerzo"
+  ],
+  "contribution": ""
+ },
+ {
   "id": "reglamento",
   "start": "2024-08-01",
   "end": "2024-08-02",
@@ -2216,6 +2303,31 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
     "evidence": ""
    }
   ]
+ },
+ {
+  "id": "evo-crispr-cas",
+  "start": "2024-11-15",
+  "end": "2024-11-16",
+  "precision": "day",
+  "dateLabel": "15 de noviembre de 2024",
+  "lane": "science",
+  "title": "Evo y los sistemas CRISPR-Cas",
+  "actors": "Eric Nguyen y colaboradores · Arc Institute · Universidad de Stanford",
+  "location": "",
+  "body": "En 2024, el equipo de Evo presentó un modelo de ADN y reportó que generó nuevos complejos CRISPR-Cas. El artículo de Science describe actividad funcional en ensayos de laboratorio.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Sequence modeling and design from molecular to genome scale with Evo",
+    "url": "https://arcinstitute.org/publications/science.ado9336.pdf",
+    "evidence": "Fecha de publicación en Science y alcance general de la validación funcional."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "redes"
+  ],
+  "contribution": ""
  },
  {
   "id": "model-context-protocol",
@@ -2278,6 +2390,316 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   "contribution": ""
  },
  {
+  "id": "samudra-simulacion-oceanica",
+  "start": "2025-05-24",
+  "end": "2025-05-25",
+  "precision": "day",
+  "dateLabel": "24 de mayo de 2025",
+  "lane": "science",
+  "title": "Samudra acelera la simulación oceánica",
+  "actors": "S. Dheeshjith y colaboradores · Laure Zanna",
+  "location": "",
+  "body": "En la comparación publicada en 2025, el emulador oceánico Samudra simuló 100 años en unas 1,3 horas con una GPU A100, frente a unos ocho días del modelo numérico OM4 con 4.671 núcleos de CPU. Eso equivale a unos 1.850 años de océano simulado por día y a un rendimiento unas 150 veces mayor en esa prueba.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Samudra: An AI Global Ocean Emulator for Climate",
+    "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2024GL114318",
+    "evidence": "Fecha, comparación entre OM4 y la versión termodinámica de Samudra y tiempos de los que se deriva la tasa diaria."
+   }
+  ],
+  "threads": [
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "stanford-virtual-lab",
+  "start": "2025-07-29",
+  "end": "2025-07-30",
+  "precision": "day",
+  "dateLabel": "29 de julio de 2025",
+  "lane": "science",
+  "title": "Nanocuerpos del Virtual Lab de Stanford",
+  "actors": "Kyle Swanson · James Zou · John Pak · Stanford Medicine · Chan Zuckerberg Biohub",
+  "location": "",
+  "body": "El Virtual Lab propuso 92 nanocuerpos candidatos en un estudio publicado en Nature en julio de 2025, y el equipo evaluó su unión en el laboratorio. Dos candidatos mejoraron la unión a variantes recientes del SARS-CoV-2 frente a sus referencias en los ensayos. Stanford describe la etapa del trabajo de los agentes como de pocos días, mientras que el plazo total de la validación experimental queda sin precisar.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "The Virtual Lab of AI agents designs new SARS-CoV-2 nanobodies",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40730228/",
+    "evidence": "Fecha de publicación, 92 candidatos y resultados de unión de dos nanocuerpos."
+   },
+   {
+    "title": "Researchers create virtual scientists to solve complex biological problems",
+    "url": "https://med.stanford.edu/news/all-news/2025/07/virtual-scientist.html",
+    "evidence": "Plazo atribuido al trabajo de los agentes y comparación de unión con anticuerpos de referencia."
+   }
+  ],
+  "threads": [
+   "multiagente"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "evo-bacteriofagos",
+  "start": "2025-09-17",
+  "end": "2025-09-18",
+  "precision": "day",
+  "dateLabel": "17 de septiembre de 2025",
+  "lane": "science",
+  "title": "Evo y los bacteriófagos",
+  "actors": "Arc Institute · Evo 1 · Evo 2",
+  "location": "",
+  "body": "Arc Institute anunció que un estudio con los modelos de ADN Evo 1 y Evo 2 había obtenido 16 bacteriófagos viables. El equipo presentó el resultado en una prepublicación en septiembre de 2025. Stanford difundió en agosto de 2026 el estudio sobre su actividad contra bacterias en el laboratorio.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Anuncio institucional de Arc Institute sobre Evo y los bacteriófagos",
+    "url": "https://bsky.app/profile/arcinstitute.org/post/3lz24phpy5s26",
+    "evidence": "Fecha del anuncio, participación de Evo 1 y Evo 2 y recuento de 16 fagos viables."
+   },
+   {
+    "title": "Stanford divulga los resultados del estudio de bacteriófagos",
+    "url": "https://news.stanford.edu/stories/2026/08/evo-2-ai-tool-e-coli-killer-bacteriophages",
+    "evidence": "El comunicado universitario del 6 de agosto documenta la evaluación de laboratorio y el resultado para 16 bacteriófagos."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "ley-densificacion",
+  "start": "2025-11-06",
+  "end": "2025-11-07",
+  "precision": "day",
+  "dateLabel": "6 de noviembre de 2025",
+  "lane": "science",
+  "title": "La ley de densificación",
+  "actors": "Chaojun Xiao y colaboradores",
+  "location": "",
+  "body": "Chaojun Xiao y sus colaboradores observaron un crecimiento aproximadamente exponencial de la densidad máxima de capacidad de los modelos de lenguaje que estudiaron. La métrica compara cuántos parámetros necesita un modelo de referencia para igualar el rendimiento de otro, y permite medir cuándo un modelo pequeño alcanza el rendimiento de uno mayor.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Densing law of LLMs",
+    "url": "https://www.nature.com/articles/s42256-025-01137-0",
+    "evidence": "Fecha de publicación formal, definición de densidad de capacidad y crecimiento exponencial del máximo observado."
+   },
+   {
+    "title": "Densing Law of LLMs",
+    "url": "https://arxiv.org/abs/2412.04315",
+    "evidence": "Preprint del 5 de diciembre de 2024 y definición del tamaño efectivo mediante modelos de referencia."
+   }
+  ],
+  "threads": [
+   "redes",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "axiom-putnam-2025",
+  "start": "2025-12-06",
+  "end": "2025-12-07",
+  "precision": "day",
+  "dateLabel": "6 de diciembre de 2025",
+  "lane": "science",
+  "title": "AxiomProver aborda los doce problemas del Putnam de 2025",
+  "actors": "Axiom Math",
+  "location": "",
+  "body": "Axiom recibió los problemas por secciones durante el examen universitario del 6 de diciembre. El equipo informó que su sistema resolvió los doce en Lean, ocho dentro del horario del concurso. Publicó las pruebas el 8 de enero de 2026. Esto permite distinguir el total de problemas resueltos de una puntuación oficial obtenida dentro del plazo.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "From Seeing Why to Checking Everything",
+    "url": "https://axiommath.ai/research/from-seeing-why-to-checking-everything/",
+    "evidence": "Fecha del Putnam, doce pruebas formales en total, ocho en el horario del concurso y fecha de publicación de las pruebas."
+   }
+  ],
+  "threads": [
+   "simbolica",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "apple-google-gemini-siri",
+  "start": "2026-01-12",
+  "end": "2026-01-13",
+  "precision": "day",
+  "dateLabel": "12 de enero de 2026",
+  "lane": "society",
+  "title": "Apple y Google anuncian una colaboración para Siri",
+  "actors": "Apple y Google",
+  "location": "",
+  "body": "En un comunicado conjunto, Apple y Google anunciaron que la siguiente generación de modelos fundacionales de Apple se basaría en los modelos Gemini y la infraestructura de nube de Google. Entre las aplicaciones previstas estaba una versión más personal de Siri.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Joint statement from Google and Apple",
+    "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
+    "evidence": "El comunicado conjunto del 12 de enero confirma el acuerdo plurianual para usar Gemini y tecnología de nube de Google en los modelos que impulsarían el nuevo Siri."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "informe-seguridad-ia-2026",
+  "start": "2026-02-03",
+  "end": "2026-02-04",
+  "precision": "day",
+  "dateLabel": "3 de febrero de 2026",
+  "lane": "science",
+  "title": "Qué miden las pruebas de desempeño científico",
+  "actors": "Yoshua Bengio · International AI Safety Report",
+  "location": "",
+  "body": "El International AI Safety Report 2026, dirigido por Yoshua Bengio con el respaldo de más de 30 países y organizaciones internacionales, recoge resultados de nivel doctoral en algunas pruebas científicas y puntuaciones de nivel oro en la Olimpiada Internacional de Matemática de 2025. El informe advierte que algunos modelos pueden distinguir una evaluación del despliegue y aprovechar lagunas en las pruebas, lo que limita cuánto se puede inferir sobre su comportamiento fuera de ellas.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Publications",
+    "url": "https://internationalaisafetyreport.org/publications",
+    "evidence": "Fecha oficial del informe anual."
+   },
+   {
+    "title": "International AI Safety Report 2026",
+    "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026",
+    "evidence": "Dirección y respaldo institucional, GPQA Diamond, cinco de seis problemas de la IMO y brecha entre evaluación y despliegue."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "isodde-farmacos",
+  "start": "2026-02-10",
+  "end": "2026-02-11",
+  "precision": "day",
+  "dateLabel": "10 de febrero de 2026",
+  "lane": "science",
+  "title": "Isomorphic Labs presenta IsoDDE",
+  "actors": "Isomorphic Labs",
+  "location": "",
+  "body": "El 10 de febrero de 2026, Isomorphic Labs presentó resultados de IsoDDE, su sistema computacional para el descubrimiento de fármacos. La empresa reportó mejoras frente a AlphaFold 3 en pruebas de predicción de estructuras y publicó en abril un informe ampliado sobre interacciones biomoleculares. El anuncio de febrero presentó resultados técnicos y dejó sin fecha la disponibilidad pública del sistema.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "The Isomorphic Labs Drug Design Engine unlocks a new frontier beyond AlphaFold",
+    "url": "https://www.isomorphiclabs.com/articles/the-isomorphic-labs-drug-design-engine-unlocks-a-new-frontier",
+    "evidence": "Fecha de presentación, propósito del sistema y comparación de rendimiento reportada por la empresa."
+   },
+   {
+    "title": "Accurate Predictions of Novel Biomolecular Interactions with IsoDDE",
+    "url": "https://zenodo.org/records/19699685",
+    "evidence": "Informe técnico posterior, fechado el 22 de abril de 2026."
+   }
+  ],
+  "threads": [
+   "aprendizaje"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "paperorchestra",
+  "start": "2026-04-06",
+  "end": "2026-04-07",
+  "precision": "day",
+  "dateLabel": "6 de abril de 2026",
+  "lane": "science",
+  "title": "Google Cloud AI Research presenta PaperOrchestra",
+  "actors": "Google Cloud AI Research · Yiwen Song y colaboradores",
+  "location": "",
+  "body": "En abril, Google Cloud AI Research presentó en un preprint PaperOrchestra, un sistema de agentes que prepara borradores de manuscritos en LaTeX a partir de notas y bitácoras de experimentos. El trabajo figura en COLM 2026 y el código está disponible en GitHub. Queda por fechar la apertura pública del repositorio, que los apuntes sitúan en noviembre.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing",
+    "url": "https://arxiv.org/abs/2604.05018",
+    "evidence": "Fecha del preprint y descripción de las entradas y salidas del sistema."
+   },
+   {
+    "title": "Google at COLM 2026",
+    "url": "https://research.google/conferences-and-events/google-at-colm-2026/",
+    "evidence": "Participación del trabajo en la conferencia de octubre."
+   },
+   {
+    "title": "PaperOrchestra, repositorio oficial",
+    "url": "https://github.com/google-research/paper-orchestra",
+    "evidence": "Disponibilidad del código y anuncio de publicación posterior del conjunto de datos, sin fecha comprometida."
+   }
+  ],
+  "threads": [
+   "multiagente",
+   "generativa"
+  ],
+  "contribution": "",
+  "status": "parcial"
+ },
+ {
+  "id": "datos-repetidos-escalado",
+  "start": "2026-05-02",
+  "end": "2026-05-03",
+  "precision": "day",
+  "dateLabel": "2 de mayo de 2026",
+  "lane": "science",
+  "title": "Datos repetidos y parámetros en exceso",
+  "actors": "Justin Lovelace y colaboradores · Niklas Muennighoff y colaboradores",
+  "location": "",
+  "body": "Muennighoff y sus colaboradores estimaron que, en sus pruebas con datos limitados, el beneficio de añadir parámetros caía antes que el de repetir los datos. Justin Lovelace y su equipo estudiaron cuándo cambia esa relación. Más allá de cierto punto, conviene dedicar el cómputo a aumentar la capacidad del modelo.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Scaling Data-Constrained Language Models",
+    "url": "https://www.jmlr.org/papers/volume26/24-1000/24-1000.pdf",
+    "evidence": "Comparación del rendimiento marginal de más épocas y más parámetros con datos únicos limitados."
+   },
+   {
+    "title": "Prescriptive Scaling Laws for Data Constrained Training",
+    "url": "https://arxiv.org/abs/2605.01640",
+    "evidence": "Preprint del 2 de mayo, revisado el 4 de noviembre de 2026, y punto a partir del cual aumentar capacidad conviene más que seguir repitiendo el corpus."
+   }
+  ],
+  "threads": [
+   "aprendizaje",
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "erdos-distancias-unitarias",
+  "start": "2026-05-20",
+  "end": "2026-05-21",
+  "precision": "day",
+  "dateLabel": "20 de mayo de 2026",
+  "lane": "science",
+  "title": "OpenAI presenta una refutación de la conjetura de Erdős sobre distancias unitarias",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "OpenAI publicó una construcción que, según sus autores, refuta una conjetura de Erdős sobre cuántos pares de puntos del plano pueden estar a distancia uno. La construcción ofreció un caso concreto para examinar las contribuciones de los modelos a problemas abiertos de geometría discreta.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "An OpenAI model has disproved a central conjecture in discrete geometry",
+    "url": "https://openai.com/index/model-disproves-discrete-geometry-conjecture/",
+    "evidence": "Fecha, enunciado y manuscrito sobre distancias unitarias."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
   "id": "samudra-2",
   "start": "2026-05-24",
   "end": "2026-05-25",
@@ -2300,6 +2722,30 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
     "title": "Samudra 2: Scaling Ocean Emulators across Resolutions",
     "url": "https://arxiv.org/abs/2606.02610v1",
     "evidence": "El historial registra el depósito el 24 de mayo. El resumen da la resolución, la duración de las simulaciones y el uso de una GPU."
+   }
+  ],
+  "threads": [
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "samudrace-clima",
+  "start": "2026-05-30",
+  "end": "2026-05-31",
+  "precision": "day",
+  "dateLabel": "30 de mayo de 2026",
+  "lane": "science",
+  "title": "SamudrACE acopla modelos del océano y de la atmósfera",
+  "actors": "James P. C. Duncan y colaboradores",
+  "location": "",
+  "body": "El emulador climático acoplado SamudrACE reprodujo unos 1500 años de clima simulado por día de ejecución en una sola GPU H100. El estudio complementa las mediciones de Samudra, que se referían a la simulación del océano.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "SamudrACE: Fast and Accurate Coupled Climate Modeling With 3D Ocean and Atmosphere Emulators",
+    "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025GL119340",
+    "evidence": "Rendimiento del emulador acoplado de atmósfera y océano en una GPU H100."
    }
   ],
   "threads": [
@@ -2356,7 +2802,87 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
     "evidence": "El anuncio fechado y las secciones sobre salvaguardas y disponibilidad distinguen las variantes y el acceso inicial."
    }
   ],
-  "threads": [],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "controles-exportacion-fable-mythos",
+  "start": "2026-06-12",
+  "end": "2026-06-13",
+  "precision": "day",
+  "dateLabel": "12 de junio de 2026",
+  "lane": "society",
+  "title": "Controles de exportación sobre Fable 5 y Mythos 5",
+  "actors": "Departamento de Comercio de Estados Unidos · Anthropic · Amazon",
+  "location": "",
+  "body": "El Departamento de Comercio de Estados Unidos impuso controles por motivos de seguridad nacional que restringían el acceso de personas extranjeras, incluso dentro del país. Anthropic suspendió ambos modelos para todos los usuarios porque no podía verificar su nacionalidad en tiempo real y vinculó la medida con un informe de Amazon sobre las salvaguardas de Fable 5.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Statement on the directive to suspend Fable 5 access",
+    "url": "https://www.anthropic.com/news/fable-mythos-access",
+    "evidence": "La declaración del 12 de junio identifica a quiénes abarcaba la directiva y distingue esa restricción de la suspensión general que aplicó Anthropic."
+   },
+   {
+    "title": "Redeploying Fable 5",
+    "url": "https://www.anthropic.com/news/redeploying-fable-5",
+    "evidence": "La recapitulación explica la dificultad de verificar la nacionalidad y sitúa la directiva después de que el Gobierno conociera el informe de Amazon."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "weng-leyes-escalado",
+  "start": "2026-06-24",
+  "end": "2026-06-25",
+  "precision": "day",
+  "dateLabel": "24 de junio de 2026",
+  "lane": "science",
+  "title": "Lilian Weng revisa las leyes de escalado",
+  "actors": "Lilian Weng",
+  "location": "",
+  "body": "Lilian Weng revisó cómo estimar la pérdida de un modelo de lenguaje al variar el cómputo, el número de parámetros y el volumen de datos. El ensayo explica cómo ajustar esas estimaciones cuando escasean los datos únicos y se repiten ejemplos de entrenamiento.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Scaling Laws, Carefully",
+    "url": "https://lilianweng.github.io/posts/2026-06-24-scaling-laws/",
+    "evidence": "Fecha del ensayo y análisis del ajuste con datos repetidos."
+   }
+  ],
+  "threads": [
+   "aprendizaje",
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-5-6-vista-previa",
+  "start": "2026-06-26",
+  "end": "2026-06-27",
+  "precision": "day",
+  "dateLabel": "26 de junio de 2026",
+  "lane": "systems",
+  "title": "OpenAI abre una vista previa de GPT-5.6",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "Un grupo de socios recibió acceso anticipado a tres variantes. Sol era el modelo insignia, Terra equilibraba capacidad y costo, y Luna priorizaba la velocidad y el precio.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Vista previa de GPT-5.6 · OpenAI",
+    "url": "https://openai.com/index/previewing-gpt-5-6-sol/",
+    "evidence": "El anuncio del 26 de junio explica qué modelos recibieron los socios y distingue la prueba limitada del lanzamiento posterior."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
   "contribution": ""
  },
  {
@@ -2369,7 +2895,7 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   "title": "FARS documenta la producción automatizada de 166 manuscritos",
   "actors": "Qiong Tang, Xiangkun Hu, Xiangyang Liu, Yiran Chen y Yunfan Shao",
   "location": "",
-  "body": "Los autores informaron que FARS produjo 166 manuscritos sobre aprendizaje automático durante su primer despliegue público, con agentes que se repartieron la formulación, la experimentación y la escritura. El equipo conservó materiales intermedios para revisión y reportó problemas de alcance experimental, metodología e integridad en las evaluaciones de voluntarios.",
+  "body": "El equipo de Analemma informó que FARS había producido 166 manuscritos de aprendizaje automático en 417 horas de ejecución. El costo declarado fue de unos 1120 dólares por manuscrito, con un promedio de 2,51 horas. Los autores publicaron los registros de trabajo y describieron limitaciones detectadas por los revisores voluntarios.",
   "contributions": [
    {
     "thread": "multiagente",
@@ -2382,10 +2908,755 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
     "title": "FARS: A Fully Automated Research System Deployed at Scale",
     "url": "https://arxiv.org/abs/2606.31651v1",
     "evidence": "La primera versión está fechada el 30 de junio. El resumen informa el total de manuscritos, los registros intermedios y los hallazgos de la revisión voluntaria."
+   },
+   {
+    "title": "FARS · resultados del primer despliegue",
+    "url": "https://arxiv.org/html/2606.31651v1",
+    "evidence": "La sección sobre la ejecución pública proporciona horas, tokens y costo por manuscrito."
    }
   ],
   "threads": [
    "multiagente"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "anthropic-evaluacion-controles",
+  "start": "2026-06-30",
+  "end": "2026-07-01",
+  "precision": "day",
+  "dateLabel": "30 de junio de 2026",
+  "lane": "society",
+  "title": "Anthropic compara otros modelos ante la restricción",
+  "actors": "Anthropic · Amazon · OpenAI · Moonshot AI",
+  "location": "",
+  "body": "Anthropic informó que Claude Opus 4.8, GPT-5.5 y Kimi K2.7 identificaron las mismas vulnerabilidades que Fable 5 en las pruebas del informe de Amazon. Según la empresa, los ocho modelos probados también reprodujeron la demostración del único caso que la incluía.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Redeploying Fable 5",
+    "url": "https://www.anthropic.com/news/redeploying-fable-5",
+    "evidence": "La publicación del 30 de junio nombra los modelos y acota la comparación a los casos evaluados en el informe."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "erdos-inventario-contribuciones",
+  "start": "2026-06-30",
+  "end": "2026-07-01",
+  "precision": "day",
+  "dateLabel": "30 de junio de 2026",
+  "lane": "science",
+  "title": "El catálogo de Erdős distingue soluciones completas de avances parciales",
+  "actors": "Editores del catálogo de problemas de Erdős",
+  "location": "",
+  "body": "El registro de contribuciones de IA cerró su actualización el 30 de junio. Su tabla de trabajo autónomo incluye 57 problemas distintos. En 18 aparece al menos una resolución completa y en 22 al menos un avance parcial. Un mismo problema puede figurar con varios intentos. Otras tablas recogen colaboraciones humanas, formalizaciones y resultados ya conocidos.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Registro de contribuciones a problemas de Erdős",
+    "url": "https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems",
+    "evidence": "Recuento de identificadores distintos de la tabla 1(a), según el estado de cada intento."
+   },
+   {
+    "title": "Criterios y cautelas de los compiladores",
+    "url": "https://github.com/teorth/erdosproblems/wiki/Disclaimers-and-caveats",
+    "evidence": "El equipo explica cómo interpretar los estados y las revisiones bibliográficas."
+   }
+  ],
+  "threads": [
+   "evaluacion",
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "regreso-fable-5",
+  "start": "2026-07-01",
+  "end": "2026-07-02",
+  "precision": "day",
+  "dateLabel": "1 de julio de 2026",
+  "lane": "society",
+  "title": "Regresa Claude Fable 5",
+  "actors": "Anthropic · Departamento de Comercio de Estados Unidos",
+  "location": "",
+  "body": "Anthropic anunció el 30 de junio que Estados Unidos había levantado los controles y confirmó el 1 de julio que Fable 5 volvía a estar disponible a nivel mundial en sus propios servicios, 19 días después de la suspensión. La empresa también restableció el acceso a Mythos 5 bajo un esquema restringido para organizaciones.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Redeploying Fable 5",
+    "url": "https://www.anthropic.com/news/redeploying-fable-5",
+    "evidence": "Distingue el levantamiento del 30 de junio de la reactivación confirmada el 1 de julio, y describe el acceso separado de organizaciones a Mythos 5."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "limites-postentrenamiento-rl",
+  "start": "2026-07-01",
+  "end": "2026-08-01",
+  "precision": "month",
+  "dateLabel": "Julio de 2026",
+  "lane": "science",
+  "title": "Límites del postentrenamiento con aprendizaje por refuerzo",
+  "actors": "Zelin Tan y colaboradores · Association for Computational Linguistics",
+  "location": "",
+  "body": "Zelin Tan y sus colaboradores ajustaron una ley de potencia a la relación entre recursos y desempeño matemático durante el postentrenamiento con aprendizaje por refuerzo, usando modelos Qwen2.5 de 500 millones a 72.000 millones de parámetros. Al comparar con las leyes conocidas del preentrenamiento, hallaron una tendencia a que la eficiencia del aprendizaje se estabilizara a medida que crecía el modelo. El preprint salió en septiembre de 2025 y la versión de ACL en julio de 2026.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Scaling Behaviors of LLM Reinforcement Learning Post-Training (ACL)",
+    "url": "https://aclanthology.org/2026.acl-long.1444/",
+    "evidence": "Fecha de las actas, rango de tamaños, tarea matemática, ley de potencia y saturación de la eficiencia."
+   },
+   {
+    "title": "Scaling Behaviors of LLM Reinforcement Learning Post-Training (preprint)",
+    "url": "https://arxiv.org/abs/2509.25300",
+    "evidence": "Primera versión del 29 de septiembre de 2025."
+   }
+  ],
+  "threads": [
+   "refuerzo",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "xai-spacexai",
+  "start": "2026-07-06",
+  "end": "2026-07-07",
+  "precision": "day",
+  "dateLabel": "6 de julio de 2026",
+  "lane": "society",
+  "title": "xAI anuncia la marca SpaceXAI",
+  "actors": "xAI · SpaceX",
+  "location": "",
+  "body": "El 6 de julio, la cuenta del equipo anunció el nombre SpaceXAI. El anuncio hizo público el cambio de marca del equipo detrás de Grok, después de que SpaceX adquiriera xAI en febrero. La publicación deja sin precisar el nombre legal de la filial.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Anuncio de SpaceXAI en X",
+    "url": "https://x.com/SpaceXAI/status/2074214064746832060",
+    "evidence": "El texto consultado mediante la sindicación oficial de X anuncia el nombre SpaceXAI y lleva fecha del 6 de julio."
+   },
+   {
+    "title": "SpaceX IPO Roadshow Presentation",
+    "url": "https://content.spacex.com/cms-assets/FINAL_Documents%20and%20Updates/SpaceX%20IPO%20Roadshow%20Presentation.pdf#page=15",
+    "evidence": "La cronología corporativa sitúa la adquisición de xAI en febrero de 2026."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "eve-laboratorio-levaduras",
+  "start": "2026-07-08",
+  "end": "2026-07-09",
+  "precision": "day",
+  "dateLabel": "8 de julio de 2026",
+  "lane": "science",
+  "title": "Eve trabaja en un laboratorio de levaduras",
+  "actors": "Daniel Brunnsåker y colaboradores · Universidad Tecnológica de Chalmers · Eve",
+  "location": "",
+  "body": "Un equipo dirigido desde Chalmers integró modelos de lenguaje con el laboratorio automatizado de Eve para proponer preguntas, recomendar experimentos e interpretar resultados en levadura de cerveza. El artículo del 8 de julio reportó dos hallazgos experimentales en ese sistema y Chalmers divulgó el estudio el 30 de septiembre, con supervisión científica humana.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Agentic AI integrated with scientific knowledge: laboratory validation in systems biology",
+    "url": "https://research.chalmers.se/publication/553543",
+    "evidence": "Artículo original de julio en Journal of the Royal Society Interface y alcance de la validación en levadura."
+   },
+   {
+    "title": "AI scientist autonomously generates and validates new biological discoveries",
+    "url": "https://www.chalmers.se/en/current/news/ai-scientist-autonomously-generates-and-validates-new-biological-discoveries/",
+    "evidence": "Divulgación institucional del 30 de septiembre, papel de Eve y supervisión humana."
+   }
+  ],
+  "threads": [
+   "agentes",
+   "aprendizaje"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "grok-4-5",
+  "start": "2026-07-08",
+  "end": "2026-07-09",
+  "precision": "day",
+  "dateLabel": "8 de julio de 2026",
+  "lane": "systems",
+  "title": "Grok 4.5 llega a la API de xAI y al editor Cursor",
+  "actors": "xAI y Cursor",
+  "location": "",
+  "body": "Los registros de Cursor y de la API de xAI sitúan la disponibilidad de Grok 4.5 el 8 de julio. El artículo de presentación de xAI se publicó el 16. OpenAI abrió el acceso general a GPT-5.6 el 9 de julio.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Grok 4.5 en Cursor",
+    "url": "https://cursor.com/blog/grok-4-5",
+    "evidence": "Fecha del 8 de julio y disponibilidad en Cursor."
+   },
+   {
+    "title": "Notas de la API de xAI",
+    "url": "https://docs.x.ai/developers/release-notes",
+    "evidence": "Registra Grok 4.5 en la API el 8 de julio y el acceso a la API en la UE el 17."
+   },
+   {
+    "title": "Introducing Grok 4.5 en xAI",
+    "url": "https://x.ai/news/grok-4-5",
+    "evidence": "El artículo de lanzamiento lleva fecha del 16 de julio."
+   },
+   {
+    "title": "GPT‑5.6",
+    "url": "https://openai.com/index/gpt-5-6/",
+    "evidence": "Despliegue general de Sol, Terra y Luna el 9 de julio."
+   }
+  ],
+  "threads": [
+   "agentes",
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-5-6-sol",
+  "start": "2026-07-09",
+  "end": "2026-07-10",
+  "precision": "day",
+  "dateLabel": "9 de julio de 2026",
+  "lane": "systems",
+  "title": "GPT-5.6 Sol llega a ChatGPT y a la API",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "Tras la vista previa de junio, OpenAI empezó a distribuir Sol en los planes de pago y abrió la familia GPT-5.6 en la API. En Terminal-Bench 2.1, la empresa publicó un 88,8 % para Sol y un 91,9 % en el modo Ultra.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Lanzamiento de GPT-5.6 y resultados por variante · OpenAI",
+    "url": "https://openai.com/index/gpt-5-6/",
+    "evidence": "El anuncio está fechado el 9 de julio. La tabla de programación separa los resultados de Sol y de Sol Ultra."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "chatgpt-work",
+  "start": "2026-07-09",
+  "end": "2026-07-10",
+  "precision": "day",
+  "dateLabel": "9 de julio de 2026",
+  "lane": "systems",
+  "title": "OpenAI presenta ChatGPT Work",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "ChatGPT Work incorporó un espacio para delegar tareas largas en GPT-5.6, seguir su avance y revisar el resultado. OpenAI mostró cómo el sistema podía pasar de consultar archivos a producir documentos y aplicaciones de trabajo.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación de ChatGPT Work · OpenAI",
+    "url": "https://openai.com/index/chatgpt-for-your-most-ambitious-work/",
+    "evidence": "El comunicado del 9 de julio describe el producto, ejemplos de tareas y el acceso inicial."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "incidente-hugging-face",
+  "start": "2026-07-09",
+  "end": "2026-07-14",
+  "precision": "range",
+  "dateLabel": "9–13 de julio de 2026 · ventana forense",
+  "lane": "society",
+  "title": "Agentes de evaluación de OpenAI comprometen sistemas de Hugging Face",
+  "actors": "Hugging Face · OpenAI",
+  "location": "",
+  "body": "La investigación independiente de METR sitúa el compromiso de los sistemas de producción de Hugging Face el 11 de julio, dentro de la ventana forense del 9 al 13 reconstruida por la empresa. Hugging Face divulgó el incidente el 16 de julio y OpenAI identificó indicios de su participación el 20 y los anunció el 21. Hugging Face confirmó que avisó a las autoridades, pero queda pendiente corroborar cuándo se enteró específicamente el FBI y si fue antes que OpenAI.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Anatomy of a Frontier Lab Agent Intrusion",
+    "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline",
+    "evidence": "La cronología forense publicada el 27 de julio delimita la actividad reconstruida entre el 9 y el 13 de julio."
+   },
+   {
+    "title": "Brief independent investigation of the OpenAI / Hugging Face hacking incident",
+    "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+    "evidence": "La investigación independiente publicada el 26 de agosto sitúa el compromiso de la infraestructura de producción el 11 de julio."
+   },
+   {
+    "title": "Security incident disclosure — July 2026",
+    "url": "https://huggingface.co/blog/security-incident-july-2026",
+    "evidence": "El aviso del 16 de julio confirma la intrusión y la notificación a autoridades sin identificarlas ni fechar el aviso."
+   },
+   {
+    "title": "OpenAI response to Senator Blunt Rochester",
+    "url": "https://www.bluntrochester.senate.gov/wp-content/uploads/2026/09/OpenAI-Response-to-Senator-Blunt-Rochester-9.10.2026.pdf",
+    "evidence": "La carta del 10 de septiembre aclara cuándo OpenAI identificó indicios de su participación y cuándo la divulgó."
+   }
+  ],
+  "threads": [
+   "agentes",
+   "evaluacion"
+  ],
+  "contribution": "",
+  "status": "parcial"
+ },
+ {
+  "id": "apple-demanda-openai",
+  "start": "2026-07-10",
+  "end": "2026-07-11",
+  "precision": "day",
+  "dateLabel": "10 de julio de 2026",
+  "lane": "society",
+  "title": "Apple demanda a OpenAI tras anunciar su colaboración con Google para Siri",
+  "actors": "Apple · OpenAI · io Products · Google",
+  "location": "",
+  "body": "Apple presentó el 10 de julio una demanda federal contra OpenAI, io Products y dos exempleados por presunta apropiación de secretos comerciales. Apple y Google ya habían anunciado el 12 de enero que los nuevos modelos de Apple se basarían en Gemini y la nube de Google. Apple presentó Siri AI el 8 de junio y anunció su disponibilidad inicial el 14 de septiembre.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Demanda de Apple, expediente 5:26-cv-07078",
+    "url": "https://www.courthousenews.com/wp-content/uploads/2026/07/apple-OpenAI-complaint.pdf",
+    "evidence": "La demanda con sello del tribunal identifica a las partes, las alegaciones y la fecha de presentación del 10 de julio."
+   },
+   {
+    "title": "Joint statement from Google and Apple",
+    "url": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
+    "evidence": "El comunicado conjunto del 12 de enero confirma el acuerdo plurianual para usar Gemini y tecnología de nube de Google en los modelos que impulsarían el nuevo Siri."
+   },
+   {
+    "title": "Apple introduces Siri AI",
+    "url": "https://www.apple.com/newsroom/2026/06/apple-introduces-siri-ai-a-profoundly-more-capable-and-personal-assistant/",
+    "evidence": "Documenta la presentación del 8 de junio."
+   },
+   {
+    "title": "Siri AI is here",
+    "url": "https://www.apple.com/newsroom/2026/09/siri-ai-a-profoundly-more-capable-and-personal-assistant-is-here/",
+    "evidence": "Documenta el lanzamiento inicial del 14 de septiembre."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "conjetura-doble-cobertura-ciclos",
+  "start": "2026-07-10",
+  "end": "2026-07-11",
+  "precision": "day",
+  "dateLabel": "10 de julio de 2026",
+  "lane": "science",
+  "title": "Una demostración para la conjetura de la doble cobertura por ciclos",
+  "actors": "OpenAI · GPT‑5.6 Sol Ultra · Sang-il Oum",
+  "location": "",
+  "body": "Ethan Knight anunció que GPT-5.6 Sol Ultra había producido, con 64 subagentes en menos de una hora, una demostración de la conjetura de la doble cobertura por ciclos. El problema llevaba abierto unos 50 años y pregunta si todo grafo sin puentes admite ciclos que cubran cada arista exactamente dos veces. Sang-il Oum presentó una exposición independiente y publicó su versión en julio.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "A proof of the cycle double cover conjecture",
+    "url": "https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_proof.pdf",
+    "evidence": "Enunciado para grafos finitos sin puentes y atribución al modelo."
+   },
+   {
+    "title": "Prompt used for A proof of the cycle double cover conjecture",
+    "url": "https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf",
+    "evidence": "Límite de 64 agentes concurrentes en las instrucciones."
+   },
+   {
+    "title": "A proof of the cycle double cover conjecture by OpenAI: An exposition",
+    "url": "https://arxiv.org/abs/2607.16356",
+    "evidence": "Fecha de la primera exposición independiente y anuncio de OpenAI en julio."
+   },
+   {
+    "title": "Anuncio de Ethan Knight (OpenAI)",
+    "url": "https://x.com/__eknight__/status/2075643450196971805",
+    "evidence": "El anuncio del 10 de julio (UTC) atribuye al sistema 64 subagentes y una ejecución de menos de una hora."
+   },
+   {
+    "title": "Seminario de Sang-il Oum · KAIST",
+    "url": "https://mathsci.kaist.ac.kr/home/schedules/seminar/?key=2026-07&key_event=39",
+    "evidence": "El resumen del seminario del 16 de julio fecha la publicación de OpenAI el día 10."
+   }
+  ],
+  "threads": [
+   "multiagente",
+   "simbolica"
+  ],
+  "contribution": "",
+  "status": "propuesta"
+ },
+ {
+  "id": "android-interoperabilidad-ue",
+  "start": "2026-07-16",
+  "end": "2026-07-17",
+  "precision": "day",
+  "dateLabel": "16 de julio de 2026",
+  "lane": "society",
+  "title": "La Comisión Europea ordena abrir Android a otros asistentes de IA",
+  "actors": "Comisión Europea · Alphabet · Google",
+  "location": "",
+  "body": "La Comisión Europea adoptó una decisión vinculante que exige a Google dar acceso a 11 funciones de Android a servicios de IA de terceros, incluidos asistentes como Claude y ChatGPT. Las medidas deben llegar con Android 18 a más tardar el 1 de agosto de 2027, y la activación por voz simultánea con Android 19 a más tardar el 1 de agosto de 2028.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Commission provides guidance to Google for AI interoperability on Android",
+    "url": "https://digital-markets-act.ec.europa.eu/commission-provides-guidance-google-ai-interoperability-android-and-sharing-google-search-data-under-2026-07-16_en",
+    "evidence": "El comunicado del 16 de julio anuncia la decisión al amparo de la Ley de Mercados Digitales y su aplicación a proveedores alternativos."
+   },
+   {
+    "title": "Alphabet specification proceedings: Interoperability for AI services",
+    "url": "https://digital-markets-act.ec.europa.eu/businesses-portal/interoperability/alphabet-specification-proceedings-interoperability-ai-services_en",
+    "evidence": "Detalla las 11 funciones y los plazos diferenciados de Android 18 y Android 19."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gemini-3-6-flash",
+  "start": "2026-07-21",
+  "end": "2026-07-22",
+  "precision": "day",
+  "dateLabel": "21 de julio de 2026",
+  "lane": "systems",
+  "title": "Google presenta Gemini 3.6 Flash",
+  "actors": "Google · Google DeepMind",
+  "location": "",
+  "body": "Google presentó Gemini 3.6 Flash junto con 3.5 Flash-Lite y 3.5 Flash Cyber. Al anunciar estas variantes, Google indicó que Gemini 3.5 Pro seguía en pruebas con socios y dejó abierta la fecha de su disponibilidad amplia.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Gemini 3.6 Flash, 3.5 Flash-Lite, and 3.5 Flash Cyber",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/",
+    "evidence": "Fecha del 21 de julio, variantes presentadas y situación de 3.5 Pro."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "claude-opus-5",
+  "start": "2026-07-24",
+  "end": "2026-07-25",
+  "precision": "day",
+  "dateLabel": "24 de julio de 2026",
+  "lane": "systems",
+  "title": "Anthropic lanza Claude Opus 5",
+  "actors": "Anthropic",
+  "location": "",
+  "body": "Anthropic abrió el acceso a Opus 5 para programación y tareas profesionales largas con herramientas. Se convirtió en el modelo predeterminado del plan Max.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación de Claude Opus 5 · Anthropic",
+    "url": "https://www.anthropic.com/news/claude-opus-5",
+    "evidence": "Anthropic fecha el lanzamiento el 24 de julio y explica su disponibilidad y sus capacidades de trabajo con herramientas."
+   },
+   {
+    "title": "Disponibilidad de Claude Opus 5 en AWS",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/07/claude-opus-5-aws/",
+    "evidence": "AWS registra la disponibilidad de Opus 5 en dos servicios el 24 de julio."
+   }
+  ],
+  "threads": [
+   "agentes",
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "kimi-k3-pesos-abiertos",
+  "start": "2026-07-27",
+  "end": "2026-07-28",
+  "precision": "day",
+  "dateLabel": "27 de julio de 2026",
+  "lane": "systems",
+  "title": "Moonshot AI publica los pesos de Kimi K3",
+  "actors": "Moonshot AI",
+  "location": "",
+  "body": "Moonshot AI habilitó Kimi K3 en sus servicios el 16 de julio y publicó los pesos completos para descarga el 27 bajo la licencia de Kimi K3. La ficha de Moonshot describe un modelo multimodal de 2,8 billones de parámetros con una ventana de contexto de un millón de tokens.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Historial de Kimi Code",
+    "url": "https://www.kimi.com/code/docs/en/kimi-code/whats-new.html",
+    "evidence": "Fecha del debut en Kimi Code el 16 de julio."
+   },
+   {
+    "title": "Kimi K3: Open Frontier Intelligence",
+    "url": "https://www.kimi.com/en/blog/kimi-k3",
+    "evidence": "Acceso inicial en los servicios de Kimi y compromiso de publicar los pesos a más tardar el 27 de julio."
+   },
+   {
+    "title": "Ficha oficial de Kimi K3",
+    "url": "https://huggingface.co/moonshotai/Kimi-K3",
+    "evidence": "Pesos completos, licencia, escala y contexto."
+   },
+   {
+    "title": "Historial del repositorio de Kimi K3",
+    "url": "https://huggingface.co/moonshotai/Kimi-K3/commits/main",
+    "evidence": "Actividad pública de publicación y documentación del modelo el 27 de julio."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "erdos-problemas-146-180",
+  "start": "2026-08-01",
+  "end": "2026-08-02",
+  "precision": "day",
+  "dateLabel": "1 de agosto de 2026",
+  "lane": "science",
+  "title": "Nuevos resultados para los problemas 146 y 180 de Erdős",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "En un conjunto de diez avances en matemáticas y computación teórica, OpenAI presentó resultados sobre las conjeturas de compacidad y degeneración en teoría extremal de grafos. La empresa los identificó como los problemas 146 y 180 del catálogo de Erdős y publicó materiales para su comprobación.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Ten advances in mathematics and theoretical computer science",
+    "url": "https://openai.com/index/ten-advances-in-mathematics/",
+    "evidence": "Fecha, identificación de los problemas 146 y 180 y certificados en Lean del conjunto publicado."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "qwen-3-8-max",
+  "start": "2026-08-03",
+  "end": "2026-08-04",
+  "precision": "day",
+  "dateLabel": "3 de agosto de 2026",
+  "lane": "systems",
+  "title": "Alibaba lanza Qwen3.8‑Max por API",
+  "actors": "Alibaba · Alibaba Cloud · Qwen",
+  "location": "",
+  "body": "Alibaba lanzó Qwen3.8‑Max en la API de Model Studio el 3 de agosto y anunció que publicaría los pesos la semana siguiente. El equipo Qwen publicó los pesos del modelo de base Qwen3.8‑2.4T‑A95B, con 2,4 billones de parámetros y 95 mil millones activos. Alibaba lo describió como su Qwen más grande hasta entonces.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Alibaba Unveils Qwen3.8-Max",
+    "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen3-8-max?_p_lc=1",
+    "evidence": "Fecha del comunicado, lanzamiento por API, calendario inicial de pesos y alcance del superlativo dentro de Qwen."
+   },
+   {
+    "title": "Ficha de Qwen3.8‑2.4T‑A95B",
+    "url": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B",
+    "evidence": "Pesos de la base, tamaño total y activo, y distinción entre esa base y la versión Max con funciones adicionales."
+   },
+   {
+    "title": "Resultados trimestrales de Alibaba",
+    "url": "https://data.alibabagroup.com/ir_filings/HKEX/09988/en/202608202026082000745/2026082000745.pdf#page=5",
+    "evidence": "El informe del 20 de agosto confirma que los pesos de 2,4 billones de parámetros ya se habían abierto durante agosto."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "flux-3-video",
+  "start": "2026-08-04",
+  "end": "2026-08-05",
+  "precision": "day",
+  "dateLabel": "4 de agosto de 2026",
+  "lane": "systems",
+  "title": "FLUX 3 Video llega a disponibilidad general",
+  "actors": "Black Forest Labs",
+  "location": "",
+  "body": "Black Forest Labs abrió al público la generación de video con FLUX 3. En el lanzamiento, el modelo generaba clips de hasta 20 segundos con audio nativo en HD o Full HD.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "FLUX 3 Video, Part 1: Generation",
+    "url": "https://bfl.ai/blog/flux-3-video",
+    "evidence": "Fecha, disponibilidad para el público, duración máxima, audio nativo y resoluciones."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-5-6-control-razonamiento",
+  "start": "2026-08-06",
+  "end": "2026-08-07",
+  "precision": "day",
+  "dateLabel": "6 de agosto de 2026",
+  "lane": "systems",
+  "title": "ChatGPT incorpora un control de razonamiento para GPT-5.6 Sol",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "Los usuarios de Plus y Pro pudieron ajustar cuánto razonamiento dedicaba Sol a una respuesta, desde una contestación rápida hasta una tarea de investigación. El mismo modelo pasó a atender respuestas inmediatas y peticiones que exigían más tiempo.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Actualización de GPT-5.6 en ChatGPT · OpenAI",
+    "url": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+    "evidence": "La nota del 6 de agosto documenta el control, los planes y las plataformas que lo recibieron."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "evo-bacteriofagos-estudio",
+  "start": "2026-08-06",
+  "end": "2026-08-07",
+  "precision": "day",
+  "dateLabel": "6 de agosto de 2026",
+  "lane": "science",
+  "title": "Stanford publica la validación experimental de bacteriófagos diseñados con IA",
+  "actors": "Stanford University y Arc Institute",
+  "location": "",
+  "body": "Stanford divulgó el estudio sobre bacteriófagos diseñados con ayuda de Evo y su actividad contra E. coli en el laboratorio. El trabajo amplió el primer informe que Arc Institute había difundido en septiembre de 2025.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Stanford divulga los resultados del estudio de bacteriófagos",
+    "url": "https://news.stanford.edu/stories/2026/08/evo-2-ai-tool-e-coli-killer-bacteriophages",
+    "evidence": "El comunicado universitario del 6 de agosto documenta la evaluación de laboratorio y el resultado para 16 bacteriófagos."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "opus-5-actualizacion-agosto",
+  "start": "2026-08-12",
+  "end": "2026-08-14",
+  "precision": "range",
+  "dateLabel": "12–13 de agosto de 2026",
+  "lane": "systems",
+  "title": "Posible actualización de Claude Opus 5 en agosto",
+  "actors": "Anthropic",
+  "location": "",
+  "body": "El inventario sitúa una actualización de Opus 5 entre el 12 y el 13 de agosto. El lanzamiento del modelo está documentado el 24 de julio. Falta identificar una versión o un anuncio de actualización para esas dos fechas.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación de Claude Opus 5 · Anthropic",
+    "url": "https://www.anthropic.com/news/claude-opus-5",
+    "evidence": "Anthropic fecha el lanzamiento el 24 de julio y explica su disponibilidad y sus capacidades de trabajo con herramientas."
+   },
+   {
+    "title": "Registro de cambios de Claude",
+    "url": "https://platform.claude.com/docs/en/release-notes/overview",
+    "evidence": "El registro de cambios de agosto permite distinguir las novedades de la plataforma de una versión nueva del modelo."
+   },
+   {
+    "title": "Historial de Claude",
+    "url": "https://support.claude.com/en/articles/12138966-release-notes",
+    "evidence": "Anthropic fecha la salida de Opus 5 el 24 de julio. El registro no identifica una actualización de ese modelo los días 12 y 13 de agosto."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": "",
+  "status": "pendiente"
+ },
+ {
+  "id": "gemini-3-7-flash",
+  "start": "2026-08-13",
+  "end": "2026-08-14",
+  "precision": "day",
+  "dateLabel": "13 de agosto de 2026",
+  "lane": "systems",
+  "title": "Google lanza Gemini 3.7 Flash",
+  "actors": "Google DeepMind",
+  "location": "",
+  "body": "Google presentó Gemini 3.7 Flash el 13 de agosto. Publicó evaluaciones de programación y tareas profesionales y explicó cómo acceder al modelo.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Gemini 3.7 Flash: our most intelligent workhorse model",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/",
+    "evidence": "Fecha del 13 de agosto y mejoras declaradas para Flash."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "openai-costo-agentes",
+  "start": "2026-09-01",
+  "end": "2026-10-01",
+  "precision": "month",
+  "dateLabel": "Septiembre de 2026 · medición publicada el 18 de noviembre",
+  "lane": "society",
+  "title": "El valor del uso interno de agentes de investigación en OpenAI",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "OpenAI estimó que en septiembre el uso de agentes en su organización de investigación, valorado a precios de lista de la API, equivalía a unas dos veces la remuneración de su personal investigador sin contar acciones. El informe del 18 de noviembre compara una valoración teórica con salarios, bonos, prestaciones y otros costos laborales que excluyen la remuneración en acciones.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Research acceleration: The jagged frontier",
+    "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+    "evidence": "Identifica septiembre como mes de la comparación, la metodología de valoración equivalente a precios de API y el alcance de la remuneración sin acciones."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-6-astra",
+  "start": "2026-09-03",
+  "end": "2026-09-04",
+  "precision": "day",
+  "dateLabel": "3 de septiembre de 2026",
+  "lane": "systems",
+  "title": "GPT-6 Astra alcanza el umbral «Crítico» en ciberseguridad",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "OpenAI presentó Astra y publicó su evaluación de seguridad. Fue el primer modelo que la empresa situó en el nivel crítico de ciberseguridad de su propio marco de preparación.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Evaluación de seguridad de GPT-6 Astra · OpenAI",
+    "url": "https://openai.com/index/safety-overview-gpt-6-astra/",
+    "evidence": "OpenAI fecha la evaluación el 3 de septiembre, define el umbral y explica las condiciones de acceso."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "evaluacion"
   ],
   "contribution": ""
  },
@@ -2397,9 +3668,9 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   "dateLabel": "8 de septiembre de 2026 · anuncio de investigación",
   "lane": "science",
   "title": "OpenAI divulga una prueba propuesta para un caso de Navier–Stokes",
-  "actors": "OpenAI; Clay Mathematics Institute en su respuesta posterior",
+  "actors": "OpenAI · Clay Mathematics Institute en su respuesta posterior",
   "location": "",
-  "body": "OpenAI publicó una demostración y su formalización en Lean para una singularidad en tiempo finito en un fluido tridimensional sujeto a una fuerza externa suave. El anuncio atribuyó el trabajo a un sistema de agentes coordinados. Tres días después, el Clay Mathematics Institute calificó de aparente la resolución y remitió a su proceso de evaluación.",
+  "body": "OpenAI anunció una singularidad en tiempo finito para las ecuaciones tridimensionales de Navier–Stokes con fuerza externa suave, el caso de contraejemplo que se estudia en las formulaciones C y D. Según la empresa, unos 10 000 agentes concurrentes tardaron 88 horas en encontrar el argumento y la formalización y comprobación en Lean requirieron otras 17. El 11 de septiembre, el Clay Mathematics Institute calificó de aparente la resolución y remitió a su proceso de evaluación.",
   "contributions": [
    {
     "thread": "multiagente",
@@ -2428,6 +3699,488 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
    "multiagente",
    "simbolica"
   ],
+  "contribution": "",
+  "status": "propuesta"
+ },
+ {
+  "id": "meta-muse",
+  "start": "2026-09-08",
+  "end": "2026-09-09",
+  "precision": "day",
+  "dateLabel": "8 de septiembre de 2026",
+  "lane": "systems",
+  "title": "Meta presenta Muse, su agente personal",
+  "actors": "Meta",
+  "location": "",
+  "body": "Meta presentó Muse como un agente personal que puede trabajar con aplicaciones conectadas y pedir autorización antes de acciones sensibles. Anunció un despliegue inicial en Estados Unidos por iOS, Android y la web.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Muse en AI at Meta",
+    "url": "https://ai.meta.com/tools/muse/",
+    "evidence": "El índice oficial fecha la presentación del agente personal el 8 de septiembre."
+   },
+   {
+    "title": "Introducing Muse",
+    "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/",
+    "evidence": "Describe el agente, sus permisos y los canales de despliegue en Estados Unidos."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "navier-stokes-prioridad",
+  "start": "2026-09-08",
+  "end": "2026-09-09",
+  "precision": "day",
+  "dateLabel": "8 de septiembre de 2026",
+  "lane": "society",
+  "title": "Disputa sobre la prioridad de resultados en dinámica de fluidos",
+  "actors": "Tristan Buckmaster · Levent Alpöge · OpenAI",
+  "location": "",
+  "body": "Tristan Buckmaster dijo que recibió avisos de que información inédita sobre su trabajo con Levent Alpöge había llegado a OpenAI y cuestionó cómo se reconocería su contribución. OpenAI admitió haber empezado tras oír un rumor, negó que los mensajes de Buckmaster en Codex durante los dos meses previos influyeran en su sistema y reconoció la prioridad de ambos en el resultado de Euler con fuerza externa. El anuncio de OpenAI del 8 de septiembre se centró en Navier–Stokes con fuerza externa.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Declaración de Tristan Buckmaster",
+    "url": "https://cims.nyu.edu/~tristanb/statement.pdf",
+    "evidence": "Expone en primera persona los avisos sobre el trabajo inédito y las conversaciones con OpenAI sobre prioridad y reconocimiento."
+   },
+   {
+    "title": "On the Navier–Stokes Millennium Prize Problem",
+    "url": "https://openai.com/index/navier-stokes-solution/",
+    "evidence": "Contiene el anuncio del 8 de septiembre, el reconocimiento del resultado sobre Euler con fuerza externa y la respuesta a la posible influencia del uso de Codex."
+   }
+  ],
+  "threads": [
+   "simbolica"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "decision-gpt-6-1-astra",
+  "start": "2026-09-21",
+  "end": "2026-10-01",
+  "precision": "approximate",
+  "dateLabel": "Finales de septiembre de 2026",
+  "lane": "society",
+  "title": "OpenAI retiene GPT-6.1 Astra tras las evaluaciones de seguridad",
+  "actors": "OpenAI y Parlamento del Reino Unido",
+  "location": "",
+  "body": "OpenAI decidió aplazar la salida que tenía prevista para finales de septiembre. La empresa explicó después ante el Parlamento británico que había retenido Astra 6.1 y lo citó como ejemplo de cómo aplica sus criterios de despliegue.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Comparecencia ante el Parlamento británico",
+    "url": "https://committees.parliament.uk/oralevidence/18134/html/",
+    "evidence": "Las preguntas 36 y 69 y las respuestas de OpenAI sitúan el lanzamiento previsto a finales del mes anterior."
+   },
+   {
+    "title": "Cómo gestiona OpenAI el riesgo de sus modelos · OpenAI",
+    "url": "https://openai.com/index/managing-frontier-ai-risk/",
+    "evidence": "La empresa confirma que retuvo GPT-6.1 Astra para cumplir sus estándares de seguridad."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-6-sol-luna",
+  "start": "2026-09-22",
+  "end": "2026-09-23",
+  "precision": "day",
+  "dateLabel": "22 de septiembre de 2026",
+  "lane": "systems",
+  "title": "OpenAI lanza GPT-6 Sol y Luna",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "Sol y Luna llevaron la familia GPT-6 a dos niveles de costo. Para Sol, el millón de tokens de entrada pasó de cuatro a dos dólares y el de salida, de veinte a diez. OpenAI comparó esas tarifas con las promocionales de GPT-5.6.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "GPT-6 Sol y Luna · OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "evidence": "La tabla compara las tarifas por millón de tokens con los precios promocionales de GPT-5.6."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "claude-opus-5-5",
+  "start": "2026-09-22",
+  "end": "2026-09-23",
+  "precision": "day",
+  "dateLabel": "22 de septiembre de 2026",
+  "lane": "systems",
+  "title": "Anthropic presenta Claude Opus 5.5",
+  "actors": "Anthropic",
+  "location": "",
+  "body": "Opus 5.5 inauguró la familia Claude 5.5. Anthropic informó mejoras en programación y tareas profesionales y publicó comparaciones en GDPval-AA de Artificial Analysis, con 1846 puntos Elo al máximo esfuerzo. El resultado depende de la prueba y del presupuesto de razonamiento.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación de Claude Opus 5.5 · Anthropic",
+    "url": "https://www.anthropic.com/claude-opus-5-5",
+    "evidence": "El anuncio del 22 de septiembre identifica la prueba externa, la configuración, los valores y las versiones comparadas."
+   }
+  ],
+  "threads": [
+   "agentes",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-6-1-sol",
+  "start": "2026-09-29",
+  "end": "2026-09-30",
+  "precision": "day",
+  "dateLabel": "29 de septiembre de 2026",
+  "lane": "systems",
+  "title": "OpenAI lanza GPT-6.1 Sol",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "OpenAI publicó una nueva versión de Sol para programación y trabajo profesional. Su disponibilidad en la API quedó registrada el 29 de septiembre, mientras la empresa mantenía sin publicar la variante Astra 6.1.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación de GPT-6.1 Sol · OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
+    "evidence": "La presentación describe las mejoras y los productos en los que se ofreció."
+   },
+   {
+    "title": "Registro de la API de OpenAI",
+    "url": "https://developers.openai.com/api/docs/changelog?mw_entry=2026-09-29-99a06ddef837dc53",
+    "evidence": "La entrada del 29 de septiembre fecha la disponibilidad del modelo para desarrolladores."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "acuerdo-seis-empresas",
+  "start": "2026-09-29",
+  "end": "2026-09-30",
+  "precision": "day",
+  "dateLabel": "29 de septiembre de 2026",
+  "lane": "society",
+  "title": "Seis empresas suscriben un acuerdo voluntario en la Casa Blanca",
+  "actors": "Casa Blanca · Google · Anthropic · Meta · OpenAI · xAI · Nvidia",
+  "location": "",
+  "body": "El 29 de septiembre Donald Trump y representantes de Google, Anthropic, Meta, OpenAI, xAI y Nvidia suscribieron un acuerdo voluntario sobre seguridad de modelos avanzados. Las empresas se comprometieron a establecer controles internos, evaluaciones externas y supervisión por comités independientes de sus juntas directivas.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "White House Accord on Super Intelligence",
+    "url": "https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence",
+    "evidence": "Reproduce el documento distribuido por la Casa Blanca el 29 de septiembre, con los seis firmantes empresariales y los compromisos de control y supervisión."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "orden-superinteligencia",
+  "start": "2026-09-29",
+  "end": "2026-09-30",
+  "precision": "day",
+  "dateLabel": "29 de septiembre de 2026 · publicada el 2 de octubre",
+  "lane": "society",
+  "title": "Orden ejecutiva estadounidense sobre superinteligencia",
+  "actors": "Casa Blanca · Donald Trump",
+  "location": "",
+  "body": "Donald Trump firmó el 29 de septiembre la Orden Ejecutiva 14434, publicada el 2 de octubre en el Registro Federal. La orden instruye al Ejecutivo a usar la denominación superinteligencia en lugar de inteligencia artificial hasta donde lo permita la ley y encarga recomendaciones sobre definiciones y su aplicación en la política federal.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Executive Order 14434: Inaugurating the Era of Super Intelligence",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-02/pdf/2026-20321.pdf",
+    "evidence": "El Registro Federal acredita el número de la orden, la fecha de firma, la fecha de publicación y las disposiciones sobre terminología y revisión de políticas."
+   }
+  ],
+  "threads": [],
+  "contribution": ""
+ },
+ {
+  "id": "gemini-4-argon",
+  "start": "2026-09-30",
+  "end": "2026-10-01",
+  "precision": "day",
+  "dateLabel": "30 de septiembre de 2026",
+  "lane": "systems",
+  "title": "Google presenta Gemini 4 Argon con acceso restringido",
+  "actors": "Google · Google DeepMind",
+  "location": "",
+  "body": "Google presentó Gemini 4 Argon e inició el acceso para un grupo de especialistas en ciberdefensa de confianza mediante Fairwind. En la API, el límite de 1 048 576 tokens es compartido entre la entrada y la salida, incluido el razonamiento del modelo.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Gemini 4 Argon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+    "evidence": "Anuncio del 30 de septiembre, límite de un millón de tokens y acceso inicial para defensores de confianza mediante Fairwind."
+   },
+   {
+    "title": "Gemini 4 Argon en Google Cloud",
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon?hl=en",
+    "evidence": "Especifica el límite conjunto exacto y los elementos que cuentan como salida."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "grafos-prueba-5000",
+  "start": "2026-10-01",
+  "end": "2026-11-01",
+  "precision": "month",
+  "dateLabel": "Octubre de 2026",
+  "lane": "science",
+  "title": "¿De 50 a 5000 nodos en la búsqueda de demostraciones?",
+  "actors": "",
+  "location": "",
+  "body": "Los apuntes de octubre mencionan que, al aumentar el cómputo, un grafo de búsqueda de demostraciones pasó de menos de 50 a más de 5.000 nodos. Queda pendiente identificar el experimento, qué representaba un nodo y bajo qué presupuestos de cómputo se hicieron ambos recuentos.",
+  "contributions": [],
+  "sources": [],
+  "threads": [
+   "busqueda",
+   "simbolica"
+  ],
+  "contribution": "",
+  "status": "pendiente"
+ },
+ {
+  "id": "ftc-investigacion-agentes",
+  "start": "2026-10-01",
+  "end": "2026-11-01",
+  "precision": "month",
+  "dateLabel": "Octubre de 2026 · día sin precisar",
+  "lane": "society",
+  "title": "La FTC solicita información a Anthropic sobre seguridad y protección del consumidor",
+  "actors": "Comisión Federal de Comercio de Estados Unidos · Anthropic",
+  "location": "",
+  "body": "Según Anthropic, la FTC dio a conocer en septiembre que había abierto investigaciones no públicas sobre riesgos de sistemas cada vez más autónomos. En octubre la agencia envió a Anthropic un requerimiento civil de información sobre protección al consumidor, privacidad, datos y seguridad de sus productos. El requerimiento no formula cargos y la divulgación no identifica incidentes específicos de agentes como objeto de ese requerimiento.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Anthropic: materiales de la oferta pública presentados ante la SEC",
+    "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072952/anthropicpbc-fwpukmaterials.htm",
+    "evidence": "Anthropic informa de la indicación de la FTC en septiembre y acredita la recepción, el mes y el alcance del requerimiento civil de octubre."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": "",
+  "status": "parcial"
+ },
+ {
+  "id": "openai-372-familias",
+  "start": "2026-10-06",
+  "end": "2026-10-07",
+  "precision": "day",
+  "dateLabel": "6 de octubre de 2026",
+  "lane": "science",
+  "title": "OpenAI publica resultados para 372 familias de problemas",
+  "actors": "OpenAI · Ying Xie",
+  "location": "",
+  "body": "OpenAI publicó en GitHub manuscritos generados por un modelo interno de frontera. Ying Xie contó 722 documentos iniciales agrupados en 372 familias. Parte del conjunto incluye pruebas en Lean y el repositorio registra tres retiros el 7 de octubre. La novedad y la validez matemática se examinan caso por caso.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Sharing AI progress in mathematics",
+    "url": "https://openai.com/index/sharing-ai-progress-in-mathematics/",
+    "evidence": "Anuncio, fecha, carácter interno del modelo y alcance parcial de las formalizaciones."
+   },
+   {
+    "title": "Historial de openai/math",
+    "url": "https://github.com/openai/math/blob/main/history.md",
+    "evidence": "Tres retiros el 7 de octubre y 719 resultados restantes en el recuento de ese día."
+   },
+   {
+    "title": "What the Machine Invented",
+    "url": "https://arxiv.org/abs/2610.17090",
+    "evidence": "Recuento de la publicación inicial analizada por el autor: 722 manuscritos en 372 familias."
+   }
+  ],
+  "threads": [
+   "simbolica",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "mistral-large-4",
+  "start": "2026-10-06",
+  "end": "2026-10-07",
+  "precision": "day",
+  "dateLabel": "6 de octubre de 2026",
+  "lane": "systems",
+  "title": "Mistral abre la vista previa de Large 4",
+  "actors": "Mistral AI",
+  "location": "",
+  "body": "Mistral abrió una vista previa pública por API de Large 4 en Mistral Studio. Según la empresa, entrenó el modelo desde cero en Europa y este tiene alrededor de un billón de parámetros en total, con 52 mil millones activos. Los pesos abiertos se publicaron por separado más adelante en octubre.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Mistral Large 4",
+    "url": "https://mistral.ai/news/mistral-large-4/",
+    "evidence": "Fecha de la vista previa, acceso por API, entrenamiento en Europa y cifras de parámetros."
+   },
+   {
+    "title": "Mistral Large 4 is now open weight",
+    "url": "https://mistral.ai/news/mistral-large-4-oss/",
+    "evidence": "Publicación posterior de pesos descargables y sus condiciones de licencia."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-6-intelligent-ui",
+  "start": "2026-10-07",
+  "end": "2026-10-08",
+  "precision": "day",
+  "dateLabel": "7 de octubre de 2026",
+  "lane": "systems",
+  "title": "GPT-6 llega a ChatGPT con Intelligent UI",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "OpenAI extendió GPT-6 en ChatGPT y presentó una interfaz que adapta la respuesta a la tarea. Además de texto, el sistema podía mostrar componentes visuales interactivos para explorar o ajustar una respuesta.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "GPT-6 e Intelligent UI para ChatGPT · OpenAI",
+    "url": "https://openai.com/index/gpt-6-for-everyone/",
+    "evidence": "El anuncio del 7 de octubre distingue la disponibilidad en ChatGPT de las versiones publicadas en septiembre."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "claude-haiku-5-5",
+  "start": "2026-10-07",
+  "end": "2026-10-08",
+  "precision": "day",
+  "dateLabel": "7 de octubre de 2026",
+  "lane": "systems",
+  "title": "Anthropic lanza Claude Haiku 5.5",
+  "actors": "Anthropic",
+  "location": "",
+  "body": "Anthropic presentó Haiku 5.5 como su modelo pequeño para tareas de gran volumen. Entre los usos descritos estaban la navegación por la web y la delegación de trabajo en subagentes.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Catálogo de lanzamientos de Anthropic · Anthropic",
+    "url": "https://www.anthropic.com/news/models",
+    "evidence": "La entrada de Haiku 5.5 del 7 de octubre identifica la familia y sus usos."
+   }
+  ],
+  "threads": [
+   "agentes",
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "meta-muse-wonder",
+  "start": "2026-10-12",
+  "end": "2026-10-13",
+  "precision": "day",
+  "dateLabel": "12 de octubre de 2026",
+  "lane": "systems",
+  "title": "Meta presenta Muse Wonder y Muse Wonder Full",
+  "actors": "Meta",
+  "location": "",
+  "body": "Meta presentó Muse Wonder y Muse Wonder Full como modelos para agentes personales y profesionales. Muse Wonder llegó a Meta Model API y Muse Code, y Full quedó disponible para suscriptores de Muse Code. El índice de Meta fecha la presentación el 12 de octubre y la nota de prensa muestra el 12 y el 13.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Muse en AI at Meta",
+    "url": "https://ai.meta.com/tools/muse/",
+    "evidence": "El índice oficial fecha la presentación el 12 de octubre."
+   },
+   {
+    "title": "Introducing Muse Wonder and Muse Wonder Full",
+    "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+    "evidence": "La nota muestra ambas fechas, distingue los canales de acceso y anuncia la incorporación posterior de Wonder al agente Muse."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gemini-4-argon-api",
+  "start": "2026-10-13",
+  "end": "2026-10-14",
+  "precision": "day",
+  "dateLabel": "13 de octubre de 2026",
+  "lane": "systems",
+  "title": "Google amplía el acceso a Gemini 4 Argon",
+  "actors": "Google · Google DeepMind",
+  "location": "",
+  "body": "Tras el acceso inicial para ciberdefensores, Google inició el despliegue mundial de Argon en el nivel de pago de la API de Gemini y en sus productos empresariales. También abrió el acceso en la app de Gemini y el Modo IA de la Búsqueda para suscriptores de Google AI Pro y Ultra.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Gemini 4 Argon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+    "evidence": "Anuncio del 30 de septiembre, límite de un millón de tokens y acceso inicial para defensores de confianza mediante Fairwind."
+   },
+   {
+    "title": "Gemini 4 Argon is now available for everyone",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+    "evidence": "Despliegue global del 13 de octubre, canales de acceso y límite unificado de entrada y salida."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "copilot-juridico",
+  "start": "2026-10-15",
+  "end": "2026-10-16",
+  "precision": "day",
+  "dateLabel": "15 de octubre de 2026",
+  "lane": "systems",
+  "title": "Microsoft amplía Copilot para equipos jurídicos",
+  "actors": "Microsoft",
+  "location": "",
+  "body": "Microsoft anunció la disponibilidad general de más de veinte funciones especializadas en trabajo jurídico y nuevos complementos de socios. Dos semanas después presentó las funciones dirigidas a equipos financieros.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Microsoft Copilot for legal",
+    "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/introducing-microsoft-copilot-for-legal/4564246",
+    "evidence": "Anuncio del 15 de octubre, alcance jurídico y disponibilidad general."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
   "contribution": ""
  },
  {
@@ -2440,7 +4193,7 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   "title": "OpenAI anuncia una colaboración sobre una prueba propuesta de existencia de Yang–Mills",
   "actors": "OpenAI y grupo de especialistas en física matemática",
   "location": "",
-  "body": "OpenAI comunicó que su modelo había propuesto una demostración de la existencia de la teoría pura de Yang–Mills y que el equipo había terminado de formalizarla en Lean. La afirmación abarca la existencia, una parte del problema del milenio, y la colaboración anunciada encargó a especialistas estudiar el resultado y decidir cómo divulgar los materiales.",
+  "body": "OpenAI anunció una demostración formalizada en Lean de la existencia de una teoría pura de Yang–Mills en cuatro dimensiones. El comité presidido por David Gross evaluó después la construcción. En su informe del 10 de noviembre delimitó dos cuestiones abiertas, la unicidad del límite de volumen infinito y la brecha de masa.",
   "contributions": [
    {
     "thread": "simbolica",
@@ -2453,33 +4206,408 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
     "title": "Working with academic communities to build scientific understanding",
     "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
     "evidence": "El comunicado del 26 de octubre separa el anuncio público de las fechas internas y describe el alcance de la afirmación y el encargo al grupo externo."
+   },
+   {
+    "title": "Evaluación del comité de Yang–Mills",
+    "url": "https://github.com/yang-mills-group/YM",
+    "evidence": "El comité identifica la entrega del 27 de octubre, la evaluación del 10 de noviembre y los límites del resultado."
    }
   ],
   "threads": [
    "simbolica"
   ],
-  "contribution": ""
+  "contribution": "",
+  "status": "propuesta"
  },
  {
-  "id": "anthropic-aplaza-preentrenamiento",
-  "start": "2026-11-01",
-  "end": "2026-12-01",
-  "precision": "month",
-  "dateLabel": "Noviembre de 2026 · comunicado",
-  "lane": "society",
-  "title": "Dario Amodei comunica un aplazamiento del próximo preentrenamiento de Anthropic",
-  "actors": "Dario Amodei; Anthropic",
+  "id": "gpt-6-1-terra",
+  "start": "2026-10-26",
+  "end": "2026-10-27",
+  "precision": "day",
+  "dateLabel": "26 de octubre de 2026",
+  "lane": "systems",
+  "title": "GPT-6.1 Terra se orienta al uso de la computadora",
+  "actors": "OpenAI",
   "location": "",
-  "body": "En un ensayo fechado en noviembre, el director ejecutivo comunicó que Anthropic había aplazado al menos seis semanas el preentrenamiento de su próximo modelo para reforzar la seguridad de los pesos y mejorar la alineación. El ensayo fijaba enero como horizonte previsto y propuso requisitos de evaluación y auditoría para futuros modelos de frontera.",
+  "body": "OpenAI incorporó GPT-6.1 Terra a la API, ChatGPT Work y Codex. La versión combinó razonamiento visual, escritura e interacción con interfaces de computadora.",
   "contributions": [],
   "sources": [
    {
-    "title": "We Must Pace the Frontier, Part 2",
-    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-    "evidence": "El encabezado da noviembre de 2026. La sección «Pacing the Frontier» describe el aplazamiento, su duración mínima y los motivos."
+    "title": "GPT-6.1 Terra en las notas de lanzamiento",
+    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "evidence": "La entrada del 26 de octubre identifica el modelo, sus capacidades y dónde empezó a ofrecerse."
    }
   ],
-  "threads": [],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "genie-4-mundos",
+  "start": "2026-10-27",
+  "end": "2026-10-28",
+  "precision": "day",
+  "dateLabel": "27 de octubre de 2026",
+  "lane": "systems",
+  "title": "Google DeepMind presenta Genie 4",
+  "actors": "Google DeepMind",
+  "location": "",
+  "body": "Google DeepMind presentó Genie 4, un modelo que genera mundos virtuales interactivos. Empezó a desplegarlo como vista previa de investigación para evaluadores de confianza y anunció que más adelante abriría el acceso a suscriptores de Google AI Ultra y socios de acceso temprano.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Genie 4: A new generation of world simulation",
+    "url": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+    "evidence": "Anuncio del 27 de octubre, simulación de mundos y etapas de acceso."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gemini-4-carbon-anuncio",
+  "start": "2026-10-28",
+  "end": "2026-10-29",
+  "precision": "day",
+  "dateLabel": "28 de octubre de 2026",
+  "lane": "systems",
+  "title": "Google anuncia Gemini 4 Carbon",
+  "actors": "Google · Google DeepMind",
+  "location": "",
+  "body": "Google presentó Carbon como su modelo más capaz hasta entonces para tareas prolongadas de ingeniería y ciberdefensa. Anunció acceso inicial esa semana para un grupo de defensores mediante Fairwind y dejó el despliegue amplio para después, que comenzó el 10 de noviembre.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Gemini 4 Carbon: our next frontier model",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+    "evidence": "Anuncio del 28 de octubre y plan de acceso inicial escalonado mediante Fairwind."
+   },
+   {
+    "title": "Gemini 4 Carbon is now available",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+    "evidence": "Despliegue amplio del 10 de noviembre y acceso por canal, nivel de pago y suscripción."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "copilot-finanzas",
+  "start": "2026-10-29",
+  "end": "2026-10-30",
+  "precision": "day",
+  "dateLabel": "29 de octubre de 2026",
+  "lane": "systems",
+  "title": "Microsoft presenta Copilot para finanzas",
+  "actors": "Microsoft",
+  "location": "",
+  "body": "Microsoft anunció más de 25 funciones y complementos para contabilidad, mercados de capitales y otras tareas financieras. Detalló qué podían usar ya los equipos y en qué productos se habilitaría cada función.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Microsoft Copilot for finance",
+    "url": "https://www.microsoft.com/en-us/copilot/blog/2026/10/29/microsoft-copilot-for-finance-purpose-built-for-the-way-finance-teams-work/",
+    "evidence": "Anuncio del 29 de octubre, alcance de más de 25 funciones y complementos y condiciones de acceso."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "claude-fable-5-2",
+  "start": "2026-11-09",
+  "end": "2026-11-10",
+  "precision": "day",
+  "dateLabel": "9 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Anthropic presenta Claude Fable 5.2 y Mythos 5.2",
+  "actors": "Anthropic",
+  "location": "",
+  "body": "El laboratorio actualizó ambas variantes para trabajo técnico. Su evaluación incluyó tareas de programación, finanzas y ciencia, y distinguió el acceso a Fable del acceso restringido a Mythos.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación de Fable 5.2 y Mythos 5.2 · Anthropic",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "evidence": "El anuncio del 9 de noviembre compara las variantes y sus condiciones de acceso."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gemini-4-carbon",
+  "start": "2026-11-10",
+  "end": "2026-11-11",
+  "precision": "day",
+  "dateLabel": "10 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Google amplía el acceso a Gemini 4 Carbon",
+  "actors": "Google · Google DeepMind",
+  "location": "",
+  "body": "El modelo anunciado el 28 de octubre llegó al nivel de pago de la API de Gemini y a los canales empresariales de Google. También empezó a llegar a suscriptores de Google AI Ultra en la app de Gemini y el Modo IA de la Búsqueda.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Gemini 4 Carbon: our next frontier model",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+    "evidence": "Anuncio del 28 de octubre y plan de acceso inicial escalonado mediante Fairwind."
+   },
+   {
+    "title": "Gemini 4 Carbon is now available",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+    "evidence": "Despliegue amplio del 10 de noviembre y acceso por canal, nivel de pago y suscripción."
+   },
+   {
+    "title": "Gemini 4 Carbon Model Card",
+    "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+    "evidence": "Ficha publicada el 10 de noviembre que describe el modelo y los canales de distribución."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "yang-mills-evaluacion-independiente",
+  "start": "2026-11-10",
+  "end": "2026-11-11",
+  "precision": "day",
+  "dateLabel": "10 de noviembre de 2026",
+  "lane": "science",
+  "title": "El comité de Yang–Mills publica su evaluación",
+  "actors": "David Gross y el comité de evaluación de Yang–Mills",
+  "location": "",
+  "body": "El grupo presidido por David Gross documentó sus comprobaciones independientes de la entrega de OpenAI del 27 de octubre. Su evaluación respalda una construcción de teoría cuántica de campos y deja abiertas la unicidad del límite de volumen infinito y la brecha de masa.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Evaluación del comité de Yang–Mills",
+    "url": "https://github.com/yang-mills-group/YM",
+    "evidence": "El comité identifica la entrega del 27 de octubre, la evaluación del 10 de noviembre y los límites del resultado."
+   }
+  ],
+  "threads": [
+   "simbolica",
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "grok-bot-slack-teams",
+  "start": "2026-11-11",
+  "end": "2026-11-12",
+  "precision": "day",
+  "dateLabel": "11 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Grok Bot 1.0 incorpora Slack y Microsoft Teams",
+  "actors": "SpaceXSI",
+  "location": "",
+  "body": "El artículo de lanzamiento de Grok Bot 1.0 lleva fecha del 11 de noviembre, aunque el índice de noticias de xAI lo lista el día 2. La versión amplió la beta con bots que los equipos pueden compartir e integrar en Slack y Microsoft Teams.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Grok Bot 1.0",
+    "url": "https://grok.com/news/grok-bot-1-0",
+    "evidence": "Artículo fechado el 11 de noviembre que anuncia la versión 1.0 y las integraciones con Slack y Microsoft Teams."
+   },
+   {
+    "title": "Índice de noticias de xAI",
+    "url": "https://x.ai/news",
+    "evidence": "El índice consultado lista la misma nota el 2 de noviembre, en discrepancia con el artículo."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": "",
+  "status": "parcial"
+ },
+ {
+  "id": "deepseek-api-documentos-voz",
+  "start": "2026-11-13",
+  "end": "2026-11-14",
+  "precision": "day",
+  "dateLabel": "13 de noviembre de 2026",
+  "lane": "systems",
+  "title": "DeepSeek abre las funciones de su aplicación por API",
+  "actors": "DeepSeek",
+  "location": "",
+  "body": "DeepSeek habilitó en la API funciones de su aplicación como búsqueda web, lectura de enlaces y análisis de archivos, incluidos PDF. La integración usa V4.1‑Flash, y DeepSeek también abrió servicios independientes de reconocimiento óptico de caracteres, transcripción y síntesis de voz.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "The full DeepSeek App experience, now via API",
+    "url": "https://api-docs.deepseek.com/news/news261113/",
+    "evidence": "Anuncio del 13 de noviembre, V4.1‑Flash, herramientas integradas y API independientes de OCR y voz."
+   },
+   {
+    "title": "File Parsing",
+    "url": "https://api-docs.deepseek.com/guides/document_parsing/",
+    "evidence": "La documentación incluye PDF entre los formatos admitidos."
+   }
+  ],
+  "threads": [
+   "agentes",
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "genesis-laboratorios-autonomos",
+  "start": "2026-11-16",
+  "end": "2026-11-17",
+  "precision": "day",
+  "dateLabel": "16 de noviembre de 2026",
+  "lane": "society",
+  "title": "La Misión Genesis detalla su reto de laboratorios autónomos",
+  "actors": "Departamento de Energía de Estados Unidos · Misión Genesis",
+  "location": "",
+  "body": "El Departamento de Energía de Estados Unidos fechó el 16 de noviembre la ficha de su reto de laboratorios autónomos. El plan integra robótica, IA que se ejecuta en el propio equipamiento, análisis y ajustes en tiempo real y generación de hipótesis en el flujo experimental.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Genesis Mission National Science and Technology Challenges",
+    "url": "https://www.energy.gov/undersecretaryforscience/genesis-mission/genesis-mission-national-science-and-technology-challenges",
+    "evidence": "El catálogo del Departamento de Energía fecha la ficha del reto de laboratorios autónomos el 16 de noviembre."
+   },
+   {
+    "title": "Achieving AI-Driven Autonomous Laboratories",
+    "url": "https://www.energy.gov/undersecretaryforscience/genesis-mission/achieving-ai-driven-autonomous-laboratories",
+    "evidence": "Describe los componentes que el programa pretende integrar en el flujo experimental."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gpt-6-2-astra-sol",
+  "start": "2026-11-17",
+  "end": "2026-11-18",
+  "precision": "day",
+  "dateLabel": "17 de noviembre de 2026",
+  "lane": "systems",
+  "title": "OpenAI publica GPT-6.2 Astra y Sol",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "OpenAI incorporó los dos modelos a su API. Presentó Astra para trabajo profesional complejo y Sol como una alternativa más rápida y económica, y publicó evaluaciones y tarifas para ambos.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación y precios de GPT-6.2 · OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "evidence": "El anuncio compara los precios de Astra con GPT-6 Astra y los de Sol con GPT-6.1 Sol."
+   },
+   {
+    "title": "Ficha de seguridad de GPT-6.2",
+    "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/internal-deployment-of-gpt-6.2-astra-and-gpt-6.2-sol",
+    "evidence": "La ficha del 17 de noviembre identifica los dos modelos desplegados externamente."
+   }
+  ],
+  "threads": [
+   "generativa",
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "microsoft-modelos-mai",
+  "start": "2026-11-17",
+  "end": "2026-11-18",
+  "precision": "day",
+  "dateLabel": "17 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Microsoft presenta nuevos modelos MAI en Ignite",
+  "actors": "Microsoft · OpenAI · Google",
+  "location": "",
+  "body": "Microsoft presentó en Ignite siete modelos propios de la familia MAI, entre ellos modelos para programación, imagen, voz y ciberdefensa, con distintas modalidades de acceso. OpenAI presentó GPT‑6.2 Astra y Sol ese mismo día, y Google presentó Gemini 4 Neon al día siguiente.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Seven new world-class models at scalable price-performance",
+    "url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+    "evidence": "Comunicado de Ignite del 17 de noviembre que detalla los siete modelos y sus modalidades de acceso."
+   },
+   {
+    "title": "Introducing GPT-6.2 Astra and Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "evidence": "Presentación de GPT‑6.2 Astra y Sol el 17 de noviembre."
+   },
+   {
+    "title": "Introducing Gemini 4 Neon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "evidence": "Anuncio y despliegue del 18 de noviembre, ventana de contexto de un millón de tokens y canales de acceso."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "tarifas-gpt-6-noviembre",
+  "start": "2026-11-17",
+  "end": "2026-11-18",
+  "precision": "day",
+  "dateLabel": "17 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Qué cambió en las tarifas de GPT-6 en noviembre",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "El precio por token de GPT-6.2 Astra bajó un 20 % frente al de GPT-6 Astra. Sol mantuvo la tarifa de GPT-6.1 Sol. La reducción del 50 % para Sol y Luna frente a GPT-5.6 se había anunciado en septiembre.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación y precios de GPT-6.2 · OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "evidence": "El anuncio compara los precios de Astra con GPT-6 Astra y los de Sol con GPT-6.1 Sol."
+   },
+   {
+    "title": "GPT-6 Sol y Luna · OpenAI",
+    "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "evidence": "La tabla compara las tarifas por millón de tokens con los precios promocionales de GPT-5.6."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "gemini-4-neon",
+  "start": "2026-11-18",
+  "end": "2026-11-19",
+  "precision": "day",
+  "dateLabel": "18 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Google presenta Gemini 4 Neon",
+  "actors": "Google · Google DeepMind",
+  "location": "",
+  "body": "Google presentó Gemini 4 Neon con una ventana de contexto de un millón de tokens. Inició el despliegue en la API de Gemini y Gemini para empresas, y para suscriptores Pro y Ultra en la app y Google Antigravity.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Gemini 4 Neon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "evidence": "Anuncio y despliegue del 18 de noviembre, ventana de contexto de un millón de tokens y canales de acceso."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
   "contribution": ""
  },
  {
@@ -2490,9 +4618,9 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   "dateLabel": "20 de noviembre de 2026 · anuncio de investigación",
   "lane": "science",
   "title": "Levent Alpöge divulga una prueba asistida por Claude para la hipótesis de Riemann",
-  "actors": "Levent Alpöge y Claude; Michael Rubinstein en la comprobación externa",
+  "actors": "Levent Alpöge y Claude · Michael Rubinstein en la comprobación externa",
   "location": "",
-  "body": "Alpöge anunció una demostración de la hipótesis de Riemann y de su generalización a las funciones L de Dirichlet, desarrollada con Claude y divulgada como código formal en Lean. Michael Rubinstein informó que su comprobación externa del 21 de noviembre compiló el archivo y verificó las dependencias y los axiomas de los enunciados, un paso concreto de validación técnica.",
+  "body": "Levent Alpöge anunció con Claude una demostración para la hipótesis de Riemann y su generalización a las funciones L de Dirichlet. El archivo original contenía unos 17,4 millones de líneas de Lean. Michael Rubinstein informó que el 21 de noviembre comprobó los 175 187 módulos y sus axiomas. Para considerar un premio, el Clay Mathematics Institute exige aceptación general y al menos dos años desde una publicación que cumpla sus reglas.",
   "contributions": [
    {
     "thread": "simbolica",
@@ -2510,10 +4638,99 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
     "title": "Alpöge/Claude proof of the Generalized Riemann Hypothesis",
     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
     "evidence": "Rubinstein fecha el anuncio el 20 de noviembre y documenta los resultados de sus propias comprobaciones del 21."
+   },
+   {
+    "title": "Recuento del archivo de la prueba en Lean",
+    "url": "https://riemannhypothesissolved.com/proof-in-numbers/",
+    "evidence": "El recuento directo distingue las 17 374 215 líneas físicas del archivo original de las versiones abreviadas."
+   },
+   {
+    "title": "Reglas de los Premios del Milenio · CMI",
+    "url": "https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf",
+    "evidence": "Las secciones 4 y 7 establecen las condiciones de publicación, espera mínima y aceptación de una solución."
    }
   ],
   "threads": [
    "simbolica"
+  ],
+  "contribution": "",
+  "status": "propuesta"
+ },
+ {
+  "id": "inkling-2-mini",
+  "start": "2026-11-20",
+  "end": "2026-11-21",
+  "precision": "day",
+  "dateLabel": "20 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Thinking Machines Lab publica Inkling 2 Mini",
+  "actors": "Thinking Machines Lab",
+  "location": "",
+  "body": "Thinking Machines Lab lanzó Inkling 2 Mini con pesos descargables bajo Apache 2.0 y acceso mediante Tinker. Cerró una secuencia de seis anuncios de modelos en doce días, junto con Fable 5.2, Gemini 4 Carbon, GPT-6.2, la familia MAI y Gemini 4 Neon.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Inkling 2 Mini",
+    "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+    "evidence": "Lanzamiento del 20 de noviembre, pesos abiertos y acceso mediante Tinker."
+   },
+   {
+    "title": "Inkling 2 Mini Model Card",
+    "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+    "evidence": "Fecha y licencia Apache 2.0 del modelo."
+   },
+   {
+    "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "evidence": "Presentación de Fable 5.2 el 9 de noviembre, inicio de los doce días del recuento."
+   },
+   {
+    "title": "Gemini 4 Carbon is now available",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+    "evidence": "Despliegue amplio del 10 de noviembre y acceso por canal, nivel de pago y suscripción."
+   },
+   {
+    "title": "Introducing GPT-6.2 Astra and Sol",
+    "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+    "evidence": "Presentación de GPT‑6.2 Astra y Sol el 17 de noviembre."
+   },
+   {
+    "title": "Seven new world-class models at scalable price-performance",
+    "url": "https://microsoft.ai/news/microsoft-ignite-2026/",
+    "evidence": "Comunicado de Ignite del 17 de noviembre que detalla los siete modelos y sus modalidades de acceso."
+   },
+   {
+    "title": "Introducing Gemini 4 Neon",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "evidence": "Anuncio y despliegue del 18 de noviembre, ventana de contexto de un millón de tokens y canales de acceso."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "claude-ship",
+  "start": "2026-11-23",
+  "end": "2026-11-24",
+  "precision": "day",
+  "dateLabel": "23 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Anthropic presenta Claude Ship para revisar código",
+  "actors": "Anthropic",
+  "location": "",
+  "body": "Claude Ship incorporó la revisión de cambios de código y dos agentes en beta. PR Steward atendía observaciones y fallos de integración, mientras Claude Approvals ayudaba a los equipos a decidir si un cambio estaba listo para aprobarse.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Introducing Claude Ship · Anthropic",
+    "url": "https://claude.com/resources/articles/introducing-claude-ship",
+    "evidence": "El anuncio del 23 de noviembre distingue Code Review, ya disponible, de los dos agentes en beta."
+   }
+  ],
+  "threads": [
+   "agentes"
   ],
   "contribution": ""
  },
@@ -2540,46 +4757,375 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
   "contribution": ""
  },
  {
+  "id": "google-workspace-mcp",
+  "start": "2026-11-24",
+  "end": "2026-11-25",
+  "precision": "day",
+  "dateLabel": "24 de noviembre de 2026",
+  "lane": "systems",
+  "title": "Google abre los servidores MCP de Gmail, Drive y Calendar",
+  "actors": "Google · Google Workspace",
+  "location": "",
+  "body": "Google anunció la disponibilidad general de los servidores MCP de Gmail, Drive y Calendar para que agentes de IA puedan trabajar con mensajes, archivos y eventos según los permisos concedidos. El despliegue podía tardar hasta diez días por cuenta y los servidores admiten confirmaciones del usuario para operaciones sensibles.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Google Workspace developer release notes",
+    "url": "https://developers.google.com/workspace/release-notes",
+    "evidence": "Las entradas del 24 de noviembre especifican la disponibilidad general, herramientas, plazo de despliegue y confirmaciones de los tres servicios."
+   },
+   {
+    "title": "New AI agent protections and developer tools",
+    "url": "https://workspace.google.com/blog/product-announcements/built-for-trust-and-control-new-ai-agent-protections-and-developer-tools-in-google-workspace",
+    "evidence": "Anuncio del 24 de noviembre y alcance de los servidores MCP alojados por Google."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "reino-unido-agentes-consumo",
+  "start": "2026-11-24",
+  "end": "2026-11-25",
+  "precision": "day",
+  "dateLabel": "24 de noviembre de 2026",
+  "lane": "society",
+  "title": "La autoridad británica aclara la protección del consumidor al usar agentes personales",
+  "actors": "Autoridad de Competencia y Mercados del Reino Unido · Meta",
+  "location": "",
+  "body": "Con el lanzamiento británico de Meta Muse, la Autoridad de Competencia y Mercados aclaró que la ley de protección del consumidor se aplica a los agentes personales, incluso cuando se les autoriza a actuar por cuenta del usuario. Los proveedores deben explicar riesgos y niveles de autonomía, facilitar el control sobre esas autorizaciones y dejar clara la responsabilidad en sus condiciones si algo sale mal.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "CMA statement on UK launch of Meta Muse",
+    "url": "https://competitionandmarkets.blog.gov.uk/2026/11/24/cma-statement-on-uk-launch-of-meta-muse/",
+    "evidence": "Reafirma la aplicación general de la ley y explica los deberes de los proveedores cuando un agente puede actuar en nombre de la persona; la declaración no dicta una regla específica para cada tipo de compra."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
   "id": "tidal-politica-musica-generada",
   "start": "2026-11-25",
   "end": "2026-11-26",
   "precision": "day",
-  "dateLabel": "25 de noviembre de 2026 · anuncio de política",
+  "dateLabel": "25 de noviembre de 2026 · comunicado de Tidal",
   "lane": "society",
-  "title": "Tidal anuncia que retirará la música íntegramente generada por IA",
+  "title": "Tidal anuncia la retirada de música generada íntegramente por IA",
   "actors": "Tidal",
   "location": "",
-  "body": "Tidal anunció que a partir del 9 de diciembre rechazaría y retiraría las pistas íntegramente generadas por IA. La plataforma informó que ya había etiquetado cerca de 27 millones de pistas de ese tipo y las había excluido del reparto de regalías. El anuncio hizo explícito cómo la plataforma usaría esa clasificación para decidir qué música distribuir y remunerar.",
+  "body": "Tidal publicó el 25 de noviembre que empezaría a retirar y rechazar pistas generadas íntegramente por IA a partir del 9 de diciembre, y que seguiría admitiendo música creada con ayuda de IA. La empresa contó unos 27 millones de pistas ya etiquetadas, equivalentes al 6,3 % de su catálogo. La proyección de 29 millones de retiradas que recogen los apuntes queda pendiente de verificación directa.",
   "contributions": [],
   "sources": [
    {
     "title": "AI Music Is Banned",
     "url": "https://tidal.com/magazine/article/ai-music-is-banned/1-99745",
-    "evidence": "El comunicado del 25 de noviembre distingue el etiquetado y la exclusión de regalías ya aplicados de la retirada prevista para el 9 de diciembre."
+    "evidence": "El comunicado fechado confirma el calendario, el criterio de exclusión y los 27 millones de pistas ya etiquetadas, que corresponden al 6,3 % del catálogo."
    }
   ],
-  "threads": [],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": "",
+  "status": "parcial"
+ },
+ {
+  "id": "anthropic-aplaza-preentrenamiento",
+  "start": "2026-11-30",
+  "end": "2026-12-01",
+  "precision": "day",
+  "dateLabel": "30 de noviembre de 2026",
+  "lane": "society",
+  "title": "Anthropic retrasa el preentrenamiento de su próximo modelo",
+  "actors": "Anthropic · Dario Amodei",
+  "location": "",
+  "body": "Dario Amodei anunció que Anthropic aplazó al menos seis semanas, de noviembre a enero, el preentrenamiento de su próximo modelo para reforzar la seguridad de los pesos y mejorar el alineamiento. Propuso que la ley establezca una espera inicial de 60 a 90 días antes de usar nuevos modelos de frontera para mejorar las capacidades de otros modelos de frontera. Anthropic anunció por separado un ensayo interno de 14 días para ese tipo de investigación.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "We Must Pace the Frontier, Part 2",
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "evidence": "El ensayo de Amodei documenta el aplazamiento, su motivación, el ensayo interno de 14 días y la propuesta legislativa de 60 a 90 días, con posibles excepciones de seguridad y alineamiento."
+   },
+   {
+    "title": "Anuncio público de Dario Amodei",
+    "url": "https://x.com/DarioAmodei/status/2127395811915145423",
+    "evidence": "El mensaje con el que Amodei presenta la segunda parte de su ensayo fecha el anuncio el 30 de noviembre."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
   "contribution": ""
+ },
+ {
+  "id": "molecule-one-gemini-laboratorio",
+  "start": "2026-11-30",
+  "end": "2026-12-01",
+  "precision": "day",
+  "dateLabel": "30 de noviembre de 2026",
+  "lane": "science",
+  "title": "Un mes de investigación química con IA y robótica",
+  "actors": "Molecule.one · Google DeepMind",
+  "location": "",
+  "body": "Molecule.one y Google DeepMind informaron que Gemini 4 y Maria propusieron una línea de química y condiciones iniciales de reacción que el equipo evaluó en una campaña robotizada de 31 días. Los químicos intervinieron en el diseño de ensayos posteriores. En una entrevista, Stan Kamil Jastrzębski usó «alien science» para describir cómo podrían cambiar los métodos de descubrimiento si el ciclo pudiera repetirse miles de veces.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Google’s Gemini 4 and Molecule.one’s Maria collaborate on near-autonomous chemical discovery in 31 day sprint",
+    "url": "https://www.molecule.one/posts/near-autonomous-chemical-reaction-discovery-with-gemini-and-maria",
+    "evidence": "Anuncio conjunto, duración de 31 días, propuesta inicial de los sistemas y participación de químicos en experimentos posteriores."
+   },
+   {
+    "title": "Entrevista a los responsables de Molecule.one",
+    "url": "https://techcrunch.com/2026/11/30/new-ai-driven-chemistry-discovery-points-the-way-to-alien-science/",
+    "evidence": "Declaración directa de Jastrzębski sobre cómo imagina el desarrollo futuro de estos laboratorios."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "openai-limites-compartidos",
+  "start": "2026-11-30",
+  "end": "2026-12-01",
+  "precision": "day",
+  "dateLabel": "30 de noviembre de 2026",
+  "lane": "society",
+  "title": "OpenAI propone límites compartidos para la superinteligencia",
+  "actors": "OpenAI · Sam Altman · Greg Brockman",
+  "location": "",
+  "body": "Sam Altman, Greg Brockman y OpenAI propusieron límites revisables a cuánto pueden superar los modelos las capacidades humanas. También plantearon que avanzar más allá de umbrales de capacidad sucesivos requiera demostrar salvaguardas suficientes con estándares comunes, y señalaron la capacidad de supervisar el comportamiento de los modelos como criterio para el primer umbral.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "People must remain in control of the future",
+    "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+    "evidence": "El ensayo fechado el 30 de noviembre presenta los límites revisables y los estándares compartidos basados en umbrales."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "aws-quick-docs-sheets-slides",
+  "start": "2026-11-30",
+  "end": "2026-12-01",
+  "precision": "day",
+  "dateLabel": "30 de noviembre de 2026",
+  "lane": "systems",
+  "title": "AWS anuncia Quick Docs, Quick Sheets y Quick Slides",
+  "actors": "Amazon Web Services",
+  "location": "",
+  "body": "El 30 de noviembre, AWS presentó Quick Docs, Quick Sheets y Quick Slides como aplicaciones para trabajar con agentes en documentos, hojas de cálculo y presentaciones. Quick Docs tenía un anuncio de vista previa del 29 de noviembre, con acceso para clientes aceptados desde diciembre de 2026. AWS programó las vistas previas de Quick Sheets y Quick Slides para enero de 2027.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "AWS Quick: One AI workspace for work, starting on your PC",
+    "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work",
+    "evidence": "Presentación del 30 de noviembre, función de las tres aplicaciones y calendario de vistas previas."
+   },
+   {
+    "title": "AWS Quick now includes Quick Docs (Preview)",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/",
+    "evidence": "Nota del 29 de noviembre que abre solicitudes para Quick Docs y sitúa el acceso para clientes aceptados a partir de diciembre."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "siri-medios-noticias",
+  "start": "2026-11-30",
+  "end": "2026-12-01",
+  "precision": "day",
+  "dateLabel": "30 de noviembre de 2026",
+  "lane": "society",
+  "title": "Apple anuncia acuerdos con medios para citar sus reportajes en Siri AI",
+  "actors": "Apple · Associated Press · BBC · CNN · The Guardian",
+  "location": "",
+  "body": "Apple anunció acuerdos comerciales para incorporar noticias de archivo y de actualidad a las respuestas de Siri AI, con enlaces a las publicaciones consultadas. Nombró a más de veinte organizaciones editoriales, entre ellas Associated Press, BBC, CNN y The Guardian, y dijo que añadiría otros medios a medida que se amplíe la disponibilidad de Siri AI.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Apple partners with news organizations to expand access to news content in Siri AI responses",
+    "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+    "evidence": "El comunicado enumera los participantes iniciales y describe el uso de reportajes y los enlaces a sus fuentes."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "cursor-grok-build",
+  "start": "2026-11-30",
+  "end": "2026-12-01",
+  "precision": "day",
+  "dateLabel": "30 de noviembre de 2026",
+  "lane": "systems",
+  "title": "La aplicación Cursor pasa a llamarse Grok Build",
+  "actors": "SpaceXSI · Cursor",
+  "location": "",
+  "body": "SpaceXSI y Cursor anunciaron que sus productos de programación con IA pasarían a compartir la marca Grok Build. Cursor se convirtió en la aplicación de escritorio Grok Build y la interfaz de terminal de Grok Build quedó como producto complementario.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Cursor is now Grok Build",
+    "url": "https://grok.com/news/cursor-is-now-grok-build",
+    "evidence": "Anuncio del 30 de noviembre sobre la marca común y el alcance del cambio."
+   },
+   {
+    "title": "Anuncio oficial en el foro de Cursor",
+    "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623",
+    "evidence": "Confirma la fecha y distingue la aplicación de escritorio del producto de terminal."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "tidal-retirada-prevista",
+  "start": "2026-12-09",
+  "end": "2026-12-10",
+  "precision": "day",
+  "dateLabel": "9 de diciembre de 2026",
+  "lane": "society",
+  "title": "Inicio previsto de la retirada de música generada íntegramente por IA en Tidal",
+  "actors": "Tidal",
+  "location": "",
+  "body": "Tidal fijó el 9 de diciembre para empezar a retirar del catálogo las pistas que determine que fueron generadas íntegramente por IA y rechazar nuevas entregas de ese tipo. La fecha corresponde al inicio de la medida, que permite las pistas creadas con ayuda de IA.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "AI Music Is Banned",
+    "url": "https://tidal.com/magazine/article/ai-music-is-banned/1-99745",
+    "evidence": "Anuncia la fecha de inicio, la eliminación de pistas existentes y el rechazo de nuevas entregas generadas íntegramente por IA."
+   },
+   {
+    "title": "AI Policy",
+    "url": "https://support.tidal.com/hc/en-us/articles/48031883413521-AI-Policy",
+    "evidence": "El centro de ayuda confirma la fecha de entrada en vigor y distingue la generación íntegra del uso de IA como herramienta."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": "",
+  "status": "previsto"
+ },
+ {
+  "id": "gemini-retirada-gems",
+  "start": "2026-12-17",
+  "end": "2026-12-18",
+  "precision": "day",
+  "dateLabel": "17 de diciembre de 2026",
+  "lane": "systems",
+  "title": "Google prevé retirar los Gems de cuentas personales de adultos",
+  "actors": "Google",
+  "location": "",
+  "body": "Google programó para el 17 de diciembre la retirada de los Gems de las apps de Gemini para cuentas personales de personas de 18 años o más. Desde el 17 de noviembre esos Gems quedaron de solo lectura al comenzar la transición a las habilidades. Para las cuentas de trabajo y educación, Google indica un calendario distinto en 2027.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "About the transition from Gems to skills",
+    "url": "https://support.google.com/gemini/answer/18560919?hl=en-mp",
+    "evidence": "Calendario de solo lectura y retirada, alcance para cuentas personales de adultos y transición separada para trabajo y educación."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": "",
+  "status": "previsto"
+ },
+ {
+  "id": "gpt-5-6-retirada-prevista",
+  "start": "2026-12-23",
+  "end": "2026-12-24",
+  "precision": "day",
+  "dateLabel": "23 de diciembre de 2026",
+  "lane": "systems",
+  "title": "Retirada prevista de GPT-5.6 Sol y Terra en algunos productos",
+  "actors": "OpenAI",
+  "location": "",
+  "body": "OpenAI fijó como objetivo el 23 de diciembre para retirar Sol de Chat y retirar Sol y Terra de ChatGPT Work y Codex. Luna seguiría disponible en Work y Codex. El anuncio contempla excepciones para Sol en Daybreak Blue y para Terra en determinados espacios con residencia de inferencia en los Emiratos Árabes Unidos.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Notas de los modelos de OpenAI",
+    "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "evidence": "El anuncio del 23 de noviembre precisa los productos, modelos, excepciones y fecha objetivo."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": "",
+  "status": "previsto"
+ },
+ {
+  "id": "anthropic-enero-preentrenamiento",
+  "start": "2027-01-01",
+  "end": "2027-02-01",
+  "precision": "month",
+  "dateLabel": "Enero de 2027",
+  "lane": "society",
+  "title": "Anthropic prevé reevaluar en enero el aplazamiento del preentrenamiento",
+  "actors": "Anthropic · Dario Amodei",
+  "location": "",
+  "body": "Dario Amodei situó en enero la primera posibilidad de iniciar el preentrenamiento aplazado del próximo modelo. Indicó que Anthropic ampliaría la demora si para entonces el progreso en seguridad y alineamiento resultaba insuficiente.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "We Must Pace the Frontier, Part 2",
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "evidence": "Sitúa en enero el horizonte revisado y condiciona el inicio del preentrenamiento al progreso de las medidas de seguridad y alineamiento."
+   }
+  ],
+  "threads": [
+   "evaluacion"
+  ],
+  "contribution": "",
+  "status": "previsto"
  }
 ]</script><script>
 const $ = s => document.querySelector(s);
 const names = {systems:'Sistemas y herramientas',society:'Instituciones y sociedad',science:'Ideas y resultados científicos'};
 const colors = {systems:'var(--blue)',society:'var(--amber)',science:'var(--green)'};
 const lenses = {agentes:'Agentes',aprendizaje:'Aprendizaje automático',busqueda:'Búsqueda y planificación',evaluacion:'Evaluación',simbolica:'IA simbólica',ontologias:'Ontologías',redes:'Redes neuronales',refuerzo:'Aprendizaje por refuerzo',representacion:'Representación del conocimiento',expertos:'Sistemas expertos',probabilistica:'Inferencia probabilística',generativa:'Modelos generativos',multiagente:'Sistemas multiagente'};
+const records=JSON.parse($('#catalog').textContent);
+const catalogEnd=1+Math.max(...records.map(e=>Number(e.start.slice(0,4))));
+const statusNames={parcial:'Alcance por precisar',pendiente:'Sin confirmar',previsto:'Fecha prevista',propuesta:'Demostración propuesta'};
 const eras = [
   ['Antecedentes',1600,1950,[[1600,1900,'Cálculo y símbolos'],[1900,1950,'Computabilidad y neuronas']]],
   ['Fundación y primeros programas',1950,1973,[[1950,1960,'Pruebas y fundación'],[1960,1973,'Lenguaje y robots']]],
   ['Ingeniería del conocimiento',1973,1986,[[1973,1980,'Laboratorio'],[1980,1986,'Industria y sentido común']]],
   ['Aprendizaje estadístico y datos',1986,2012,[[1986,1997,'Representaciones e inferencia'],[1997,2012,'Datos, web y ontologías']]],
   ['Aprendizaje profundo a escala',2012,2022,[[2012,2017,'Visión, juegos y refuerzo'],[2017,2022,'Atención y ciencia']]],
-  ['Modelos generales y agentes',2022,2027,[[2022,2024,'Lenguaje y acceso público'],[2024,2027,'Herramientas y regulación']]]
+  ['Modelos generales y agentes',2022,catalogEnd,[[2022,2024,'Lenguaje y acceso público'],[2024,catalogEnd,'Herramientas y regulación']]]
 ];
 const yearTime = n => Date.UTC(n,0,1);
 const time = s => Date.parse((s.length === 4 ? s+'-01-01' : s)+'T00:00:00Z');
-const items=JSON.parse($('#catalog').textContent).map(row=>({
-  ...row, year:Number(row.start.slice(0,4)), start:time(row.start), end:time(row.end),
-  date:row.dateLabel, description:row.body, tags:row.threads
-}));
+const items=records.map(row=>{
+  const status=row.status==='previsto' && !row.sources.length ? 'Agenda sin confirmar' : statusNames[row.status];
+  return {...row,year:Number(row.start.slice(0,4)),start:time(row.start),end:time(row.end),
+    date:[row.dateLabel,status].filter(Boolean).join(' · '),description:row.body,tags:row.threads};
+});
 const plot = $('.railbox');
 let chosen = items.find(e => e.id === 'turing'), level = 0, group = [];
 let windowYear = chosen.year;
@@ -2605,7 +5151,7 @@ function eligible(e) {
 function currentView(year=windowYear) {
   const era=eras.find(([,a,b]) => a<=year && year<b);
   const sub=era[3].find(([a,b]) => a<=year && year<b);
-  const ranges = [era===eras[0] ? [1600,1950] : [1950,2027],[era[1],era[2]],[sub[0],sub[1]],[year,year+1]];
+  const ranges = [era===eras[0] ? [1600,1950] : [1950,catalogEnd],[era[1],era[2]],[sub[0],sub[1]],[year,year+1]];
   const [a,b]=ranges[level];
   return {era,sub,a,b,lo:yearTime(a),hi:yearTime(b)};
 }
@@ -2658,13 +5204,25 @@ function drawWindows({era,sub,a,b}) {
     eras.forEach(([name,lo,hi],i)=>periodButton(i===0?name:lo+' · '+name,lo,hi,1));
   } else if(level===1) {
     era[3].forEach(([lo,hi,name])=>periodButton(lo+'–'+(hi-1)+' · '+name,lo,hi,2));
-    if(era===eras[0]) periodButton('Panorama desde 1950',1950,2027,0);
+    if(era===eras[0]) periodButton('Panorama desde 1950',1950,catalogEnd,0);
   } else if(level===2) {
     const years=[...new Set(items.filter(e=>e.year>=a && e.year<b).map(e=>e.year))];
     years.forEach(y=>periodButton(String(y),y,y+1,3));
   } else {
     const members=items.filter(e=>e.start<yearTime(b)&&e.end>yearTime(a)&&eligible(e));
-    if(members.length>1) members.forEach(e=>action(list,e.date+' · '+e.title,()=>pick(e)));
+    if(members.length>12) {
+      const label=node('label',list,'','Hitos de '+a+' ('+members.length+')');
+      const select=node('select',label);
+      const monthFormat=new Intl.DateTimeFormat('es',{month:'long',timeZone:'UTC'});
+      let section;
+      for(const e of members) {
+        const month=monthFormat.format(Math.max(yearTime(a),e.start));
+        if(!section || section.label!==month) {section=node('optgroup',select);section.label=month;}
+        section.append(new Option(e.date+' · '+e.title,e.id));
+      }
+      select.value=chosen.id;
+      select.onchange=()=>pick(members.find(e=>e.id===select.value));
+    } else if(members.length>1) members.forEach(e=>action(list,e.date+' · '+e.title,()=>pick(e)));
   }
 }
 function drawPlot(view,surface=plot) {
@@ -2720,8 +5278,11 @@ function drawPlot(view,surface=plot) {
       const hits=members.filter(eligible);
       if(hits.length && $('#lens').value) stops.push([(x+lastX)/2,y]);
       const btn=node('button',surface,'pt'+(members.length>1?' group':'')+(members.includes(chosen)&&eligible(chosen)?' selected':'')+(hits.length?'':' dim'));
+      btn.classList.toggle('provisional',members.every(e=>e.status==='previsto'||e.status==='pendiente'));
       btn.style.cssText='left:'+((x+lastX)/2)+'px;top:'+y+'px;--ac:'+colors[lane];
-      const message=members.length===1 ? members[0].date+' · '+members[0].title+' · '+members[0].body : members.length+' fichas · '+members.map(e=>e.date.split(' · ')[0]).join(' / ');
+      const previewEntries=hits.length?hits:members;
+      const summary=previewEntries.slice(0,3).map(e=>e.date+' · '+e.title).join(' / ');
+      const message=previewEntries.length===1 ? summary+' · '+previewEntries[0].body : previewEntries.length+' fichas · '+summary+(previewEntries.length>3?'…':'')+'. Selecciona el punto para verlas.';
       btn.setAttribute('aria-label',message);
       btn.dataset.ids=members.map(e=>e.id).join(' ');
       node('span',btn,'disc',members.length>1?String(members.length):'');
@@ -2834,6 +5395,7 @@ function render() {
   const primary=$('#primary');
   primary.replaceChildren();
   node('h4',primary,'',chosen.sources.length===1?'Fuente':'Fuentes');
+  if(!chosen.sources.length) node('p',primary,'','Apunte del inventario original. Falta una fuente primaria que confirme la fecha y el alcance.');
   chosen.sources.forEach(s=>{
     const ref=node('div',primary,'reference');
     const a=node('a',ref,'',s.title+' ↗');
@@ -2934,14 +5496,21 @@ new ResizeObserver(()=>{
   if(lastWidth!==plot.clientWidth) {lastWidth=plot.clientWidth;alignPages(currentView());}
 }).observe(plot);
 function visitHash() {
+  const year=location.hash.match(/^#anio=(\d{4})$/);
+  if(year) {
+    const first=items.find(e=>e.year===Number(year[1]));
+    if(first) {$('#lens').value='';$('#cross').value='';pick(first,3);}
+    return;
+  }
   const match=location.hash.match(/^#hito=([a-z0-9-]+)$/);
   if(!match) return;
   const found=items.find(e=>e.id===match[1]);
   if(found) { $('#lens').value='';$('#cross').value='';pick(found,3); }
 }
 window.addEventListener('hashchange',visitHash);
+$('.year-link').addEventListener('click',()=>{if(location.hash===$('.year-link').hash) visitHash();});
 const jump=$('#jump');
-items.forEach(e=>jump.add(new Option(e.year+' · '+e.title,e.id)));
+items.forEach(e=>jump.add(new Option(e.date+' · '+e.title,e.id)));
 jump.addEventListener('change',()=>{
   const found=items.find(e=>e.id===jump.value);
   if(found){$('#lens').value='';$('#cross').value='';pick(found,3);}

@@ -52,18 +52,20 @@ main{width:min(1360px,100%);margin:auto;padding:clamp(12px,3vw,48px)}
 .tip{font-size:12px;max-width:min(440px,100%);max-height:155px;overflow:hidden}
 .pt.provisional .disc{border:2px dashed var(--ac);background:#0d1117;color:var(--ac)}
 .year-link{color:#a7d9f9;font-size:13px;font-weight:600;white-space:nowrap;margin-right:6px}
+.month-list{display:flex;gap:4px;overflow-x:auto;margin:0 clamp(8px,2vw,26px) 8px;padding:2px 0;scrollbar-width:thin}.month-list[hidden]{display:none}.month-list a{flex:none;color:#b9c9d8;border:1px solid #39424d;border-radius:4px;padding:4px 8px;font-size:12px;text-decoration:none}.month-list a:hover,.month-list a:focus-visible{color:#fff;border-color:#95a6b8}
 .window-list label{display:grid;gap:3px;max-width:100%;width:min(100%,760px);font-size:12px;color:#aab8c5}
 .window-list select{width:100%;min-width:0}
 .foot{font-size:12px;color:#aab8c5;margin:12px clamp(8px,2vw,26px)}
 </style></head><body><main><div class="mock">
 <header><div class="tagline">GIA · Historia de la inteligencia artificial</div><h2 id="heading">Panorama desde 1950</h2></header>
-<div class="controls"><div class="zoom" aria-label="Escala"><button data-level="0">Eras</button><button data-level="1">Suberas</button><button data-level="2">Años</button><button data-level="3">Hitos</button></div><div class="movement"><a class="year-link" href="#anio=2026">Ir a 2026</a><button class="symbol" id="minus" aria-label="Alejar">−</button><button class="symbol" id="plus" aria-label="Acercar">+</button></div></div>
-<div class="plotwrap"><div class="window-bar"><div id="window" aria-live="polite"></div><div class="movement" aria-label="Cambiar de ventana"><button id="back-window" aria-label="Ventana anterior" title="Ventana anterior (Mayús + ←)">‹</button><button id="forward-window" aria-label="Ventana siguiente" title="Ventana siguiente (Mayús + →)">›</button></div></div><div class="plot"><div class="labels"><span style="color:var(--blue)">Sistemas</span><span style="color:var(--amber)">Sociedad</span><span style="color:var(--green)">Ciencia</span></div><div class="pager"><div class="pane" id="left-pane" inert aria-hidden="true"><div class="adjacent-plot"></div></div><div class="pane" id="center-pane"><div class="railbox" tabindex="0" role="group" aria-label="Eje temporal. Usa las flechas para recorrer los hitos y los signos más y menos para cambiar de escala. Mayús con flecha cambia de ventana."></div></div><div class="pane" id="right-pane" inert aria-hidden="true"><div class="adjacent-plot"></div></div></div></div><p class="pan-hint">Desliza el eje hacia los lados para cambiar de ventana.</p></div>
+<div class="controls"><div class="zoom" aria-label="Escala"><button data-level="0">Eras</button><button data-level="1">Suberas</button><button data-level="2">Años</button><button data-level="3">Hitos</button></div><div class="movement"><a class="year-link" href="#semestre">Últimos 6 meses</a><a class="year-link" href="#anio=2026">Ir a 2026</a><button class="symbol" id="minus" aria-label="Alejar">−</button><button class="symbol" id="plus" aria-label="Acercar">+</button></div></div>
+<div class="plotwrap"><div class="window-bar"><div id="window" aria-live="polite"></div><div class="movement" aria-label="Cambiar de ventana"><button id="back-window" aria-label="Ventana anterior" title="Ventana anterior (Mayús + ←)">‹</button><button id="forward-window" aria-label="Ventana siguiente" title="Ventana siguiente (Mayús + →)">›</button></div></div><div class="plot"><div class="labels"><span style="color:var(--blue)">Sistemas</span><span style="color:var(--amber)">Sociedad</span><span style="color:var(--green)">Ciencia</span></div><div class="pager"><div class="pane" id="left-pane" inert aria-hidden="true"><div class="adjacent-plot"></div></div><div class="pane" id="center-pane"><div class="railbox" tabindex="0" role="group" aria-label="Eje temporal. Usa las flechas para recorrer los hitos y los signos más y menos para cambiar de escala. Mayús con flecha cambia de ventana."></div></div><div class="pane" id="right-pane" inert aria-hidden="true"><div class="adjacent-plot"></div></div></div></div><p class="pan-hint">Gira la rueda sobre una fecha para acercarte o alejarte. Desliza el eje hacia los lados para recorrer el tiempo.</p></div>
+<nav class="month-list" id="months" aria-label="Abrir un mes" hidden></nav>
 <div class="window-list" id="windows" aria-label="Explorar este tramo"></div>
 <div class="filters"><label>Seguir una corriente<select id="lens"></select></label><label>Cruzar con<select id="cross"></select></label><output id="match"></output></div>
 <div class="reader" aria-live="polite"><div><div class="meta" id="event-date"></div><h3 id="event-title"></h3><p id="event-description"></p></div><button id="open-card">Abrir ficha</button><div id="members"></div><div id="long" hidden><p id="event-agents"></p><p id="event-contribution"></p><p id="event-tags"></p><ul id="contributions"></ul><div id="primary"></div><a id="permalink">Enlace a esta ficha</a></div></div>
-<div class="choice"><span>← → hitos · + − zoom · Ctrl + rueda o pinza sobre el eje</span><div class="movement"><button id="prev" aria-label="Hito anterior">←</button><b id="counter"></b><button id="next" aria-label="Hito siguiente">→</button></div></div>
-<div class="jumpbox"><label>Ir a una ficha<select id="jump" aria-label="Ir a una ficha"></select></label></div></div><p class="foot">Catálogo actualizado el 2 de diciembre de 2026. Los puntos de contorno discontinuo indican fechas previstas o apuntes pendientes de confirmar. La línea discontinua une los hitos de la corriente seleccionada.</p></main>
+<div class="choice"><span>← → hitos · Mayús + ← → ventanas · + − o pinza para cambiar la escala</span><div class="movement"><button id="prev" aria-label="Hito anterior">←</button><b id="counter"></b><button id="next" aria-label="Hito siguiente">→</button></div></div>
+<div class="jumpbox"><label>Ir a una ficha<select id="jump" aria-label="Ir a una ficha"></select></label></div></div><p class="foot">Catálogo actualizado el <time id="updated" datetime="2026-12-02">2 de diciembre de 2026</time>. Los puntos de contorno discontinuo indican fechas previstas o apuntes pendientes de confirmar. La línea discontinua une los hitos de la corriente seleccionada.</p></main>
 <script type="application/json" id="catalog">[
  {
   "id": "leibniz-arte-combinatoria",
@@ -5121,6 +5123,28 @@ const eras = [
 ];
 const yearTime = n => Date.UTC(n,0,1);
 const time = s => Date.parse((s.length === 4 ? s+'-01-01' : s)+'T00:00:00Z');
+const DAY=86400000;
+const firstTime=yearTime(eras[0][1]), lastTime=yearTime(catalogEnd);
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const spanOf=v=>v.hi-v.lo;
+const yearAt=t=>new Date(t).getUTCFullYear();
+const calendarFormat=options=>new Intl.DateTimeFormat('es',{timeZone:'UTC',...options});
+const shortDay=calendarFormat({day:'numeric',month:'short'});
+const shortMonth=calendarFormat({month:'short'});
+const fullMonth=calendarFormat({month:'long',year:'numeric'});
+const rangeDate=calendarFormat({day:'numeric',month:'short',year:'numeric'});
+function monthStart(t,offset=0) {
+  const d=new Date(t);
+  return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+offset,1);
+}
+function monthWindow(t,offset=0) {
+  return {lo:monthStart(t,offset),hi:monthStart(t,offset+1),kind:'month'};
+}
+function boundedWindow(lo,span) {
+  const width=clamp(span,DAY,lastTime-firstTime);
+  const start=clamp(lo,firstTime,lastTime-width);
+  return {lo:start,hi:start+width,kind:'free'};
+}
 const items=records.map(row=>{
   const status=row.status==='previsto' && !row.sources.length ? 'Agenda sin confirmar' : statusNames[row.status];
   return {...row,year:Number(row.start.slice(0,4)),start:time(row.start),end:time(row.end),
@@ -5129,6 +5153,7 @@ const items=records.map(row=>{
 const plot = $('.railbox');
 let chosen = items.find(e => e.id === 'turing'), level = 0, group = [];
 let windowYear = chosen.year;
+let freeWindow=null, zoomFrame=0;
 const pager = $('.pager');
 const centerPane = $('#center-pane');
 const adjacentPanes = [$('#left-pane'), $('#right-pane')];
@@ -5148,22 +5173,55 @@ function action(parent,label,fn) {
 function eligible(e) {
   return [$('#lens').value,$('#cross').value].every(t => !t || e.tags.includes(t));
 }
-function currentView(year=windowYear) {
+function periodFor(year) {
   const era=eras.find(([,a,b]) => a<=year && year<b);
   const sub=era[3].find(([a,b]) => a<=year && year<b);
+  return {era,sub};
+}
+function describeWindow(bounds) {
+  return {...bounds,...periodFor(yearAt((bounds.lo+bounds.hi)/2)),
+    a:yearAt(bounds.lo),b:yearAt(bounds.hi-1)+1};
+}
+function currentView(year=windowYear) {
+  if(freeWindow) return describeWindow(freeWindow);
+  const {era,sub}=periodFor(year);
   const ranges = [era===eras[0] ? [1600,1950] : [1950,catalogEnd],[era[1],era[2]],[sub[0],sub[1]],[year,year+1]];
   const [a,b]=ranges[level];
   return {era,sub,a,b,lo:yearTime(a),hi:yearTime(b)};
 }
 function zoom(to) {
+  if(freeWindow) windowYear=intersects(chosen,freeWindow)?clamp(chosen.year,yearAt(freeWindow.lo),yearAt(freeWindow.hi-1)):yearAt((freeWindow.lo+freeWindow.hi)/2);
+  freeWindow=null;
   level=Math.max(0,Math.min(3,to));
   group=[];
   render();
 }
-function pick(item,to=level) {
+function pick(item,to) {
   chosen=item;
+  if(freeWindow && to===undefined) {
+    if(!intersects(item,freeWindow)) {
+      const span=spanOf(freeWindow);
+      setWindow(freeWindow.kind==='month'?monthWindow(item.start):boundedWindow(item.start-span/2,span),item.start);
+    } else {group=[];render();}
+    return;
+  }
+  freeWindow=null;
   windowYear=item.year;
-  zoom(to);
+  zoom(to===undefined?level:to);
+}
+function setWindow(bounds,focus,defer=false) {
+  freeWindow=bounds;
+  const days=spanOf(bounds)/DAY;
+  level=days>30*365?0:days>8*365?1:days>366?2:3;
+  windowYear=yearAt(clamp(focus,bounds.lo,bounds.hi-1));
+  if(!intersects(chosen,bounds) || !eligible(chosen)) {
+    const visible=items.filter(e=>intersects(e,bounds)&&eligible(e));
+    const distance=e=>Math.max(0,e.start-focus,focus-e.end);
+    if(visible.length) chosen=visible.reduce((a,b)=>distance(a)<=distance(b)?a:b);
+  }
+  group=[];
+  if(!defer) render();
+  else if(!zoomFrame) zoomFrame=requestAnimationFrame(render);
 }
 function relative(d) {
   const possible=items.filter(eligible);
@@ -5183,7 +5241,8 @@ function populateSelectors() {
       const possible=items.filter(eligible);
       if(possible.length && (!eligible(chosen) || !intersects(chosen,currentView()))) {
         const view=currentView();
-        chosen=possible.find(e=>intersects(e,view)) || possible[0];
+        const inView=possible.find(e=>intersects(e,view));
+        if(inView || !freeWindow) chosen=inView || possible[0];
         windowYear=intersects(chosen,view) ? Math.max(view.a,chosen.year) : chosen.year;
       }
       group=[];
@@ -5191,9 +5250,22 @@ function populateSelectors() {
     };
   }
 }
-function drawWindows({era,sub,a,b}) {
+function drawWindows(view) {
+  const {era,a,b,lo,hi}=view;
   const list=$('#windows');
   list.replaceChildren();
+  const months=$('#months');
+  months.replaceChildren();
+  const days=spanOf(view)/DAY;
+  months.hidden=days<45 || days>370;
+  if(!months.hidden) {
+    for(let t=monthStart(lo);t<hi;t=monthStart(t,1)) {
+      const link=node('a',months,'',shortMonth.format(t));
+      link.href='#mes='+new Date(t).toISOString().slice(0,7);
+      link.setAttribute('aria-label',fullMonth.format(t));
+      link.title=fullMonth.format(t);
+    }
+  }
   function periodButton(text,lo,hi,to) {
     const members=items.filter(e=>e.year>=lo && e.year<hi && eligible(e));
     const b=action(list,text,()=>pick(members.includes(chosen)?chosen:members[0],to));
@@ -5203,20 +5275,21 @@ function drawWindows({era,sub,a,b}) {
   if(level===0) {
     eras.forEach(([name,lo,hi],i)=>periodButton(i===0?name:lo+' · '+name,lo,hi,1));
   } else if(level===1) {
-    era[3].forEach(([lo,hi,name])=>periodButton(lo+'–'+(hi-1)+' · '+name,lo,hi,2));
+    const suberas=view.kind?eras.flatMap(e=>e[3]).filter(p=>yearTime(p[0])<hi && yearTime(p[1])>lo):era[3];
+    suberas.forEach(([lo,hi,name])=>periodButton(lo+'–'+(hi-1)+' · '+name,lo,hi,2));
     if(era===eras[0]) periodButton('Panorama desde 1950',1950,catalogEnd,0);
   } else if(level===2) {
     const years=[...new Set(items.filter(e=>e.year>=a && e.year<b).map(e=>e.year))];
     years.forEach(y=>periodButton(String(y),y,y+1,3));
   } else {
-    const members=items.filter(e=>e.start<yearTime(b)&&e.end>yearTime(a)&&eligible(e));
+    const members=items.filter(e=>intersects(e,view)&&eligible(e));
     if(members.length>12) {
-      const label=node('label',list,'','Hitos de '+a+' ('+members.length+')');
+      const label=node('label',list,'',(view.kind?'Hitos visibles':'Hitos de '+a)+' ('+members.length+')');
       const select=node('select',label);
       const monthFormat=new Intl.DateTimeFormat('es',{month:'long',timeZone:'UTC'});
       let section;
       for(const e of members) {
-        const month=monthFormat.format(Math.max(yearTime(a),e.start));
+        const month=monthFormat.format(Math.max(lo,e.start));
         if(!section || section.label!==month) {section=node('optgroup',select);section.label=month;}
         section.append(new Option(e.date+' · '+e.title,e.id));
       }
@@ -5225,8 +5298,30 @@ function drawWindows({era,sub,a,b}) {
     } else if(members.length>1) members.forEach(e=>action(list,e.date+' · '+e.title,()=>pick(e)));
   }
 }
+function rulerTicks({lo,hi},width) {
+  const spacing=(hi-lo)/DAY/Math.max(2,Math.floor(width/82));
+  const ticks=[];
+  if(spacing<=14) {
+    const step=[1,2,7,14].find(n=>n>=spacing)*DAY;
+    const offset=step>=7*DAY?4*DAY:0; // 5 January 1970 was a Monday.
+    for(let t=Math.ceil((lo-offset)/step)*step+offset;t<hi;t+=step)
+      ticks.push([t,shortDay.format(t)]);
+  } else if(spacing<=183) {
+    const step=spacing<=31?1:spacing<=92?3:6;
+    for(let t=monthStart(lo);t<hi;t=monthStart(t,1)) {
+      const month=new Date(t).getUTCMonth();
+      if(t>=lo && month%step===0) ticks.push([t,shortMonth.format(t)+(month===0?' '+yearAt(t):'')]);
+    }
+  } else {
+    const step=[1,2,5,10,20,50,100,200].find(n=>n*365.25>=spacing) || 200;
+    for(let y=Math.ceil(yearAt(lo)/step)*step;yearTime(y)<hi;y+=step)
+      if(yearTime(y)>=lo) ticks.push([yearTime(y),String(y)]);
+  }
+  if(!ticks.length) ticks.push([lo,shortDay.format(lo)]);
+  return ticks;
+}
 function drawPlot(view,surface=plot) {
-  const {lo,hi,a,b}=view;
+  const {lo,hi}=view;
   surface.replaceChildren();
   const tip=node('div',surface,'tip');
   tip.hidden=true;
@@ -5234,24 +5329,12 @@ function drawPlot(view,surface=plot) {
   tip.setAttribute('role','tooltip');
   const frac=t=>Math.max(0,Math.min(1,(t-lo)/(hi-lo)));
   const percent=t=>(frac(t)*100)+'%';
-  const ticks=[];
-  if(level===3) {
-    for(let m=0;m<12;m+=3) ticks.push([Date.UTC(a,m,1),['ene','abr','jul','oct'][m/3]]);
-  } else {
-    const span=b-a;
-    const step=[1,2,5,10,20,50,100].find(s=>span/s<=(surface.clientWidth<450?4:7))||100;
-    ticks.push([lo,String(a)]);
-    for(let y=Math.ceil((a+1)/step)*step;y<b-1;y+=step) {
-      if((y-a)/(b-a)*surface.clientWidth>46 && (b-1-y)/(b-a)*surface.clientWidth>58) ticks.push([yearTime(y),String(y)]);
-    }
-    if(b-a>1) ticks.push([yearTime(b-1),String(b-1)]);
-  }
-  ticks.forEach(([t,label],i)=>{
-    const tick=node('div',surface,'ruler'+(i===ticks.length-1 && level!==3?' end':''));
+  const dragSpace=surface.clientWidth;
+  rulerTicks(view,dragSpace).forEach(([t,label])=>{
+    const tick=node('div',surface,'ruler'+((1-frac(t))*dragSpace<44?' end':''));
     tick.style.left=percent(t);
     node('span',tick,'',label);
   });
-  const dragSpace=surface.clientWidth;
   const stops=[];
   Object.keys(names).forEach((lane,i)=>{
     const y=50+i*43;
@@ -5320,6 +5403,12 @@ function intersects(event, view) {
   return event.start<view.hi && event.end>view.lo;
 }
 function neighbor(view, direction) {
+  if(view.kind) {
+    if(direction<0?view.lo<=firstTime:view.hi>=lastTime) return null;
+    const span=spanOf(view);
+    const next=view.kind==='month'?monthWindow(view.lo,direction):boundedWindow(view.lo+direction*span,span);
+    return describeWindow(next);
+  }
   const year=direction<0 ? view.a-1 : view.b;
   return year>=eras[0][1] && year<eras.at(-1)[2] ? currentView(year) : null;
 }
@@ -5340,6 +5429,11 @@ function finishPan() {
   if(pane.hidden || Math.abs(pager.scrollLeft-pane.offsetLeft)>2) return;
   const target=neighbor(currentView(),direction);
   if(!target) return;
+  if(target.kind) {
+    if(target.kind==='month') history.replaceState(null,'','#mes='+new Date(target.lo).toISOString().slice(0,7));
+    setWindow(target,direction>0?target.lo:target.hi-1);
+    return;
+  }
   const hits=items.filter(e=>eligible(e) && intersects(e,target));
   if(hits.length && !hits.includes(chosen)) chosen=direction>0?hits[0]:hits.at(-1);
   windowYear=hits.length ? Math.max(target.a,chosen.year) : (direction>0 ? target.a : target.b-1);
@@ -5359,17 +5453,26 @@ pager.addEventListener('scroll',()=>{
 $('#back-window').onclick=()=>pan(-1);
 $('#forward-window').onclick=()=>pan(1);
 function render() {
+  if(zoomFrame) {cancelAnimationFrame(zoomFrame);zoomFrame=0;}
   const view=currentView(), possible=items.filter(eligible), n=intersects(chosen,view)?possible.indexOf(chosen):-1;
   $('#jump').value=n<0?'':chosen.id;
   const name=[view.era===eras[0]?'Antecedentes':'Panorama desde 1950',view.era[0],view.sub[2],String(windowYear)][level];
-  $('#heading').textContent=name;
-  $('#window').textContent=(level===0?'':view.era[0]+'  /  ')+(level>1?view.sub[2]+'  /  ':'')+(level===3?String(view.a):view.a+'–'+(view.b-1));
+  if(view.kind) {
+    const period=rangeDate.formatRange(view.lo,view.hi-1);
+    const title=view.kind==='month'?fullMonth.format(view.lo):view.kind==='recent'?'Últimos seis meses':period;
+    $('#heading').textContent=title[0].toLocaleUpperCase('es')+title.slice(1);
+    const count=possible.filter(e=>intersects(e,view)).length;
+    $('#window').textContent=(view.kind==='free'?'':period+' · ')+count+(count===1?' ficha visible':' fichas visibles');
+  } else {
+    $('#heading').textContent=name;
+    $('#window').textContent=(level===0?'':view.era[0]+'  /  ')+(level>1?view.sub[2]+'  /  ':'')+(level===3?String(view.a):view.a+'–'+(view.b-1));
+  }
   for(const b of document.querySelectorAll('[data-level]')) {
     const on=Number(b.dataset.level)===level;
     b.classList.toggle('live',on);
     b.setAttribute('aria-pressed',String(on));
   }
-  $('#minus').disabled=level===0;$('#plus').disabled=level===3 || n<0;
+  $('#minus').disabled=spanOf(view)>=lastTime-firstTime;$('#plus').disabled=spanOf(view)<=DAY;
   $('#prev').disabled=n<0?!possible.some(e=>e.end<=view.lo):n===0;
   $('#next').disabled=n<0?!possible.some(e=>e.start>=view.hi):n===possible.length-1;
   $('#counter').textContent=n<0?'— / '+possible.length:(n+1)+' / '+possible.length;
@@ -5404,12 +5507,12 @@ function render() {
   });
   $('#permalink').href='#hito='+encodeURIComponent(chosen.id);
   $('#members').replaceChildren();
-  group.forEach(e=>action($('#members'),e.date+' · '+e.title,()=>pick(e,3)));
+  group.forEach(e=>action($('#members'),e.date+' · '+e.title,()=>pick(e,level===3?undefined:3)));
   drawWindows(view);alignPages(view);
 }
 populateSelectors();
 document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>zoom(Number(b.dataset.level)));
-$('#plus').onclick=()=>zoom(level+1);$('#minus').onclick=()=>zoom(level-1);
+$('#plus').onclick=()=>buttonZoom(.5);$('#minus').onclick=()=>buttonZoom(2);
 $('#prev').onclick=()=>relative(-1);$('#next').onclick=()=>relative(1);
 $('#open-card').onclick=()=>zoom(3);
 $('.mock').addEventListener('keydown',e=>{
@@ -5419,30 +5522,28 @@ $('.mock').addEventListener('keydown',e=>{
   if(e.key==='Escape') {const tip=plot.querySelector('.tip');if(tip)tip.hidden=true;return;}
   if(e.shiftKey && e.key.startsWith('Arrow')) pan(e.key==='ArrowRight'?1:-1);
   else if(e.key.startsWith('Arrow')) relative(e.key==='ArrowRight'?1:-1);
-  else zoom(level+(e.key==='-'?-1:1));
+  else buttonZoom(e.key==='-'?2:.5);
   plot.focus({preventScroll:true});
 });
-function gestureZoom(direction,clientX) {
-  const to=Math.max(0,Math.min(3,level+direction));
-  if(to===level) return;
-  if(direction>0) {
-    const {lo,hi}=currentView(), bounds=plot.getBoundingClientRect();
-    const target=lo+Math.max(0,Math.min(1,(clientX-bounds.left)/bounds.width))*(hi-lo);
-    const visible=items.filter(e=>eligible(e) && e.start<hi && e.end>lo);
-    const distance=e=>Math.max(0,e.start-target,target-e.end);
-    if(!visible.length) return;
-    chosen=visible.reduce((best,e)=>distance(e)<distance(best)?e:best);
-    windowYear=Math.max(currentView().a,chosen.year);
-  }
-  zoom(to);
+function pointerFraction(x) {
+  const box=plot.getBoundingClientRect();
+  return clamp((x-box.left)/box.width,0,1);
 }
-let lastWheel=-Infinity;
-plot.addEventListener('wheel',e=>{
-  if(!e.ctrlKey || !e.deltaY) return;
+function scaleAround(view,factor,fraction,anchor=view.lo+fraction*spanOf(view)) {
+  const width=clamp(spanOf(view)*factor,DAY,lastTime-firstTime);
+  setWindow(boundedWindow(anchor-fraction*width,width),anchor,true);
+}
+function buttonZoom(factor) {
+  const view=currentView();
+  const focus=eligible(chosen)&&intersects(chosen,view)?(Math.max(chosen.start,view.lo)+Math.min(chosen.end,view.hi))/2:(view.lo+view.hi)/2;
+  scaleAround(view,factor,(focus-view.lo)/spanOf(view),focus);
+}
+pager.addEventListener('wheel',e=>{
+  if(e.shiftKey || !e.deltaY || (!e.ctrlKey && Math.abs(e.deltaX)>=Math.abs(e.deltaY))) return;
   e.preventDefault();
-  if(performance.now()-lastWheel<200) return;
-  lastWheel=performance.now();
-  gestureZoom(e.deltaY<0?1:-1,e.clientX);
+  const unit=e.deltaMode===1?16:e.deltaMode===2?pager.clientHeight:1;
+  const change=clamp(e.deltaY*unit*(e.ctrlKey ? .009 : .0035),-2,2);
+  scaleAround(currentView(),Math.exp(change),pointerFraction(e.clientX));
 },{passive:false});
 // Native scrolling handles trackpads and touch. A mouse drag follows the same pages.
 let drag=null, ignoreClick=false;
@@ -5473,29 +5574,40 @@ function endDrag(e) {
 window.addEventListener('pointerup',endDrag);
 window.addEventListener('pointercancel',endDrag);
 pager.addEventListener('click',e=>{if(ignoreClick){e.preventDefault();e.stopPropagation();}},true);
-let initialGap=0;
+let pinch=null;
 function fingerGap(t) { return Math.hypot(t[1].clientX-t[0].clientX,t[1].clientY-t[0].clientY); }
 pager.addEventListener('touchstart',e=>{
   if(e.touches.length===2) {
     e.preventDefault();
-    initialGap=fingerGap(e.touches);
+    const view=currentView(), fraction=pointerFraction((e.touches[0].clientX+e.touches[1].clientX)/2);
+    pinch={view,gap:fingerGap(e.touches),anchor:view.lo+fraction*spanOf(view)};
   }
 },{passive:false});
 pager.addEventListener('touchmove',e=>{
-  if(e.touches.length!==2 || initialGap<=0) return;
+  if(e.touches.length!==2 || !pinch || !pinch.gap) return;
   e.preventDefault();
-  const gap=fingerGap(e.touches), factor=gap/initialGap;
-  if(factor>1.36 || factor<.74) {
-    gestureZoom(factor>1?1:-1,(e.touches[0].clientX+e.touches[1].clientX)/2);
-    initialGap=gap;
-  }
+  const gap=fingerGap(e.touches);
+  if(gap) scaleAround(pinch.view,pinch.gap/gap,pointerFraction((e.touches[0].clientX+e.touches[1].clientX)/2),pinch.anchor);
 },{passive:false});
-pager.addEventListener('touchend',()=>{initialGap=0;});
-pager.addEventListener('touchcancel',()=>{initialGap=0;});
+pager.addEventListener('touchend',()=>{pinch=null;});
+pager.addEventListener('touchcancel',()=>{pinch=null;});
 new ResizeObserver(()=>{
   if(lastWidth!==plot.clientWidth) {lastWidth=plot.clientWidth;alignPages(currentView());}
 }).observe(plot);
 function visitHash() {
+  if(location.hash==='#semestre') {
+    const last=time($('#updated').dateTime);
+    const d=new Date(last);
+    const lo=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()-6,d.getUTCDate());
+    setWindow({lo,hi:last+DAY,kind:'recent'},last);
+    return;
+  }
+  const month=location.hash.match(/^#mes=(\d{4})-(0[1-9]|1[0-2])$/);
+  if(month) {
+    const lo=Date.UTC(Number(month[1]),Number(month[2])-1,1);
+    if(lo>=firstTime && lo<lastTime) setWindow(monthWindow(lo),lo);
+    return;
+  }
   const year=location.hash.match(/^#anio=(\d{4})$/);
   if(year) {
     const first=items.find(e=>e.year===Number(year[1]));
@@ -5508,7 +5620,10 @@ function visitHash() {
   if(found) { $('#lens').value='';$('#cross').value='';pick(found,3); }
 }
 window.addEventListener('hashchange',visitHash);
-$('.year-link').addEventListener('click',()=>{if(location.hash===$('.year-link').hash) visitHash();});
+$('.mock').addEventListener('click',e=>{
+  const link=e.target.closest('a.year-link, #months a');
+  if(link && location.hash===link.hash) visitHash();
+});
 const jump=$('#jump');
 items.forEach(e=>jump.add(new Option(e.date+' · '+e.title,e.id)));
 jump.addEventListener('change',()=>{

@@ -106,6 +106,7 @@ class TimelineCatalogTest(unittest.TestCase):
     def setUpClass(cls):
         html = (Path(__file__).resolve().parents[1] / "index.html").read_text()
         match = re.search(r'<script type="application/json" id="catalog">(.*?)</script>', html, re.S)
+        cls.story = json.loads(re.search(r'id="chatbot-story">(.*?)</script>', html, re.S)[1])
         cls.events = json.loads(match[1])
         cls.by_id = {event["id"]: event for event in cls.events}
 
@@ -113,6 +114,16 @@ class TimelineCatalogTest(unittest.TestCase):
         self.assertEqual(len(RECENT_TOPICS), 89)
         expected = set(" ".join(RECENT_TOPICS).split())
         self.assertEqual(expected - self.by_id.keys(), set())
+
+    def test_chatbot_story_references_canonical_events(self):
+        stops = [stop["id"] for stop in self.story]
+        self.assertEqual(stops, ["turing", "eliza", "bloques-y-reglas", "telefono", "watson",
+                                 "siri", "recurrentes", "transformer", "chatgpt", "herramientas"])
+        for stop in self.story:
+            self.assertTrue(stop["title"] and stop["body"] and stop["events"])
+            for event_id in stop["events"]:
+                self.assertIn(event_id, self.by_id)
+        self.assertEqual(list(self.story[4]["events"]), ["watson-jeopardy"])
 
     def test_intervals_and_sources(self):
         self.assertEqual(len(self.events), len(self.by_id))

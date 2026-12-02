@@ -2,7 +2,18 @@
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0;background:#070b10;color:#eaf1f5;font:16px system-ui,sans-serif}body{display:grid;place-items:center}main{width:min(100vw,177.778dvh);aspect-ratio:16/9;background:#10171e;display:grid;grid-template-rows:20% 80%;container-type:size}#axis{width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:#16212a;border-bottom:1px solid #48525d}#axis:active{cursor:grabbing}.slide{min-height:0;display:grid;grid-template-rows:auto 1fr auto;gap:1cqh;padding:3cqh 4.5cqw 2cqh}.bar,footer,.actions,.tags{display:flex;align-items:center;gap:.65em}.bar,footer{justify-content:space-between}.mast,.meta,small{font:600 clamp(9px,.9cqw,17px) ui-monospace,monospace;letter-spacing:.08em}.mast{color:#a7bac8}.actions{gap:.35em}button,a{font:inherit;color:inherit}button{border:1px solid #43515d;background:#17232d;border-radius:5px;cursor:pointer;padding:.35em .65em;font-size:clamp(11px,1cqw,19px)}button:hover,button:focus-visible{border-color:#e4edf4}.content{align-self:center;min-height:0}.meta{color:var(--tone);text-transform:uppercase}h1{font-size:clamp(24px,4.2cqw,85px);letter-spacing:-.05em;line-height:1.04;margin:.18em 0;max-width:28ch}p{font-size:clamp(13px,1.52cqw,32px);line-height:1.42;max-width:84ch;margin:.65em 0}.tags{flex-wrap:wrap;gap:.3em;margin-top:1.2cqh}.tags button{border-left:3px solid var(--t);color:#bfced9}.tags button.active{background:#32434c;color:white}footer{border-top:1px solid #384450;padding-top:1.2cqh;font-size:clamp(10px,1cqw,18px);color:#a2b3bf}a{color:#a5dcf4}#tooltip{position:fixed;max-width:min(330px,90vw);pointer-events:none;background:#0b141f;color:white;padding:6px 10px;border:1px solid #596b7b;border-radius:5px;font:13px system-ui} [hidden]{display:none!important}@media(orientation:portrait){main{width:100vw;height:100dvh;aspect-ratio:auto}.slide{padding:2vh 5vw}.mast{max-width:14ch}h1{font-size:8vw}p{font-size:clamp(14px,3.8vw,22px)}footer{gap:1em}.bar{gap:.3em}}
 .slide{position:relative;overflow:hidden;touch-action:pan-y}.copy{position:relative}.copy.leaving{position:absolute;pointer-events:none;margin:0}.tags button,button{transition:background .16s,color .16s,border-color .16s}.slide.dragging{user-select:none;cursor:grabbing}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><main><canvas tabindex="0" aria-label="Cronología. Arrastra para recorrer el tiempo, gira la rueda para cambiar la escala y selecciona un punto o una franja." id="axis"></canvas><section class="slide"><header class="bar"><span class="mast">GIA / HISTORIA DE LA IA</span><div class="actions"><button id="recent">Últimos 6 meses</button><button id="less" aria-label="Alejar">−</button><button id="more" aria-label="Acercar">+</button><button id="full" aria-label="Pantalla completa">⛶</button></div></header><article class="content" aria-live="polite"><div class="copy"><small class="meta"></small><h1></h1><p></p><div id="sources"></div></div><div class="tags" aria-label="Franjas temáticas"></div></article><footer><span>Arrastra para recorrer · Rueda o pinza para acercar</span><div class="actions"><button id="prev" aria-label="Ficha anterior">←</button><button id="next" aria-label="Ficha siguiente">→</button></div></footer></section></main><div id="tooltip" hidden></div>
+
+.story-entry{color:#c4e7f5;border-color:#587889}.story-entry:hover{background:#243643}
+#sources{display:flex;flex-wrap:wrap;gap:.45em .9em;font-size:clamp(12px,1.15cqw,20px)}
+#sources a{padding:.15em 0;text-underline-offset:.18em}
+#story-position{color:#a7bac8}button:disabled{opacity:.42;cursor:default}
+@media(max-width:600px){.bar{flex-wrap:wrap}.bar .actions{flex-wrap:wrap}.bar .mast{max-width:none}.slide{gap:.4em}.tags{margin-top:.6em}}
+@media(max-height:500px) and (orientation:landscape){.slide{padding:1cqh 3cqw}.content h1{font-size:3.3cqw}.content p{font-size:1.55cqw}.tags{margin-top:0}}
+@media(max-width:370px) and (max-height:620px){
+ .slide{padding:1vh 4vw}.bar .mast{display:none}.bar button{padding:.32em .45em}
+ .content p{font-size:13px;line-height:1.35}.content h1{font-size:7vw}#sources{gap:.15em .7em}
+}
+</style><main><canvas tabindex="0" aria-label="Cronología. Arrastra para recorrer el tiempo, gira la rueda para cambiar la escala y selecciona un punto o una franja." id="axis"></canvas><section class="slide"><header class="bar"><span class="mast">GIA / HISTORIA DE LA IA</span><div class="actions"><button id="story-entry" class="story-entry">Del test de Turing a ChatGPT</button><button id="recent">Últimos 6 meses</button><button id="less" aria-label="Alejar">−</button><button id="more" aria-label="Acercar">+</button><button id="full" aria-label="Pantalla completa">⛶</button></div></header><article class="content" aria-live="polite"><div class="copy"><small class="meta"></small><h1></h1><p></p><div id="sources"></div></div><div class="tags" aria-label="Franjas temáticas"></div></article><footer><span id="story-position">Arrastra para recorrer · Rueda o pinza para acercar</span><div class="actions"><button id="prev" aria-label="Ficha anterior">←</button><button id="next" aria-label="Ficha siguiente">→</button></div></footer></section></main><div id="tooltip" hidden></div>
 <script type="application/json" id="catalog">[
  {
   "id": "leibniz-arte-combinatoria",
@@ -1414,6 +1425,30 @@
   "contribution": ""
  },
  {
+  "id": "jupiter",
+  "start": "1997-05-01",
+  "end": "1997-06-01",
+  "precision": "month",
+  "dateLabel": "Mayo de 1997",
+  "lane": "systems",
+  "title": "JUPITER atiende consultas meteorológicas por teléfono",
+  "actors": "MIT · Spoken Language Systems Group",
+  "location": "",
+  "body": "El servicio público del MIT reconoce preguntas habladas y consulta previsiones meteorológicas. El gestor del diálogo mantiene el contexto para resolver preguntas de seguimiento sobre la misma ciudad.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "JUPITER · MIT",
+    "url": "https://sls.csail.mit.edu/research/jupiter.shtml",
+    "evidence": "El grupo del MIT fecha la apertura al público y describe el funcionamiento del sistema."
+   }
+  ],
+  "threads": [
+   "agentes"
+  ],
+  "contribution": ""
+ },
+ {
   "id": "robocup-nagoya",
   "start": "1997-08-23",
   "end": "1997-08-30",
@@ -1633,19 +1668,43 @@
   ],
   "sources": [
    {
-    "title": "IBM’s Watson Computing System to Challenge All Time Greatest Jeopardy! Champions",
-    "url": "https://fr.newsroom.ibm.com/2010-12-14-Watson-le-systeme-dinformation-dIBM-defie-les-plus-grands-champions",
-    "evidence": "El anuncio conjunto de diciembre de 2010 fija las emisiones para el 14, 15 y 16 de febrero de 2011."
-   },
-   {
     "title": "Watson, Jeopardy! champion",
     "url": "https://www.ibm.com/history/watson-jeopardy",
     "evidence": "La retrospectiva de IBM confirma la victoria, la evaluación de evidencia, la decisión por confianza y la operación sin internet."
+   },
+   {
+    "title": "IBM’s Watson Computing System to Challenge All Time Greatest Jeopardy! Champions",
+    "url": "https://fr.newsroom.ibm.com/2010-12-14-Watson-le-systeme-dinformation-dIBM-defie-les-plus-grands-champions",
+    "evidence": "El anuncio conjunto de diciembre de 2010 fija las emisiones para el 14, 15 y 16 de febrero de 2011."
    }
   ],
   "threads": [
    "busqueda",
    "evaluacion"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "siri",
+  "start": "2011-10-04",
+  "end": "2011-10-05",
+  "precision": "day",
+  "dateLabel": "4 de octubre de 2011 · presentación",
+  "lane": "systems",
+  "title": "Apple presenta Siri en el iPhone 4S",
+  "actors": "Apple",
+  "location": "",
+  "body": "Apple presenta Siri como asistente integrado en el iPhone 4S. Una petición hablada puede crear un recordatorio, consultar el tiempo o programar una alarma.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Presentación del iPhone 4S",
+    "url": "https://www.apple.com/uk/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/",
+    "evidence": "El anuncio describe la presentación del asistente y las tareas disponibles."
+   }
+  ],
+  "threads": [
+   "agentes"
   ],
   "contribution": ""
  },
@@ -1728,6 +1787,54 @@
     "title": "Generative Adversarial Networks",
     "url": "https://arxiv.org/abs/1406.2661v1",
     "evidence": "La versión inicial registra la fecha de depósito y formula en el resumen el juego entre generador y discriminador."
+   }
+  ],
+  "threads": [
+   "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "seq2seq-lstm",
+  "start": "2014-09-10",
+  "end": "2014-09-11",
+  "precision": "day",
+  "dateLabel": "10 de septiembre de 2014 · prepublicación",
+  "lane": "science",
+  "title": "Dos redes recurrentes aprenden a traducir secuencias",
+  "actors": "Ilya Sutskever · Oriol Vinyals · Quoc V. Le",
+  "location": "",
+  "body": "Una red LSTM codifica una oración en un vector y otra genera la traducción palabra por palabra. El equipo evalúa el método en traducción del inglés al francés.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Sequence to Sequence Learning with Neural Networks",
+    "url": "https://arxiv.org/abs/1409.3215",
+    "evidence": "La primera versión describe el codificador y el decodificador LSTM."
+   }
+  ],
+  "threads": [
+   "redes"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "dialogo-neuronal",
+  "start": "2015-06-19",
+  "end": "2015-06-20",
+  "precision": "day",
+  "dateLabel": "19 de junio de 2015 · prepublicación",
+  "lane": "science",
+  "title": "Una red recurrente aprende a generar réplicas",
+  "actors": "Oriol Vinyals · Quoc V. Le",
+  "location": "",
+  "body": "Los autores aplican el aprendizaje secuencia a secuencia a conversaciones. El sistema genera una respuesta a partir de turnos anteriores y se prueba con diálogos de asistencia técnica y subtítulos de películas.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "A Neural Conversational Model",
+    "url": "https://arxiv.org/abs/1506.05869",
+    "evidence": "Los autores describen el entrenamiento, los dos conjuntos de diálogos y las limitaciones de las respuestas."
    }
   ],
   "threads": [
@@ -2024,6 +2131,30 @@
   "threads": [
    "representacion",
    "generativa"
+  ],
+  "contribution": ""
+ },
+ {
+  "id": "instructgpt",
+  "start": "2022-03-04",
+  "end": "2022-03-05",
+  "precision": "day",
+  "dateLabel": "4 de marzo de 2022 · prepublicación",
+  "lane": "science",
+  "title": "InstructGPT aprende a seguir instrucciones con retroalimentación humana",
+  "actors": "Long Ouyang y colaboradores · OpenAI",
+  "location": "",
+  "body": "El equipo ajusta modelos GPT-3 con demostraciones de personas y con preferencias entre respuestas. Evalúa hasta qué punto los resultados siguen la intención expresada en una instrucción.",
+  "contributions": [],
+  "sources": [
+   {
+    "title": "Training language models to follow instructions with human feedback",
+    "url": "https://arxiv.org/abs/2203.02155",
+    "evidence": "El artículo documenta el método y la evaluación humana."
+   }
+  ],
+  "threads": [
+   "aprendizaje"
   ],
   "contribution": ""
  },
@@ -5042,7 +5173,106 @@
   "contribution": "",
   "status": "previsto"
  }
-]</script><script>
+]</script>
+<script type="application/json" id="chatbot-story">[
+ {
+  "id": "turing",
+  "date": "1950",
+  "title": "Turing pone una pantalla entre dos interlocutores",
+  "body": "Si solo pudieras leer lo que alguien escribe, ¿cómo decidirías si es una persona? Turing propone un juego de imitación por escrito. La conversación se convierte en el lugar donde el público juzga a la máquina.",
+  "events": {
+   "turing": "Turing"
+  }
+ },
+ {
+  "id": "eliza",
+  "date": "1966",
+  "title": "ELIZA devuelve la pregunta",
+  "body": "Imagina que escribes «Mi hermana cree que trabajo demasiado». El guion DOCTOR puede reconocer una palabra sobre la familia y pedirte que hables más de ella. La respuesta parece personal porque tú aportaste tanto el tema como su significado. Es un ejemplo ilustrativo del mecanismo.",
+  "events": {
+   "eliza": "ELIZA"
+  }
+ },
+ {
+  "id": "bloques-y-reglas",
+  "date": "1972–1975",
+  "title": "Las palabras empiezan a referirse a algo",
+  "body": "Pídele a SHRDLU que mueva una pieza y después pregúntale por «ella». El programa relaciona las palabras con objetos y acciones en un mundo de bloques. MYCIN invierte la conversación: el sistema experto interroga al médico y puede explicar qué regla motivó cada pregunta.",
+  "events": {
+   "shrdlu-articulo": "SHRDLU",
+   "mycin-consulta": "MYCIN"
+  }
+ },
+ {
+  "id": "telefono",
+  "date": "1990–1997",
+  "title": "Del texto al teléfono",
+  "body": "Dos cabos del procesamiento del lenguaje natural clásico. En 1990, IBM estima probabilidades de traducción a partir de textos bilingües. En 1997 puedes llamar a JUPITER, del MIT, preguntar por el tiempo en una ciudad y continuar con «¿y mañana?». Para responder, un sistema de diálogo necesita mantener el lugar aunque tú lo omitas. La traducción estadística y el diálogo telefónico ilustran avances distintos del período.",
+  "events": {
+   "ibm-traduccion-estadistica": "Traducción estadística",
+   "jupiter": "JUPITER"
+  }
+ },
+ {
+  "id": "watson",
+  "date": "Febrero de 2011",
+  "title": "Watson decide si pulsa el botón",
+  "body": "Una pista de Jeopardy! puede esconder un juego de palabras. Watson busca en sus textos, compara la evidencia a favor de varias respuestas y estima si tiene suficiente confianza para pulsar. En febrero vence a Ken Jennings y Brad Rutter. El tema puede cambiar con cada pista.",
+  "events": {
+   "watson-jeopardy": "Watson en Jeopardy!"
+  }
+ },
+ {
+  "id": "siri",
+  "date": "Octubre de 2011",
+  "title": "Siri convierte una frase en un encargo",
+  "body": "Con Siri en el iPhone 4S, pedir que ponga una alarma tiene un resultado que puedes comprobar después de cerrar la conversación. Aparece una exigencia propia de los asistentes que actúan por encargo: reconocer la intención, extraer la hora y ejecutar la operación correcta.",
+  "events": {
+   "siri": "Siri"
+  }
+ },
+ {
+  "id": "recurrentes",
+  "date": "2014–2015",
+  "title": "Una red aprende a redactar la réplica",
+  "body": "En el modelo secuencia a secuencia de 2014, una red recurrente LSTM codifica una secuencia y otra genera la salida paso a paso. En 2015, Vinyals y Le aplican esa idea al diálogo: el modelo aprende de conversaciones a generar una respuesta a los turnos anteriores. Ahora también puede producir una contestación plausible cuando ha perdido el hilo.",
+  "events": {
+   "seq2seq-lstm": "Secuencia a secuencia",
+   "dialogo-neuronal": "Diálogo recurrente"
+  }
+ },
+ {
+  "id": "transformer",
+  "date": "2017–2020",
+  "title": "El contexto se vuelve parte de la instrucción",
+  "body": "El Transformer se presenta en traducción. La atención permite relacionar distintas posiciones del texto sin recorrerlas mediante una red recurrente. Después, GPT-3 muestra que se puede cambiar la tarea de un modelo preentrenado escribiendo unos ejemplos en la entrada. El lector ya puede reconocer dos ingredientes del futuro chat: el contexto y la instrucción.",
+  "events": {
+   "transformer": "Transformer",
+   "gpt-3-aprendizaje-en-contexto": "GPT-3"
+  }
+ },
+ {
+  "id": "chatgpt",
+  "date": "2022",
+  "title": "ChatGPT convierte el borrador en conversación",
+  "body": "Pides un correo, lees la primera versión y escribes «más corto, pero conserva la fecha». Esa segunda instrucción solo tiene sentido gracias a la primera respuesta. InstructGPT había estudiado cómo ajustar modelos con demostraciones y preferencias humanas. ChatGPT combina un entrenamiento afín con ejemplos de diálogo y una interfaz pública donde se puede corregir y volver a intentar.",
+  "events": {
+   "instructgpt": "InstructGPT",
+   "chatgpt": "ChatGPT"
+  }
+ },
+ {
+  "id": "herramientas",
+  "date": "Epílogo · 2022–2024",
+  "title": "El asistente vuelve a tener herramientas",
+  "body": "ReAct alterna acciones con observaciones. MCP conecta asistentes con herramientas y datos. «¿Va a llover?» pide información. «Si llueve, cámbiame la reserva» exige actuar. Cuando una máquina puede actuar en tu nombre, ¿qué necesitas comprobar además de lo que te dice?",
+  "events": {
+   "react": "ReAct",
+   "model-context-protocol": "MCP"
+  }
+ }
+]</script>
+<script>
 const $=s=>document.querySelector(s),axis=$('#axis'),ctx=axis.getContext('2d'),day=864e5,Y=y=>Date.UTC(y,0,1),D=s=>Date.parse(s+'T00:00:00Z');
 const events=JSON.parse($('#catalog').textContent).map(e=>({...e,t:(D(e.start)+D(e.end))/2})).sort((a,b)=>a.t-b.t);
 const bands=[
@@ -5054,6 +5284,9 @@ const bands=[
  ['Modelos generales y agentes',2017,2027,'#85aaf1','La arquitectura Transformer dio paso a modelos entrenados para múltiples tareas. Los agentes añadieron la posibilidad de consultar herramientas y encadenar acciones.']
 ].map(([title,a,b,c,body])=>({title,lo:Y(a),hi:Y(b),c,body,range:b===2027?'Desde '+a:a+'–'+b}));
 const lanes=['systems','society','science'], names=['Sistemas','Sociedad','Ciencia'], colors=['#55c9ef','#f3b762','#86ce96'];
+const story=JSON.parse($('#chatbot-story').textContent);
+const storyTitle='Del test de Turing a ChatGPT';
+let stop=null, reading=false;
 let lo=Y(1968),span=Y(2027)-lo,selected=bands[2],marks=[],stripes=[],frame=0,last=null;
 const min=Y(1600),max=Y(2028),clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),dateFmt=new Intl.DateTimeFormat('es',{month:'short',day:'numeric',timeZone:'UTC'});
 function view(left,width){span=clamp(width,day,max-min);lo=clamp(left,min,max-span);if(!frame)frame=requestAnimationFrame(draw)}
@@ -5068,8 +5301,8 @@ const years=ideal>=280;const step=(years?[1,2,5,10,20,50,100].find(n=>n*365>=ide
 let dt=new Date(lo),t=years?Y(Math.ceil(dt.getUTCFullYear()/step)*step):months?Date.UTC(dt.getUTCFullYear(),Math.floor(dt.getUTCMonth()/step)*step,1):Math.ceil(lo/day/step)*day*step;
 for(;t<lo+span;){const d=new Date(t);if(t>=lo){ctx.fillStyle='#c2cfda';ctx.fillText(years?d.getUTCFullYear():months?d.toLocaleDateString('es',{month:'short',year:'2-digit',timeZone:'UTC'}):dateFmt.format(t),x(t)+2,h*.14)}t=years?Y(d.getUTCFullYear()+step):months?Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+step,1):t+step*day}
 lanes.forEach((lane,i)=>{const y=h*(.48+i*.205);ctx.fillStyle=colors[i];ctx.globalAlpha=.5;ctx.fillRect(left,y,width,1);ctx.globalAlpha=1;let groups=[];for(const e of events){if(e.lane!==lane||e.t<lo||e.t>=lo+span)continue;const pos=x(e.t),last=groups.at(-1);if(last&&pos-last.first<19){last.list.push(e);last.end=pos}else groups.push({first:pos,end:pos,list:[e]})}
-groups.forEach(g=>{const cx=(g.first+g.end)/2,r=Math.min(h*.085,g.list.length>1?9:5);ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(cx,y,r,0,2*Math.PI);ctx.fill();if(g.list.includes(selected)){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}if(g.list.length>1){ctx.fillStyle='#10171e';ctx.textAlign='center';ctx.fillText(g.list.length,cx,y+3);ctx.textAlign='left'}marks.push({x:cx,y,list:g.list})})});ctx.restore();names.forEach((n,i)=>{ctx.fillStyle=colors[i];ctx.fillText(n,4,h*(.48+i*.205)+3)});
-if(!last){const mid=lo+span*.5;if(span<550*day){const visible=events.filter(e=>e.t>=lo&&e.t<lo+span);if(visible.length)selected=visible.reduce((a,b)=>Math.abs(a.t-mid)<Math.abs(b.t-mid)?a:b);else selected=null}else{const visible=bands.filter(b=>b.lo<lo+span&&b.hi>lo);if(!visible.includes(selected))selected=visible.find(b=>b.lo<=mid&&b.hi>mid)||visible[0]||events.filter(e=>e.t>=lo&&e.t<lo+span).at(-1)||null}}
+groups.forEach(g=>{const cx=(g.first+g.end)/2,r=Math.min(h*.085,g.list.length>1?9:5);ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(cx,y,r,0,2*Math.PI);ctx.fill();if(g.list.includes(selected)||(reading&&g.list.some(e=>Object.hasOwn(stop.events,e.id)))){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}if(g.list.length>1){ctx.fillStyle='#10171e';ctx.textAlign='center';ctx.fillText(g.list.length,cx,y+3);ctx.textAlign='left'}marks.push({x:cx,y,list:g.list})})});ctx.restore();names.forEach((n,i)=>{ctx.fillStyle=colors[i];ctx.fillText(n,4,h*(.48+i*.205)+3)});
+if(!last&&!reading){const mid=lo+span*.5;if(span<550*day){const visible=events.filter(e=>e.t>=lo&&e.t<lo+span);if(visible.length)selected=visible.reduce((a,b)=>Math.abs(a.t-mid)<Math.abs(b.t-mid)?a:b);else selected=null}else{const visible=bands.filter(b=>b.lo<lo+span&&b.hi>lo);if(!visible.includes(selected))selected=visible.find(b=>b.lo<=mid&&b.hi>mid)||visible[0]||events.filter(e=>e.t>=lo&&e.t<lo+span).at(-1)||null}}
 card()}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const sheet=$('.slide'),copy=$('.copy');
@@ -5088,8 +5321,69 @@ function animateChange() {
   leave.onfinish=()=>old.remove();
   copy.animate([{opacity:0,transform:'translateX('+(24*direction)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:270,easing:'cubic-bezier(.2,.7,.25,1)'});
 }
-function card(){if(rendered===selected)return;animateChange();rendered=selected;const b=bands.includes(selected),idx=selected?lanes.indexOf(selected.lane):-1;$('.slide').style.setProperty('--tone',b?selected.c:colors[idx]||'#b9cad6');$('.meta').textContent=b?'Franja interpretativa · '+selected.range:selected?names[idx]+' · '+selected.dateLabel+({pendiente:' · Sin confirmar',parcial:' · Alcance por precisar',previsto:' · Fecha prevista',propuesta:' · Demostración propuesta'}[selected.status]||''):'Intervalo visible';$('h1').textContent=selected?.title||'Sin fichas en este tramo';$('article p').textContent=selected?.body||'Desplázate hacia un punto o amplía la ventana temporal.';const src=$('#sources');src.replaceChildren();if(!b&&selected?.sources.length){const a=document.createElement('a');a.textContent='Fuente ↗';a.href=selected.sources[0].url;a.target='_blank';a.rel='noopener';src.append(a)}document.querySelectorAll('.tags button').forEach((el,i)=>el.classList.toggle('active',selected===bands[i]))}
-function choose(v,recenter=false){selected=v;last=v;if(recenter)view((v.t??(v.lo+v.hi)/2)-span/2,span);else view(lo,span)}
+function link(container,label,href,action){
+  const a=document.createElement('a');
+  a.textContent=label;a.href=href;
+  if(action){
+    a.onclick=e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();action();
+    };
+  }else{a.target='_blank';a.rel='noopener'}
+  container.append(a);return a;
+}
+function storyHash(scene,event){
+  return '#historia=chatbots/'+scene.id+(event?'&hito='+event.id:'');
+}
+function navigate(hash,state={}){
+  history.replaceState({...history.state,viewport:[lo,span]},'');
+  history.pushState(state,'',hash);
+  visitLink();
+}
+function openRecord(event){
+  navigate(storyHash(stop,event),{resume:reading?[lo,span]:history.state?.resume});
+}
+function card(){
+  const item=reading?stop:selected;
+  if(rendered===item)return;
+  animateChange();rendered=item;
+  const band=bands.includes(item),idx=item?lanes.indexOf(item.lane):-1;
+  sheet.style.setProperty('--tone',reading?'#aadbea':band?item.c:colors[idx]||'#b9cad6');
+  const status={pendiente:' · Sin confirmar',parcial:' · Alcance por precisar',previsto:' · Fecha prevista',propuesta:' · Demostración propuesta'};
+  $('.meta').textContent=reading?'Historia de los chatbots · '+stop.date:band?'Franja interpretativa · '+item.range:item?names[idx]+' · '+item.dateLabel+(status[item.status]||''):'Intervalo visible';
+  $('h1').textContent=item?.title||'Sin fichas en este tramo';
+  $('article p').textContent=item?.body||'Desplázate hacia un punto o amplía la ventana temporal.';
+  const src=$('#sources');src.replaceChildren();
+  if(reading){
+    for(const [id,label] of Object.entries(stop.events)){
+      const event=events.find(e=>e.id===id);
+      link(src,'Ficha · '+label,storyHash(stop,event),()=>openRecord(event));
+    }
+  }else if(item?.sources){
+    item.sources.forEach((source,i)=>{
+      const label=item.sources.length===1?'Fuente ↗':'Fuente '+(i+1)+' ↗';
+      const a=link(src,label,source.url);a.title=source.title;
+      a.setAttribute('aria-label',label+' · '+source.title);
+    });
+    const related=!stop&&story.find(scene=>Object.hasOwn(scene.events,item.id));
+    if(related)link(src,'Leer esta parada en la historia',storyHash(related),()=>navigate(storyHash(related)));
+  }
+  $('.tags').hidden=!!stop;
+  document.querySelectorAll('.tags button').forEach((el,i)=>el.classList.toggle('active',item===bands[i]));
+  const pos=story.indexOf(stop);
+  $('#story-entry').textContent=reading?'Salir de la historia':stop?'↩ Retomar la historia':storyTitle;
+  $('#story-position').textContent=stop?(pos===story.length-1?'Epílogo':'Parada '+(pos+1)+' de '+(story.length-1))+' · '+storyTitle:'Arrastra para recorrer · Rueda o pinza para acercar';
+  $('#prev').disabled=reading&&pos===0;
+  $('#next').disabled=reading&&pos===story.length-1;
+  $('#prev').setAttribute('aria-label',reading?'Parada anterior':'Ficha anterior');
+  $('#next').setAttribute('aria-label',reading?'Parada siguiente':'Ficha siguiente');
+}
+function choose(v,recenter=false){
+  if(stop&&v.id){openRecord(v);return}
+  if(stop){navigate('#');}
+  selected=v;last=v;
+  if(recenter)view((v.t??(v.lo+v.hi)/2)-span/2,span);else view(lo,span);
+}
 bands.forEach(b=>{const el=document.createElement('button');el.textContent=b.title;el.style.setProperty('--t',b.c);el.onclick=()=>choose(b,b.hi<=lo||b.lo>=lo+span);$('.tags').append(el)});
 function hit(e){const rect=axis.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;return marks.find(m=>Math.hypot(m.x-x,m.y-y)<11)||stripes.filter(s=>x>=s.a&&x<=s.z).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y)).find(s=>Math.abs(s.y-y)<5)}
 let pointers=new Map(),gesture=null,moved=false;
@@ -5099,8 +5393,15 @@ axis.onpointermove=e=>{if(!pointers.has(e.pointerId)){const h=hit(e),tip=$('#too
 axis.onpointerup=e=>{if(!moved){const h=hit(e);if(h?.b)choose(h.b);else if(h?.list){choose(h.list[0]);if(h.list.length>1)zoom(.28,fraction(e.clientX))}}pointers.delete(e.pointerId);gesture=base()};
 axis.onpointercancel=e=>{pointers.delete(e.pointerId);gesture=base()};axis.onpointerleave=()=>$('#tooltip').hidden=true;
 axis.addEventListener('wheel',e=>{e.preventDefault();last=null;$('#tooltip').hidden=true;const u=e.deltaMode===1?16:e.deltaMode===2?axis.clientHeight:1;if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))view(lo+(e.deltaX||e.deltaY)*u*span/layout().width,span);else zoom(Math.exp(clamp(e.deltaY*u*(e.ctrlKey?.009:.0035),-2,2)),fraction(e.clientX))},{passive:false});
-function next(dir){const pool=bands.includes(selected)?bands:events;const i=pool.indexOf(selected);direction=dir;if(i>=0 && !pool[i+dir])return;choose(pool[clamp(i+dir,0,pool.length-1)],true)}
-$('#prev').onclick=()=>next(-1);$('#next').onclick=()=>next(1);$('#more').onclick=()=>{last=null;zoom(.5,.5)};$('#less').onclick=()=>{last=null;zoom(2,.5)};$('#recent').onclick=()=>{last=null;view(D('2026-06-02'),184*day)};$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();document.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();next(e.key==='ArrowLeft'?-1:1)}};
+function next(dir){
+if(reading){
+  direction=dir;
+  const scene=story[story.indexOf(stop)+dir];
+  if(scene)navigate(storyHash(scene));
+  return;
+}
+const pool=bands.includes(selected)?bands:events;const i=pool.indexOf(selected);direction=dir;if(i>=0 && !pool[i+dir])return;choose(pool[clamp(i+dir,0,pool.length-1)],true)}
+$('#prev').onclick=()=>next(-1);$('#next').onclick=()=>next(1);$('#more').onclick=()=>{last=null;zoom(.5,.5)};$('#less').onclick=()=>{last=null;zoom(2,.5)};$('#recent').onclick=()=>navigate('#semestre');$('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();document.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();next(e.key==='ArrowLeft'?-1:1)}};
 let swipe=null, suppressClick=false;
 function resetSwipe(){
   swipe=null;sheet.classList.remove('dragging');copy.style.translate='';
@@ -5136,9 +5437,33 @@ sheet.addEventListener('wheel',e=>{
   wheelSum+=(e.deltaX||e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?sheet.clientWidth:1);
   if(!wheelDone&&Math.abs(wheelSum)>42){wheelDone=true;next(Math.sign(wheelSum))}
 },{passive:false});
+$('#story-entry').onclick=()=>{
+  if(reading){navigate('#hito='+Object.keys(stop.events)[0]);return}
+  if(stop){navigate(storyHash(stop),{viewport:history.state?.resume});return}
+  navigate(storyHash(story[0]));
+};
 function visitLink(){
  const hash=location.hash.slice(1);
- if(hash==='semestre'){$('#recent').click();return}
+ const parts=/^historia=chatbots(?:\/([a-z0-9-]+))?(?:&hito=([a-z0-9-]+))?$/.exec(hash);
+ stop=parts?(story.find(scene=>scene.id===parts[1])||story[0]):null;
+ const detail=stop&&parts[2]&&events.find(e=>e.id===parts[2]);
+ reading=!!stop&&!detail;
+ // Force a refresh when the same milestone is opened with a different story context.
+ if(rendered!==undefined)rendered=null;
+ if(stop){
+   const milestones=Object.keys(stop.events).map(id=>events.find(e=>e.id===id));
+   selected=detail||milestones[0];last=selected;
+   const start=Math.min(...milestones.map(e=>D(e.start)));
+   const end=Math.max(...milestones.map(e=>D(e.end)));
+   const width=Math.max(90*day,(end-start)*1.5);
+   const viewport=history.state?.viewport;
+   if(viewport)view(...viewport);
+   else if(detail)view(detail.t-16*day,32*day);
+   else view((start+end-width)/2,width);
+   return;
+ }
+ if(hash==='semestre'){last=null;view(D('2026-06-02'),184*day);return}
+ if(!hash){selected=bands[2];last=selected;view(Y(1968),Y(2027)-Y(1968));return}
  const event=hash.startsWith('hito=')&&events.find(e=>e.id===hash.slice(5));
  if(event){selected=event;last=event;view(event.t-16*day,32*day);return}
  const period=/^(anio|mes)=(\d{4})(?:-(0[1-9]|1[012]))?$/.exec(hash);
